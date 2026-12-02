@@ -427,6 +427,9 @@
         <button data-tab="dashboard" class="nav-btn active flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition">
           <i data-lucide="layout-dashboard" class="w-5 h-5"></i> <span data-i18n="navDashboard">होम डैशबोर्ड</span>
         </button>
+        <button data-tab="next30" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold text-cyan-200 hover:bg-slate-800/70 whitespace-nowrap transition">
+          <i data-lucide="rocket" class="w-5 h-5 text-cyan-400"></i> <span>🚀 Next-Level 30 Arena</span>
+        </button>
         <button data-tab="luxury30" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold text-amber-200 hover:bg-slate-800/70 whitespace-nowrap transition">
           <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i> <span>👑 30 Luxury Pro Hub</span>
         </button>
@@ -583,7 +586,7 @@
               <p class="text-[11px] text-slate-400">किसी भी टूल को एक क्लिक में खोलें — साफ़, तेज़ और यूज़र-फ्रेंडली डैशबोर्ड</p>
             </div>
             <div class="flex flex-wrap gap-1.5" id="dashGridFilterBar">
-              <button type="button" data-grid-cat="all" class="dash-cat-btn px-3 py-1 rounded-xl bg-sky-400/25 border border-sky-300/60 text-sky-100 text-[11px] font-bold">✨ सभी (16)</button>
+              <button type="button" data-grid-cat="all" class="dash-cat-btn px-3 py-1 rounded-xl bg-sky-400/25 border border-sky-300/60 text-sky-100 text-[11px] font-bold">✨ सभी (18)</button>
               <button type="button" data-grid-cat="study" class="dash-cat-btn px-3 py-1 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 text-[11px] font-bold">📚 AI & Exam</button>
               <button type="button" data-grid-cat="focus" class="dash-cat-btn px-3 py-1 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 text-[11px] font-bold">⚡ Focus & Plan</button>
               <button type="button" data-grid-cat="tools" class="dash-cat-btn px-3 py-1 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 text-[11px] font-bold">🧰 Tools & ERP</button>
@@ -709,6 +712,28 @@
               <div>
                 <div class="text-sm sm:text-base font-extrabold text-white">स्टैट्स & रिपोर्ट</div>
                 <div class="text-[11px] text-sky-100/90 mt-0.5">Study Hours, Streaks & Progress Graphs</div>
+              </div>
+            </button>
+
+            <button type="button" data-goto="next30" data-cat="tools" class="goto-btn diamond-tile-vivid rounded-2xl p-4 text-left flex flex-col justify-between gap-3 bg-gradient-to-br from-cyan-500/35 via-indigo-500/25 to-fuchsia-500/30 border border-cyan-300/75">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-300 via-sky-400 to-indigo-500 text-slate-950 shadow-lg flex items-center justify-center text-2xl">🚀</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-400/30 border border-cyan-200/60 text-cyan-100">Next-Level 30</span>
+              </div>
+              <div>
+                <div class="text-sm sm:text-base font-extrabold text-white">Next-Level 30 Arena</div>
+                <div class="text-[11px] text-cyan-100/90 mt-0.5">2-Speaker Podcast, Boss Fight, Optics Sim, Coding & Capsule</div>
+              </div>
+            </button>
+
+            <button type="button" id="btnDashOpenSims" data-cat="study" class="diamond-tile-vivid rounded-2xl p-4 text-left flex flex-col justify-between gap-3 bg-gradient-to-br from-purple-500/35 via-pink-500/25 to-amber-400/25 border border-purple-300/70">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-400 to-pink-500 text-white shadow-lg flex items-center justify-center text-2xl">🎮</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-400/25 border border-purple-200/60 text-purple-100">RPG & Sims</span>
+              </div>
+              <div>
+                <div class="text-sm sm:text-base font-extrabold text-white">Boss Fight & Simulators</div>
+                <div class="text-[11px] text-purple-100/90 mt-0.5">Ray Optics, Logic Gates, 3D Mensuration & Mental Math</div>
               </div>
             </button>
 
@@ -839,6 +864,364 @@
       
       
       
+      
+      <!-- TAB: 🚀 NEXT-LEVEL 30 ARENA (30 UNIQUE NEXT-GEN FEATURES) -->
+      <section id="tab-next30" class="tab-panel hidden space-y-5">
+        <div class="luxury-card diamond-hero-frame rounded-3xl p-5 space-y-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-white to-fuchsia-300">🚀 Next-Level 30 Arena — Unique EdTech Super-Suite</h2>
+            <p class="text-xs text-slate-300">2-Speaker AI Podcast • Boss-Fight RPG • Interactive Optics/Logic/3D Simulators • Cornell Notes • Coding Sandbox & Time Capsule</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="n30SubTabBar">
+            <button type="button" data-n30-pane="ai" class="n30-tab-btn px-3 py-1.5 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold">🤖 1–6 AI Next-Gen</button>
+            <button type="button" data-n30-pane="rpg" class="n30-tab-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-extrabold">🎮 7–12 Study RPG</button>
+            <button type="button" data-n30-pane="sim" class="n30-tab-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-extrabold">🔬 13–18 Simulators</button>
+            <button type="button" data-n30-pane="rev" class="n30-tab-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-extrabold">📚 19–24 Exam Tools</button>
+            <button type="button" data-n30-pane="pro" class="n30-tab-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-extrabold">🚀 25–30 Career & Code</button>
+          </div>
+        </div>
+
+        <!-- PANE 1: 🤖 AI NEXT-GEN (1–6) -->
+        <div id="n30Pane-ai" class="n30-pane grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 1. 2-Speaker AI Audio Podcast -->
+          <div class="luxury-card rounded-2xl p-4 border border-cyan-400/40 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-cyan-200">1. 🎧 2-Speaker AI Revision Podcast (Ankit Sir + Mahu Maim)</h3>
+            <div class="flex gap-2">
+              <input id="n30PodTopic" type="text" value="Ray Optics & Total Internal Reflection" class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnN30PlayPod" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">▶ Play Podcast</button>
+            </div>
+            <div id="n30PodScript" class="text-xs text-slate-200 space-y-1 max-h-[120px] overflow-y-auto"></div>
+          </div>
+
+          <!-- 2. AI Debate & GD Arena -->
+          <div class="luxury-card rounded-2xl p-4 border border-rose-400/40 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-rose-200">2. ⚖️ AI Debate & UPSC GD Arena</h3>
+            <div class="flex gap-2">
+              <select id="n30DebateTopic" class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-rose-200 font-bold">
+                <option value="ai">AI in Education: Boon or Threat?</option>
+                <option value="online">Online Study vs Offline Coaching</option>
+                <option value="mobile">Smartphones for School Students</option>
+              </select>
+              <button type="button" id="btnN30DebateFire" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">🔥 Counter-Ask</button>
+            </div>
+            <div id="n30DebateOut" class="text-xs text-rose-100 p-2 rounded-xl bg-slate-950/85 border border-rose-500/30">टॉपिक चुनकर Counter-Ask दबाएँ और बोलकर अपना पक्ष रखें!</div>
+          </div>
+
+          <!-- 3. Speed-Writing Pace Trainer -->
+          <div class="luxury-card rounded-2xl p-4 border border-amber-400/40 space-y-2.5">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-amber-200">3. ⏱️ Speed-Writing & Exam Pace Trainer</h3>
+              <span id="n30WriteStats" class="font-mono text-xs text-amber-300 font-bold">0 words • 0 WPM</span>
+            </div>
+            <textarea id="n30WriteArea" rows="2" placeholder="यहाँ तेज़ी से बोर्ड उत्तर टाइप करें — आपकी WPM स्पीड लाइव दिखेगी..." class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
+          </div>
+
+          <!-- 4. AI Mistake-Pattern Predictor -->
+          <div class="luxury-card rounded-2xl p-4 border border-purple-400/40 space-y-2.5">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-purple-200">4. 🔍 AI Mistake-Pattern Predictor</h3>
+              <button type="button" id="btnN30PredictErr" class="px-3 py-1 rounded-xl bg-purple-600 text-white text-xs font-extrabold">Analyze</button>
+            </div>
+            <div id="n30PredictOut" class="text-xs text-purple-100">Analyze दबाकर अपने Mistake Vault से कमजोर पैटर्न पहचानें।</div>
+          </div>
+
+          <!-- 5. Hindi-English-Sanskrit Study Translator -->
+          <div class="luxury-card rounded-2xl p-4 border border-emerald-400/40 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-emerald-200">5. 🌐 Hindi–English–Sanskrit Key-Term Translator</h3>
+            <div class="flex gap-2">
+              <input id="n30TransIn" type="text" placeholder="Term (e.g. Force, Energy, Light, Knowledge, Truth)" class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnN30Trans" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Translate</button>
+            </div>
+            <div id="n30TransOut" class="text-xs text-emerald-100 font-semibold"></div>
+          </div>
+
+          <!-- 6. AI Mock Interview & SSB Panel -->
+          <div class="luxury-card rounded-2xl p-4 border border-sky-400/40 space-y-2.5">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-sky-200">6. 🎤 Mock Interview & NDA/UPSC SSB Panel</h3>
+              <button type="button" id="btnN30NextIntQ" class="px-3 py-1 rounded-xl diamond-btn text-xs font-extrabold">Next Q 🔊</button>
+            </div>
+            <div id="n30IntQBox" class="p-2.5 rounded-xl bg-slate-950/85 border border-sky-500/35 text-xs text-sky-100">Next Q दबाएँ — इंटरव्यू पैनल आपसे सवाल पूछेगा!</div>
+          </div>
+        </div>
+
+        <!-- PANE 2: 🎮 STUDY RPG & HABITS (7–12) -->
+        <div id="n30Pane-rpg" class="n30-pane hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 7. Chapter Boss-Fight Quiz -->
+          <div class="luxury-card rounded-2xl p-4 border border-rose-400/50 space-y-2.5">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-rose-200">7. 🐉 Chapter Boss-Fight Quiz</h3>
+              <span id="n30BossHp" class="text-xs font-black text-rose-300">Boss HP: 100/100</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="n30BossBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all" style="width:100%"></div></div>
+            <div id="n30BossQ" class="text-xs font-bold text-white"></div>
+            <div id="n30BossOpts" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- 8. Study XP Coin Shop -->
+          <div class="luxury-card rounded-2xl p-4 border border-amber-400/45 space-y-2.5">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-amber-200">8. 🛒 Study XP Reward Shop</h3>
+              <span id="n30ShopXp" class="text-xs font-black text-amber-300">XP: 350</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button type="button" data-n30-buy="💎 Diamond Monarch|100" class="p-2 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-200 font-bold">💎 Diamond Monarch (100 XP)</button>
+              <button type="button" data-n30-buy="⚡ Physics Wizard|150" class="p-2 rounded-xl bg-slate-950 border border-sky-400/40 text-sky-200 font-bold">⚡ Physics Wizard (150 XP)</button>
+            </div>
+            <div id="n30ShopOwned" class="text-[11px] text-emerald-300 font-bold"></div>
+          </div>
+
+          <!-- 9. 75-Hard / 21-Day Topper Challenge -->
+          <div class="luxury-card rounded-2xl p-4 border border-emerald-400/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-emerald-200">9. 🔥 75-Hard Topper Challenge</h3>
+              <span id="n30HardDay" class="text-xs font-black text-emerald-300">Day 1 / 75</span>
+            </div>
+            <div id="n30HardChecks" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
+            <button type="button" id="btnN30CompleteHardDay" class="w-full py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">✅ Complete Today (+1 Day)</button>
+          </div>
+
+          <!-- 10. Memory Palace (Loci Method) Builder -->
+          <div class="luxury-card rounded-2xl p-4 border border-indigo-400/40 space-y-2">
+            <h3 class="text-sm font-extrabold text-indigo-200">10. 🏰 Memory Palace (Loci Method)</h3>
+            <div class="flex gap-1.5">
+              <select id="n30LociRoom" class="px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-indigo-200 font-bold"><option>🚪 Main Door</option><option>🪑 Study Desk</option><option>🪞 Mirror</option><option>🛏️ Bed</option></select>
+              <input id="n30LociFact" type="text" placeholder="याद रखने वाला फॉर्मूला/तथ्य..." class="flex-1 px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnN30AddLoci" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Pin</button>
+            </div>
+            <div id="n30LociList" class="space-y-1 text-xs max-h-[95px] overflow-y-auto"></div>
+          </div>
+
+          <!-- 11. 60-Second Mental Math Speed Arena -->
+          <div class="luxury-card rounded-2xl p-4 border border-cyan-400/45 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-cyan-200">11. ⚡ 60s Mental Math Speed Arena</h3>
+              <span id="n30MathStat" class="font-mono text-xs text-amber-300 font-bold">Score: 0 | 60s</span>
+            </div>
+            <div class="flex gap-2 items-center">
+              <span id="n30MathQ" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-400/40 font-mono text-sm font-black text-white">Start →</span>
+              <input id="n30MathAns" type="number" placeholder="Ans" class="w-20 px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnN30MathGo" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">Start / ✔</button>
+            </div>
+          </div>
+
+          <!-- 12. Daily Topper Readiness Score (0–100) -->
+          <div class="luxury-card rounded-2xl p-4 border border-fuchsia-400/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-fuchsia-200">12. 🌟 Daily Topper Readiness Score</h3>
+              <span id="n30ReadyScore" class="text-sm font-black text-amber-300">78 / 100</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <label>Sleep (hrs): <input id="n30RSleep" type="range" min="4" max="9" value="7" class="w-full accent-fuchsia-400" /></label>
+              <label>Focus (hrs): <input id="n30RFocus" type="range" min="0" max="12" value="6" class="w-full accent-emerald-400" /></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 3: 🔬 INTERACTIVE SIMULATORS (13–18) -->
+        <div id="n30Pane-sim" class="n30-pane hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 13. Interactive Ray Optics Lens Simulator -->
+          <div class="luxury-card rounded-2xl p-4 border border-amber-400/45 space-y-2">
+            <h3 class="text-sm font-extrabold text-amber-200">13. 🔭 Interactive Ray Optics Convex Lens Simulator</h3>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <label>Object u (<span id="n30OptUVal">-30</span>cm): <input id="n30OptU" type="range" min="-60" max="-5" value="-30" class="w-full accent-amber-400" /></label>
+              <label>Focal f (<span id="n30OptFVal">15</span>cm): <input id="n30OptF" type="range" min="8" max="25" value="15" class="w-full accent-sky-400" /></label>
+            </div>
+            <canvas id="n30OptCanvas" width="360" height="130" class="w-full rounded-xl bg-slate-950 border border-slate-700"></canvas>
+            <div id="n30OptInfo" class="text-[11px] font-mono text-emerald-300"></div>
+          </div>
+
+          <!-- 14. Digital Logic Gate Sandbox -->
+          <div class="luxury-card rounded-2xl p-4 border border-cyan-400/45 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-cyan-200">14. 🔌 Digital Logic Gate Sandbox</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnN30GateA" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-400 text-xs font-black text-cyan-200">Input A: 0</button>
+              <button type="button" id="btnN30GateB" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-400 text-xs font-black text-cyan-200">Input B: 0</button>
+              <select id="n30GateType" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-amber-200 font-bold"><option>AND</option><option>OR</option><option>NAND</option><option>NOR</option><option>XOR</option></select>
+              <span id="n30GateOut" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-black text-white">OUT = 0</span>
+            </div>
+          </div>
+
+          <!-- 15. 3D Mensuration Area & Volume Explorer -->
+          <div class="luxury-card rounded-2xl p-4 border border-emerald-400/40 space-y-2">
+            <h3 class="text-sm font-extrabold text-emerald-200">15. 🧊 3D Mensuration Area & Volume Explorer</h3>
+            <div class="flex gap-2">
+              <select id="n30ShapeSel" class="px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-emerald-200 font-bold"><option value="sphere">Sphere</option><option value="cylinder">Cylinder</option><option value="cone">Cone</option></select>
+              <input id="n30ShapeR" type="number" value="7" placeholder="r" class="w-16 px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <input id="n30ShapeH" type="number" value="10" placeholder="h" class="w-16 px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnN30Calc3D" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">Calc</button>
+            </div>
+            <div id="n30ShapeOut" class="text-xs font-mono text-emerald-100"></div>
+          </div>
+
+          <!-- 16. Interactive India & World Map Quiz -->
+          <div class="luxury-card rounded-2xl p-4 border border-sky-400/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-sky-200">16. 🗺️ India & World Geography Rapid Quiz</h3>
+              <button type="button" id="btnN30MapNext" class="px-2.5 py-1 rounded-xl bg-sky-600 text-white text-xs font-bold">Next Q</button>
+            </div>
+            <div id="n30MapQ" class="text-xs font-bold text-white"></div>
+            <div id="n30MapOpts" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- 17. Indian History Visual Timeline -->
+          <div class="luxury-card rounded-2xl p-4 border border-amber-400/40 space-y-2">
+            <h3 class="text-sm font-extrabold text-amber-200">17. 📜 Indian History Visual Timeline</h3>
+            <div class="space-y-1 text-[11px] max-h-[115px] overflow-y-auto">
+              <div class="p-1.5 rounded-lg bg-slate-950 border-l-4 border-amber-400"><strong>322 BCE:</strong> मौर्य साम्राज्य की स्थापना (चंद्रगुप्त मौर्य)</div>
+              <div class="p-1.5 rounded-lg bg-slate-950 border-l-4 border-sky-400"><strong>1526 CE:</strong> पानीपत का प्रथम युद्ध (बाबर)</div>
+              <div class="p-1.5 rounded-lg bg-slate-950 border-l-4 border-rose-400"><strong>1857 CE:</strong> प्रथम भारतीय स्वतंत्रता संग्राम</div>
+              <div class="p-1.5 rounded-lg bg-slate-950 border-l-4 border-emerald-400"><strong>1947 CE:</strong> भारत की स्वतंत्रता (15 अगस्त)</div>
+              <div class="p-1.5 rounded-lg bg-slate-950 border-l-4 border-purple-400"><strong>1950 CE:</strong> भारतीय संविधान लागू (26 जनवरी)</div>
+            </div>
+          </div>
+
+          <!-- 18. Organic Chemistry Functional Group & IUPAC Lab -->
+          <div class="luxury-card rounded-2xl p-4 border border-fuchsia-400/40 space-y-2">
+            <h3 class="text-sm font-extrabold text-fuchsia-200">18. 🧪 Organic Chemistry IUPAC Lab</h3>
+            <select id="n30OrgGroup" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-fuchsia-200 font-bold">
+              <option value="oh">Alcohol (–OH) • Suffix: -ol</option>
+              <option value="cho">Aldehyde (–CHO) • Suffix: -al</option>
+              <option value="cooh">Carboxylic Acid (–COOH) • Suffix: -oic acid</option>
+              <option value="co">Ketone (–CO–) • Suffix: -one</option>
+              <option value="nh2">Amine (–NH₂) • Suffix: -amine</option>
+            </select>
+            <div id="n30OrgOut" class="text-xs text-fuchsia-100 p-2 rounded-xl bg-slate-950/85"></div>
+          </div>
+        </div>
+
+        <!-- PANE 4: 📚 SMART REVISION & EXAM UTILITIES (19–24) -->
+        <div id="n30Pane-rev" class="n30-pane hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 19. Cornell Note-Taking Studio -->
+          <div class="luxury-card rounded-2xl p-4 border border-sky-400/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-sky-200">19. 📝 Cornell Note-Taking Studio (PDF)</h3>
+              <button type="button" id="btnN30CornellPdf" class="px-2.5 py-1 rounded-xl diamond-btn text-xs font-extrabold">🖨️ PDF</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <textarea id="n30CornCue" rows="2" placeholder="Keywords / Cues" class="px-2 py-1 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
+              <textarea id="n30CornMain" rows="2" placeholder="Detailed Class Notes..." class="col-span-2 px-2 py-1 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
+            </div>
+            <input id="n30CornSum" type="text" placeholder="3-Line Quick Summary..." class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+          </div>
+
+          <!-- 20. Adaptive Flow-State Pomodoro -->
+          <div class="luxury-card rounded-2xl p-4 border border-amber-400/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-amber-200">20. 🌊 Adaptive Flow-State Pomodoro</h3>
+              <span id="n30FlowDisplay" class="font-mono text-base font-black text-amber-300">25:00</span>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="btnN30FlowStart" class="flex-1 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">▶ Start / Pause</button>
+              <button type="button" id="btnN30FlowExtend" class="px-3 py-1.5 rounded-xl bg-emerald-600/30 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold">+10m Flow</button>
+            </div>
+          </div>
+
+          <!-- 21. Subject Syllabus Progress Rings -->
+          <div class="luxury-card rounded-2xl p-4 border border-emerald-400/40 space-y-2">
+            <h3 class="text-sm font-extrabold text-emerald-200">21. 🎯 Subject Syllabus Progress Tracker</h3>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <label>Physics (<span id="n30SylP">70</span>%): <input id="n30SylPIn" type="range" min="0" max="100" value="70" class="w-full accent-amber-400" /></label>
+              <label>Chemistry (<span id="n30SylC">65</span>%): <input id="n30SylCIn" type="range" min="0" max="100" value="65" class="w-full accent-emerald-400" /></label>
+              <label>Maths (<span id="n30SylM">60</span>%): <input id="n30SylMIn" type="range" min="0" max="100" value="60" class="w-full accent-sky-400" /></label>
+              <label>Biology (<span id="n30SylB">75</span>%): <input id="n30SylBIn" type="range" min="0" max="100" value="75" class="w-full accent-rose-400" /></label>
+            </div>
+          </div>
+
+          <!-- 22. 30-Second Formula Matching Game -->
+          <div class="luxury-card rounded-2xl p-4 border border-purple-400/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-purple-200">22. 🧩 Formula Matching Memory Game</h3>
+              <span id="n30MatchScore" class="text-xs font-black text-amber-300">Matched: 0/4</span>
+            </div>
+            <div id="n30MatchBoard" class="grid grid-cols-2 gap-1.5 text-xs"></div>
+          </div>
+
+          <!-- 23. Exam-Day Kit & Admit Card Checklist -->
+          <div class="luxury-card rounded-2xl p-4 border border-rose-400/40 space-y-2">
+            <h3 class="text-sm font-extrabold text-rose-200">23. 🎒 Exam-Day Kit & Admit Card Checklist</h3>
+            <div id="n30ExamKitList" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
+          </div>
+
+          <!-- 24. Formal Letter, Application & Essay Builder -->
+          <div class="luxury-card rounded-2xl p-4 border border-cyan-400/40 space-y-2">
+            <h3 class="text-sm font-extrabold text-cyan-200">24. ✉️ Application, Letter & Essay Builder</h3>
+            <div class="flex gap-2">
+              <select id="n30LetterType" class="flex-1 px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-cyan-200 font-bold">
+                <option value="leave">Sick Leave Application (Principal)</option>
+                <option value="hindi_leave">अवकाश प्रार्थना-पत्र (प्रधानाचार्य)</option>
+                <option value="essay">Board Essay Structure (AI & Future)</option>
+              </select>
+              <button type="button" id="btnN30GenLetter" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">Generate</button>
+            </div>
+            <pre id="n30LetterOut" class="p-2 rounded-xl bg-slate-950/90 text-[11px] text-slate-200 whitespace-pre-wrap font-sans max-h-[100px] overflow-y-auto"></pre>
+          </div>
+        </div>
+
+        <!-- PANE 5: 🚀 CAREER, SKILLS & FUTURE-SELF (25–30) -->
+        <div id="n30Pane-pro" class="n30-pane hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 25. Student Resume / Bio-Data Builder (PDF) -->
+          <div class="luxury-card rounded-2xl p-4 border border-amber-400/45 space-y-2">
+            <h3 class="text-sm font-extrabold text-amber-200">25. 📄 Luxury Student Resume Builder (PDF)</h3>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="n30ResName" type="text" value="Ankit Sharma" placeholder="Full Name" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <input id="n30ResSkills" type="text" value="Physics, Maths, Python, Web Dev" placeholder="Key Skills" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            </div>
+            <button type="button" id="btnN30ResPdf" class="w-full py-1.5 rounded-xl diamond-btn text-xs font-extrabold">🖨️ Generate & Print Resume PDF</button>
+          </div>
+
+          <!-- 26. Scholarship & Govt Exam Tracker -->
+          <div class="luxury-card rounded-2xl p-4 border border-emerald-400/40 space-y-2">
+            <h3 class="text-sm font-extrabold text-emerald-200">26. 🎓 Scholarship & Govt Exam Tracker</h3>
+            <div id="n30ScholList" class="space-y-1 text-xs"></div>
+          </div>
+
+          <!-- 27. Student Pocket-Money & Book Budget Planner -->
+          <div class="luxury-card rounded-2xl p-4 border border-sky-400/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-sky-200">27. 💰 Student Book & Pocket Budget</h3>
+              <span id="n30BudgetBal" class="text-xs font-black text-emerald-300">Balance: ₹1500</span>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="n30ExpLabel" type="text" placeholder="खर्च (e.g. NCERT Book)" class="flex-1 px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <input id="n30ExpAmt" type="number" placeholder="₹" class="w-20 px-2 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnN30AddExp" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">+ Add</button>
+            </div>
+          </div>
+
+          <!-- 28. Typing Speed & Accuracy Lab (WPM) -->
+          <div class="luxury-card rounded-2xl p-4 border border-fuchsia-400/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-fuchsia-200">28. ⌨️ SSC Typing Speed & Accuracy Lab</h3>
+              <span id="n30TypeStat" class="font-mono text-xs text-amber-300">0 WPM • 100%</span>
+            </div>
+            <div id="n30TypeTarget" class="text-[11px] text-slate-300 bg-slate-950 p-2 rounded-xl font-mono">Success comes from daily disciplined focus and smart revision.</div>
+            <input id="n30TypeInput" type="text" placeholder="ऊपर की लाइन यहाँ टाइप करें..." class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+          </div>
+
+          <!-- 29. Mini Coding Playground (HTML/CSS/JS) -->
+          <div class="luxury-card rounded-2xl p-4 border border-cyan-400/45 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-extrabold text-cyan-200">29. 💻 Mini Coding Playground (Live Runner)</h3>
+              <button type="button" id="btnN30RunCode" class="px-3 py-1 rounded-xl diamond-btn text-xs font-extrabold">▶ Run Code</button>
+            </div>
+            <textarea id="n30CodeInput" rows="2" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-emerald-300">&lt;h3 style="color:#38bdf8;font-family:sans-serif"&gt;Hello MahaFocusStudy Coder! 🚀&lt;/h3&gt;</textarea>
+            <iframe id="n30CodeOut" sandbox="allow-scripts" class="w-full h-16 rounded-xl bg-slate-950 border border-slate-700"></iframe>
+          </div>
+
+          <!-- 30. Future-Self Time Capsule Letter -->
+          <div class="luxury-card rounded-2xl p-4 border border-amber-400/50 space-y-2">
+            <h3 class="text-sm font-extrabold text-amber-200">30. ⏳ Future-Self Time Capsule Letter</h3>
+            <textarea id="n30CapText" rows="2" placeholder="अपने भविष्य के नाम एक वादा/लक्ष्य लिखें..." class="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
+            <div class="flex gap-2">
+              <input id="n30CapDate" type="date" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnN30LockCap" class="flex-1 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">🔒 Lock Capsule</button>
+            </div>
+            <div id="n30CapStatus" class="text-[11px] text-amber-200"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- TAB: 👑 30 LUXURY PREMIUM FEATURES HUB -->
       <section id="tab-luxury30" class="tab-panel hidden space-y-5">
         <div class="luxury-card diamond-hero-frame rounded-3xl p-5 space-y-3">
@@ -11178,6 +11561,418 @@ TEACHING STYLE (VERY IMPORTANT — TEACH LIKE A REAL PASSIONATE INDIAN TEACHER):
   document.getElementById("btnL30GenQrCard")?.addEventListener("click", () => {
     const c = document.getElementById("l30QrCanvas"); drawQrShareCard();
     const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "MahaFocusStudy_QR_Card.png"; a.click();
+  });
+})();
+
+
+
+// ============================================================================
+// 🚀 NEXT-LEVEL 30 ARENA ENGINE (ALL 30 FEATURES LIVE & INTERACTIVE)
+// ============================================================================
+(function initNextLevel30Arena() {
+  if (window.__next30ArenaInit) return;
+  window.__next30ArenaInit = true;
+
+  const sGet = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } };
+  const sSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  function openN30Pane(pane) {
+    document.querySelectorAll(".n30-pane").forEach(p => p.classList.add("hidden"));
+    document.getElementById("n30Pane-" + pane)?.classList.remove("hidden");
+    document.querySelectorAll(".n30-tab-btn").forEach(b => {
+      const act = b.dataset.n30Pane === pane;
+      b.className = act
+        ? "n30-tab-btn px-3 py-1.5 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold"
+        : "n30-tab-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-extrabold";
+    });
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".n30-tab-btn");
+    if (b) openN30Pane(b.dataset.n30Pane);
+  });
+  document.getElementById("btnDashOpenSims")?.addEventListener("click", () => {
+    if (typeof switchTab === "function") switchTab("next30");
+    openN30Pane("sim");
+  });
+
+  // 1. 2-Speaker AI Revision Podcast
+  document.getElementById("btnN30PlayPod")?.addEventListener("click", () => {
+    const topic = (document.getElementById("n30PodTopic")?.value || "Ray Optics").trim();
+    const lines = [
+      { sp: "Ankit Sir", g: "boy", txt: `स्वागत है चैंपियंस! आज के पॉडकास्ट में मैं और Mahu Maim मिलकर "${topic}" को चुटकियों में आसान बनाएँगे!` },
+      { sp: "Mahu Maim", g: "girl", txt: `बिल्कुल सर! बच्चों, "${topic}" को रटने के बजाय रोज़मर्रा के उदाहरण से समझो—तब परीक्षा में कभी नहीं भूलोगे।` },
+      { sp: "Ankit Sir", g: "boy", txt: `सही कहा मैम! इसका मुख्य नियम, डायग्राम और SI मात्रक हमेशा बॉक्स में लिखें—पूरे नंबर पक्के!` }
+    ];
+    document.getElementById("n30PodScript").innerHTML = lines.map(l => `<div class="p-1.5 rounded-lg bg-slate-950 border border-slate-800"><strong class="${l.g==='boy'?'text-amber-300':'text-pink-300'}">${l.sp}:</strong> ${escapeHtml(l.txt)}</div>`).join("");
+    if (typeof speakVoice === "function") speakVoice(lines.map(l => `${l.sp}: ${l.txt}`).join(" "), true);
+  });
+
+  // 2. AI Debate & GD Arena
+  const DEBATES = {
+    ai: "⚖️ Counter-Argument: अगर हर छात्र केवल AI से होमवर्क करवाएगा, तो क्या उसकी खुद की सोचने की क्षमता कम नहीं होगी? इसका सटीक जवाब दें!",
+    online: "⚖️ Counter-Argument: ऑनलाइन पढ़ाई में फोन डिस्ट्रैक्शन ज़्यादा होता है—आप बिना भटके अनुशासन कैसे बनाए रखेंगे?",
+    mobile: "⚖️ Counter-Argument: स्कूल छात्रों को मोबाइल देने से स्क्रीन-टाइम और आँखों की समस्या बढ़ती है—आप इसके पक्ष में क्या तर्क देंगे?"
+  };
+  document.getElementById("btnN30DebateFire")?.addEventListener("click", () => {
+    const k = document.getElementById("n30DebateTopic")?.value || "ai";
+    document.getElementById("n30DebateOut").textContent = DEBATES[k];
+  });
+
+  // 3. Speed-Writing Pace Trainer
+  let wStart = null;
+  document.getElementById("n30WriteArea")?.addEventListener("input", e => {
+    if (!wStart) wStart = Date.now();
+    const words = e.target.value.trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(0.05, (Date.now() - wStart) / 60000);
+    document.getElementById("n30WriteStats").textContent = `${words} words • ${Math.round(words / mins)} WPM`;
+  });
+
+  // 4. Mistake-Pattern Predictor
+  document.getElementById("btnN30PredictErr")?.addEventListener("click", () => {
+    const mks = sGet("mfs_mistake_vault_v1", []);
+    const signCnt = mks.filter(m => /sign|negative|-|\+|चिह्न/i.test(m)).length;
+    document.getElementById("n30PredictOut").textContent = `📊 Analyzed ${mks.length} logged mistakes: ${signCnt > 0 ? "Sign Convention & Calculation steps पर ज़्यादा ध्यान दें!" : "Concept Revision और SI Units का अभ्यास बढ़ाएँ—आपकी Accuracy 90%+ जा सकती है!"}`;
+  });
+
+  // 5. Hindi-English-Sanskrit Translator
+  const TRANS_DICT = {
+    force: "Force = बल (Hindi) | बलम् (Sanskrit)",
+    energy: "Energy = ऊर्जा (Hindi) | शक्तिः / ऊर्जा (Sanskrit)",
+    light: "Light = प्रकाश (Hindi) | प्रकाशः / ज्योतिः (Sanskrit)",
+    knowledge: "Knowledge = ज्ञान (Hindi) | विद्या / ज्ञानम् (Sanskrit)",
+    truth: "Truth = सत्य (Hindi) | सत्यम् (Sanskrit)",
+    water: "Water = जल / पानी (Hindi) | जलम् / नीरम् (Sanskrit)"
+  };
+  document.getElementById("btnN30Trans")?.addEventListener("click", () => {
+    const w = (document.getElementById("n30TransIn")?.value || "").trim().toLowerCase();
+    document.getElementById("n30TransOut").textContent = TRANS_DICT[w] || `📘 "${w}": लाइव डिटेल ट्रांसलेशन के लिए Online AI Sir/Ma'am में पूछें!`;
+  });
+
+  // 6. Mock Interview & SSB Panel
+  const INT_QS = [
+    "Tell me about yourself and your biggest academic goal in 60 seconds.",
+    "What is your biggest weakness as a student, and how are you improving it?",
+    "If you fail a mock test 15 days before the board exam, what will be your exact plan?",
+    "Why do you want to achieve this career goal, and who inspires you the most?"
+  ];
+  let intIdx = 0;
+  document.getElementById("btnN30NextIntQ")?.addEventListener("click", () => {
+    const q = INT_QS[intIdx++ % INT_QS.length];
+    document.getElementById("n30IntQBox").textContent = `🎤 Panel Q: ${q}`;
+    if (typeof speakVoice === "function") speakVoice(q, true);
+  });
+
+  // 7. Chapter Boss-Fight Quiz
+  const BOSS_QS = [
+    { q: "Speed of light in vacuum is:", opts: ["3×10⁸ m/s", "3×10⁶ m/s", "3×10⁵ m/s", "1.5×10⁸ m/s"], a: 0 },
+    { q: "Unit of Electric Power is:", opts: ["Joule", "Watt", "Volt", "Ampere"], a: 1 },
+    { q: "Chemical formula of Glucose is:", opts: ["C₆H₁₂O₆", "C₁₂H₂₂O₁₁", "CH₄", "H₂SO₄"], a: 0 },
+    { q: "Derivative of x³ is:", opts: ["x²", "3x²", "3x", "x⁴/4"], a: 1 }
+  ];
+  let bossHp = 100, bossIdx = 0;
+  function renderBossQ() {
+    const cur = BOSS_QS[bossIdx % BOSS_QS.length];
+    document.getElementById("n30BossHp").textContent = bossHp <= 0 ? "🏆 BOSS DEFEATED!" : `Boss HP: ${bossHp}/100`;
+    document.getElementById("n30BossBar").style.width = `${Math.max(0, bossHp)}%`;
+    document.getElementById("n30BossQ").textContent = bossHp <= 0 ? "🎉 आपने Optics & Science Boss को हराकर Diamond Loot जीत लिया! (फिर खेलने के लिए कोई भी ऑप्शन दबाएँ)" : cur.q;
+    document.getElementById("n30BossOpts").innerHTML = cur.opts.map((o, i) => `<button type="button" data-boss-opt="${i}" class="p-1.5 rounded-xl bg-slate-950 hover:bg-rose-500/25 border border-slate-700 text-[11px] font-bold text-slate-200">${escapeHtml(o)}</button>`).join("");
+  }
+  renderBossQ();
+  document.addEventListener("click", e => {
+    const bo = e.target.closest("[data-boss-opt]");
+    if (!bo) return;
+    if (bossHp <= 0) { bossHp = 100; bossIdx = 0; renderBossQ(); return; }
+    const cur = BOSS_QS[bossIdx % BOSS_QS.length];
+    if (Number(bo.dataset.bossOpt) === cur.a) bossHp = Math.max(0, bossHp - 25);
+    bossIdx++;
+    renderBossQ();
+  });
+
+  // 8. XP Coin Shop
+  let ownedTitles = sGet("mfs_owned_titles_v1", []);
+  const paintShop = () => {
+    const xp = (typeof state !== "undefined" && state.xp) || 350;
+    const xEl = document.getElementById("n30ShopXp"); if (xEl) xEl.textContent = `XP: ${xp}`;
+    const oEl = document.getElementById("n30ShopOwned"); if (oEl) oEl.textContent = ownedTitles.length ? `Unlocked: ${ownedTitles.join(" • ")}` : "कमाए हुए XP से टाइटल अनलॉक करें!";
+  };
+  paintShop();
+  document.addEventListener("click", e => {
+    const bb = e.target.closest("[data-n30-buy]");
+    if (!bb) return;
+    const [title, costStr] = bb.dataset.n30Buy.split("|");
+    const cost = Number(costStr);
+    if (ownedTitles.includes(title)) return;
+    if (typeof state !== "undefined" && (state.xp || 0) >= cost) {
+      state.xp -= cost; ownedTitles.push(title); sSet("mfs_owned_titles_v1", ownedTitles);
+      if (typeof saveState === "function") saveState();
+      paintShop();
+    } else if (typeof pushHeadsUp === "function") {
+      pushHeadsUp("🪙 Need More XP", `इसके लिए ${cost} XP चाहिए — Focus Mode से XP कमाएँ!`, "amber");
+    }
+  });
+
+  // 9. 75-Hard Topper Challenge
+  let hardDay = sGet("mfs_75hard_day", 1);
+  const HARD_RULES = ["6h Deep Study", "0 Social Reels", "1 Mock Test", "8 Glass Water", "Early Wake-Up", "30m Revision"];
+  const hBox = document.getElementById("n30HardChecks");
+  if (hBox) hBox.innerHTML = HARD_RULES.map(r => `<label class="flex items-center gap-1.5 text-slate-200"><input type="checkbox" class="accent-emerald-400" /><span>${r}</span></label>`).join("");
+  document.getElementById("n30HardDay").textContent = `Day ${hardDay} / 75`;
+  document.getElementById("btnN30CompleteHardDay")?.addEventListener("click", () => {
+    hardDay = Math.min(75, hardDay + 1); sSet("mfs_75hard_day", hardDay);
+    document.getElementById("n30HardDay").textContent = `Day ${hardDay} / 75`;
+  });
+
+  // 10. Memory Palace
+  let loci = sGet("mfs_loci_v1", [{ room: "🚪 Main Door", fact: "Gauss Law: Φ = q/ε₀" }]);
+  const paintLoci = () => {
+    const b = document.getElementById("n30LociList"); if (!b) return;
+    b.innerHTML = loci.map(x => `<div class="px-2 py-1 rounded-lg bg-slate-950 border border-indigo-500/30"><strong>${escapeHtml(x.room)}:</strong> ${escapeHtml(x.fact)}</div>`).join("");
+  };
+  paintLoci();
+  document.getElementById("btnN30AddLoci")?.addEventListener("click", () => {
+    const f = document.getElementById("n30LociFact");
+    if (f?.value.trim()) { loci.unshift({ room: document.getElementById("n30LociRoom")?.value, fact: f.value.trim() }); f.value = ""; sSet("mfs_loci_v1", loci); paintLoci(); }
+  });
+
+  // 11. 60s Mental Math Arena
+  let mScore = 0, mSecs = 60, mAns = null, mInt = null;
+  function nextMathQ() {
+    const a = 6 + Math.floor(Math.random() * 14), b = 3 + Math.floor(Math.random() * 12);
+    mAns = a * b;
+    document.getElementById("n30MathQ").textContent = `${a} × ${b} = ?`;
+  }
+  document.getElementById("btnN30MathGo")?.addEventListener("click", () => {
+    if (!mInt) {
+      mScore = 0; mSecs = 60; nextMathQ();
+      mInt = setInterval(() => {
+        mSecs--;
+        document.getElementById("n30MathStat").textContent = `Score: ${mScore} | ${mSecs}s`;
+        if (mSecs <= 0) { clearInterval(mInt); mInt = null; document.getElementById("n30MathQ").textContent = `Done! (${mScore})`; }
+      }, 1000);
+      return;
+    }
+    const inp = document.getElementById("n30MathAns");
+    if (Number(inp?.value) === mAns) mScore += 10;
+    if (inp) inp.value = "";
+    document.getElementById("n30MathStat").textContent = `Score: ${mScore} | ${mSecs}s`;
+    nextMathQ();
+  });
+
+  // 12. Daily Topper Readiness Score
+  const updateReady = () => {
+    const sl = Number(document.getElementById("n30RSleep")?.value || 7);
+    const fc = Number(document.getElementById("n30RFocus")?.value || 6);
+    const sc = Math.min(100, Math.round((sl >= 7 ? 40 : sl * 5) + fc * 5.5));
+    document.getElementById("n30ReadyScore").textContent = `${sc} / 100`;
+  };
+  ["n30RSleep", "n30RFocus"].forEach(id => document.getElementById(id)?.addEventListener("input", updateReady));
+  updateReady();
+
+  // 13. Interactive Ray Optics Lens Simulator
+  function drawOpticsSim() {
+    const c = document.getElementById("n30OptCanvas"); if (!c) return;
+    const ctx = c.getContext("2d"), W = c.width, H = c.height, cx = W / 2, cy = H / 2;
+    const u = Number(document.getElementById("n30OptU")?.value || -30);
+    const f = Number(document.getElementById("n30OptF")?.value || 15);
+    document.getElementById("n30OptUVal").textContent = u;
+    document.getElementById("n30OptFVal").textContent = f;
+    const invV = (1 / f) + (1 / u);
+    const v = Math.abs(invV) < 0.0001 ? Infinity : (1 / invV);
+    const m = Number.isFinite(v) ? (v / u) : Infinity;
+
+    ctx.fillStyle = "#020617"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+    // Convex lens
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(cx, cy, 7, 48, 0, 0, Math.PI * 2); ctx.stroke();
+    // Focal points
+    ctx.fillStyle = "#34d399";
+    ctx.beginPath(); ctx.arc(cx - f * 2.5, cy, 3, 0, Math.PI * 2); ctx.arc(cx + f * 2.5, cy, 3, 0, Math.PI * 2); ctx.fill();
+    // Object arrow
+    const ox = cx + u * 2.5;
+    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ox, cy); ctx.lineTo(ox, cy - 30); ctx.stroke();
+    // Image arrow
+    if (Number.isFinite(v) && Math.abs(v) < 90) {
+      const ix = cx + v * 2.5, ih = Math.max(-50, Math.min(50, m * 30));
+      ctx.strokeStyle = v > 0 ? "#f43f5e" : "#a855f7"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ix, cy); ctx.lineTo(ix, cy - ih); ctx.stroke();
+      ctx.strokeStyle = "rgba(251,191,36,0.5)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(ox, cy - 30); ctx.lineTo(cx, cy - 30); ctx.lineTo(ix, cy - ih); ctx.stroke();
+    }
+    document.getElementById("n30OptInfo").textContent = Number.isFinite(v)
+      ? `v = ${v.toFixed(1)} cm | m = ${m.toFixed(2)} | ${v > 0 ? "Real & Inverted" : "Virtual & Erect"}`
+      : "Image at Infinity (∞)";
+  }
+  ["n30OptU", "n30OptF"].forEach(id => document.getElementById(id)?.addEventListener("input", drawOpticsSim));
+  drawOpticsSim();
+
+  // 14. Logic Gate Sandbox
+  let gA = 0, gB = 0;
+  function evalGate() {
+    const t = document.getElementById("n30GateType")?.value || "AND";
+    const out = t === "AND" ? (gA & gB) : t === "OR" ? (gA | gB) : t === "NAND" ? Number(!(gA & gB)) : t === "NOR" ? Number(!(gA | gB)) : (gA ^ gB);
+    const el = document.getElementById("n30GateOut");
+    if (el) { el.textContent = `OUT = ${out}`; el.className = out ? "px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black" : "px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-black text-white"; }
+  }
+  document.getElementById("btnN30GateA")?.addEventListener("click", e => { gA = gA ? 0 : 1; e.target.textContent = `Input A: ${gA}`; evalGate(); });
+  document.getElementById("btnN30GateB")?.addEventListener("click", e => { gB = gB ? 0 : 1; e.target.textContent = `Input B: ${gB}`; evalGate(); });
+  document.getElementById("n30GateType")?.addEventListener("change", evalGate);
+  evalGate();
+
+  // 15. 3D Mensuration
+  document.getElementById("btnN30Calc3D")?.addEventListener("click", () => {
+    const sh = document.getElementById("n30ShapeSel")?.value, r = parseFloat(document.getElementById("n30ShapeR")?.value || 7), h = parseFloat(document.getElementById("n30ShapeH")?.value || 10);
+    const pi = Math.PI;
+    let out = "";
+    if (sh === "sphere") out = `Volume = (4/3)πr³ = ${((4/3)*pi*r*r*r).toFixed(2)} | SA = 4πr² = ${(4*pi*r*r).toFixed(2)}`;
+    else if (sh === "cylinder") out = `Volume = πr²h = ${(pi*r*r*h).toFixed(2)} | TSA = 2πr(r+h) = ${(2*pi*r*(r+h)).toFixed(2)}`;
+    else { const l = Math.hypot(r, h); out = `Volume = (1/3)πr²h = ${((1/3)*pi*r*r*h).toFixed(2)} | l = ${l.toFixed(2)} | CSA = πrl = ${(pi*r*l).toFixed(2)}`; }
+    document.getElementById("n30ShapeOut").textContent = out;
+  });
+
+  // 16. India & World Geography Quiz
+  const MAP_QS = [
+    { q: "भारत की सबसे लंबी नदी कौन-सी है?", opts: ["गंगा", "यमुना", "नर्मदा", "कावेरी"], a: 0 },
+    { q: "राजस्थान की राजधानी क्या है?", opts: ["उदयपुर", "जयपुर", "जोधपुर", "अजमेर"], a: 1 },
+    { q: "दुनिया का सबसे बड़ा महाद्वीप कौन-सा है?", opts: ["अफ्रीका", "एशिया", "यूरोप", "ऑस्ट्रेलिया"], a: 1 }
+  ];
+  let mapIdx = 0;
+  function paintMapQ() {
+    const cur = MAP_QS[mapIdx % MAP_QS.length];
+    document.getElementById("n30MapQ").textContent = cur.q;
+    document.getElementById("n30MapOpts").innerHTML = cur.opts.map((o, i) => `<button type="button" data-map-opt="${i}" class="p-1.5 rounded-xl bg-slate-950 border border-slate-700 text-[11px] font-bold text-slate-200">${escapeHtml(o)}</button>`).join("");
+  }
+  paintMapQ();
+  document.getElementById("btnN30MapNext")?.addEventListener("click", () => { mapIdx++; paintMapQ(); });
+  document.addEventListener("click", e => {
+    const mo = e.target.closest("[data-map-opt]");
+    if (!mo) return;
+    const cur = MAP_QS[mapIdx % MAP_QS.length];
+    mo.classList.add(Number(mo.dataset.mapOpt) === cur.a ? "bg-emerald-600" : "bg-rose-600");
+  });
+
+  // 18. Organic Chemistry IUPAC Lab
+  const ORG_INFO = {
+    oh: "Alcohol (R–OH) • Formula: CₙH₂ₙ₊₁OH • Example: CH₃CH₂OH (Ethanol)",
+    cho: "Aldehyde (R–CHO) • Formula: CₙH₂ₙO • Example: CH₃CHO (Ethanal)",
+    cooh: "Carboxylic Acid (R–COOH) • Example: CH₃COOH (Ethanoic Acid / Vinegar)",
+    co: "Ketone (R–CO–R') • Example: CH₃COCH₃ (Propanone / Acetone)",
+    nh2: "Amine (R–NH₂) • Example: CH₃NH₂ (Methanamine)"
+  };
+  const paintOrg = () => { const el = document.getElementById("n30OrgOut"); if (el) el.textContent = ORG_INFO[document.getElementById("n30OrgGroup")?.value || "oh"]; };
+  document.getElementById("n30OrgGroup")?.addEventListener("change", paintOrg); paintOrg();
+
+  // 19. Cornell Notes PDF
+  document.getElementById("btnN30CornellPdf")?.addEventListener("click", () => {
+    const txt = `KEYWORDS:\n${document.getElementById("n30CornCue")?.value}\n\nMAIN NOTES:\n${document.getElementById("n30CornMain")?.value}\n\nSUMMARY:\n${document.getElementById("n30CornSum")?.value}`;
+    if (typeof printAsPdf === "function") printAsPdf("Cornell Study Notes", txt);
+  });
+
+  // 20. Adaptive Flow Pomodoro
+  let flowSecs = 1500, flowInt = null;
+  const paintFlow = () => { const el = document.getElementById("n30FlowDisplay"); if (el) el.textContent = `${String(Math.floor(flowSecs/60)).padStart(2,"0")}:${String(flowSecs%60).padStart(2,"0")}`; };
+  document.getElementById("btnN30FlowStart")?.addEventListener("click", () => {
+    if (flowInt) { clearInterval(flowInt); flowInt = null; return; }
+    flowInt = setInterval(() => { if (flowSecs > 0) { flowSecs--; paintFlow(); } else { clearInterval(flowInt); flowInt = null; } }, 1000);
+  });
+  document.getElementById("btnN30FlowExtend")?.addEventListener("click", () => { flowSecs += 600; paintFlow(); });
+
+  // 21. Syllabus Progress Trackers
+  [["n30SylPIn","n30SylP"],["n30SylCIn","n30SylC"],["n30SylMIn","n30SylM"],["n30SylBIn","n30SylB"]].forEach(([i, o]) => {
+    document.getElementById(i)?.addEventListener("input", e => { document.getElementById(o).textContent = e.target.value; });
+  });
+
+  // 22. Formula Matching Game
+  const PAIRS = [["Ohm's Law","V = I·R"],["Force","F = m·a"],["Kinetic Energy","½mv²"],["Lens Power","P = 1/f"]];
+  let pickLeft = null, matchedCnt = 0;
+  const mb = document.getElementById("n30MatchBoard");
+  if (mb) {
+    const lefts = PAIRS.map((p, i) => `<button type="button" data-ml="${i}" class="p-1.5 rounded-lg bg-slate-950 border border-purple-400/40 text-purple-200 font-bold">${p[0]}</button>`);
+    const rights = PAIRS.slice().reverse().map((p, ri) => `<button type="button" data-mr="${PAIRS.length-1-ri}" class="p-1.5 rounded-lg bg-slate-950 border border-amber-400/40 text-amber-200 font-mono font-bold">${p[1]}</button>`);
+    mb.innerHTML = lefts.map((l, i) => l + rights[i]).join("");
+  }
+  document.addEventListener("click", e => {
+    const ml = e.target.closest("[data-ml]"); if (ml) { pickLeft = ml.dataset.ml; return; }
+    const mr = e.target.closest("[data-mr]");
+    if (mr && pickLeft !== null) {
+      if (mr.dataset.mr === pickLeft) { matchedCnt++; mr.classList.add("bg-emerald-700"); document.getElementById("n30MatchScore").textContent = `Matched: ${matchedCnt}/4`; }
+      pickLeft = null;
+    }
+  });
+
+  // 23. Exam-Day Kit Checklist
+  const KIT = ["🪪 Admit Card", "🖊️ 2 Blue/Black Pens", "📐 Geometry Box", "💧 Transparent Water", "⌚ Analog Watch", "🆔 School ID"];
+  const kb = document.getElementById("n30ExamKitList");
+  if (kb) kb.innerHTML = KIT.map(k => `<label class="flex items-center gap-1.5 text-slate-200"><input type="checkbox" class="accent-rose-400" /><span>${k}</span></label>`).join("");
+
+  // 24. Letter & Essay Builder
+  const LETTERS = {
+    leave: "To,\nThe Principal,\nSubject: Application for 2 days sick leave.\nRespected Sir/Madam,\nI am unable to attend school due to fever. Kindly grant me leave for 2 days.\nYours obediently,\n[Your Name]",
+    hindi_leave: "सेवा में,\nश्रीमान प्रधानाचार्य महोदय,\nविषय: 2 दिन के अवकाश हेतु प्रार्थना-पत्र।\nमहोदय, सविनय निवेदन है कि मुझे बुखार आने के कारण 2 दिन का अवकाश प्रदान करने की कृपा करें।\nआपका आज्ञाकारी शिष्य/शिष्या",
+    essay: "Title: Role of AI in Modern Education\n1. Introduction: AI transforms personalized learning.\n2. Benefits: 24×7 doubt solving, visual diagrams & adaptive tests.\n3. Caution: Avoid over-dependence; build core thinking.\n4. Conclusion: Human teacher + AI = Best future!"
+  };
+  document.getElementById("btnN30GenLetter")?.addEventListener("click", () => {
+    document.getElementById("n30LetterOut").textContent = LETTERS[document.getElementById("n30LetterType")?.value || "leave"];
+  });
+
+  // 25. Resume PDF
+  document.getElementById("btnN30ResPdf")?.addEventListener("click", () => {
+    const txt = `STUDENT RESUME\nName: ${document.getElementById("n30ResName")?.value}\nSkills: ${document.getElementById("n30ResSkills")?.value}\nPlatform: MahaFocusStudy Pro Scholar\nGenerated: ${new Date().toLocaleDateString()}`;
+    if (typeof printAsPdf === "function") printAsPdf("Student Resume", txt);
+  });
+
+  // 26. Scholarship Tracker
+  const SCHOLS = ["UP Scholarship (Post-Matric)", "National Scholarship Portal (NSP)", "JEE / NEET / CUET Registration", "NDA / SSC Exam Calendar"];
+  const sb = document.getElementById("n30ScholList");
+  if (sb) sb.innerHTML = SCHOLS.map(s => `<div class="flex justify-between items-center px-2.5 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/30"><span>${s}</span><select class="bg-slate-900 text-emerald-300 text-[10px] rounded px-1.5 py-0.5"><option>Preparing</option><option>Applied ✅</option><option>Done 🏆</option></select></div>`).join("");
+
+  // 27. Student Budget
+  let bal = sGet("mfs_budget_bal", 1500);
+  const paintBal = () => { const e = document.getElementById("n30BudgetBal"); if (e) e.textContent = `Balance: ₹${bal}`; };
+  paintBal();
+  document.getElementById("btnN30AddExp")?.addEventListener("click", () => {
+    const amt = Number(document.getElementById("n30ExpAmt")?.value || 0);
+    if (amt > 0) { bal = Math.max(0, bal - amt); sSet("mfs_budget_bal", bal); document.getElementById("n30ExpAmt").value = ""; paintBal(); }
+  });
+
+  // 28. Typing Speed Lab
+  let tStart = null;
+  document.getElementById("n30TypeInput")?.addEventListener("input", e => {
+    if (!tStart) tStart = Date.now();
+    const target = document.getElementById("n30TypeTarget")?.textContent || "";
+    const val = e.target.value;
+    let ok = 0; for (let i = 0; i < val.length; i++) if (val[i] === target[i]) ok++;
+    const acc = val.length ? Math.round((ok / val.length) * 100) : 100;
+    const wpm = Math.round((val.length / 5) / Math.max(0.05, (Date.now() - tStart) / 60000));
+    document.getElementById("n30TypeStat").textContent = `${wpm} WPM • ${acc}%`;
+  });
+
+  // 29. Mini Coding Playground
+  const runMiniCode = () => {
+    const f = document.getElementById("n30CodeOut");
+    if (f) f.srcdoc = document.getElementById("n30CodeInput")?.value || "";
+  };
+  document.getElementById("btnN30RunCode")?.addEventListener("click", runMiniCode);
+  runMiniCode();
+
+  // 30. Future-Self Time Capsule
+  const paintCap = () => {
+    const cap = sGet("mfs_time_capsule_v1", null);
+    const st = document.getElementById("n30CapStatus");
+    if (!st) return;
+    if (!cap) { st.textContent = "अभी कोई Time Capsule लॉक नहीं है।"; return; }
+    const unlocked = new Date() >= new Date(cap.date + "T00:00:00");
+    st.textContent = unlocked ? `🔓 Unlocked (${cap.date}): "${cap.text}"` : `🔒 Locked until ${cap.date} — परीक्षा के दिन अपने आप खुलेगा!`;
+  };
+  paintCap();
+  document.getElementById("btnN30LockCap")?.addEventListener("click", () => {
+    const t = (document.getElementById("n30CapText")?.value || "").trim();
+    const d = document.getElementById("n30CapDate")?.value || new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+    if (!t) return;
+    sSet("mfs_time_capsule_v1", { text: t, date: d });
+    document.getElementById("n30CapText").value = "";
+    paintCap();
   });
 })();
 
