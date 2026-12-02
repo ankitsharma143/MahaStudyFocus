@@ -1,0 +1,25 @@
+{
+  "name": "MahaFocusStudy — Luxury Diamond AI Study ERP",
+  "short_name": "MahaFocusStudy",
+  "description": "AI Sir & Ma'am Personal Teacher, Sweet-Voice Wake-Up Alarm, 40Hz Focus Beats, Smart Flashcards, Exam ERP & Cross-Device Auto-Sync.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
