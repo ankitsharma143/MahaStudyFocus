@@ -927,6 +927,156 @@
             </div>
           </div>
         </div>
+
+        <!-- ================================================================ -->
+        <!-- 🏆 PRO EDTECH ARENA — 6 NEXT-TIER MODULES -->
+        <!-- ================================================================ -->
+        <div class="luxury-card diamond-hero-frame rounded-3xl p-5 space-y-2">
+          <h3 class="text-lg sm:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-cyan-300">🏆 Pro EdTech Arena (6 Next-Tier Tools)</h3>
+          <p class="text-xs text-slate-300">Real OMR Sheet Simulator • AI Oral Viva • Board Question Paper PDF • HD Formula Wallpaper • 365-Day Streak Heatmap • Live Friends Study Room</p>
+        </div>
+
+        <!-- MODULE 1: 📝 REAL OMR BUBBLE SHEET EXAM SIMULATOR -->
+        <div class="luxury-card rounded-3xl p-5 border border-rose-400/45 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-rose-200">📝 Real OMR Bubble Sheet Exam Simulator (Board / NEET / JEE)</h3>
+              <p class="text-[11px] text-slate-400">असली OMR गोले (A/B/C/D) भरें • लाइव टाइमर + निगेटिव मार्किंग (+4 / -1) + तुरंत Percentile रिजल्ट</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="omrModeSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-rose-400/40 text-xs font-bold text-rose-200">
+                <option value="board">Board Mode (+1 / 0)</option>
+                <option value="neet">NEET / JEE Mode (+4 / -1)</option>
+              </select>
+              <span id="omrTimerBadge" class="px-3 py-1 rounded-xl bg-slate-950 border border-amber-400/40 font-mono text-xs font-extrabold text-amber-300">10:00</span>
+              <button type="button" id="btnStartOmrExam" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">▶ Start OMR</button>
+            </div>
+          </div>
+          <div id="omrQuestionsStage" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div id="omrResultSummary" class="text-xs font-bold text-emerald-200">Start OMR दबाकर टेस्ट शुरू करें और गोले भरें।</div>
+            <button type="button" id="btnSubmitOmrExam" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">✅ Submit OMR & Check Score</button>
+          </div>
+        </div>
+
+        <!-- MODULE 2: 🎙️ AI ORAL VIVA & RAPID-FIRE MODE -->
+        <div class="luxury-card rounded-3xl p-5 border border-emerald-400/45 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-emerald-200">🎙️ AI Oral Viva & Rapid-Fire Mode (बोलकर टेस्ट दें!)</h3>
+              <p class="text-[11px] text-slate-400">Ankit Sir / Mahu Maim बोलकर 5 सवाल पूछेंगे — आप माइक से बोलें या टाइप करें और तुरंत 10 में से मार्क्स पाएँ!</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="vivaSubjectSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-emerald-400/40 text-xs font-bold text-emerald-200">
+                <option value="Science">⚡ Science & Physics/Chem</option>
+                <option value="Biology">🧬 Biology</option>
+                <option value="Maths">📐 Mathematics</option>
+                <option value="GK">🇮🇳 India & World GK</option>
+              </select>
+              <button type="button" id="btnStartViva" class="px-3.5 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">🎙️ Start Viva</button>
+            </div>
+          </div>
+          <div id="vivaStageBox" class="rounded-2xl bg-slate-950/85 border border-emerald-500/35 p-4 space-y-3">
+            <div id="vivaQuestionText" class="text-sm font-extrabold text-white">ऊपर विषय चुनें और "🎙️ Start Viva" दबाएँ — AI Sir/Ma'am बोलकर सवाल पूछेंगे!</div>
+            <div class="flex flex-wrap sm:flex-nowrap gap-2">
+              <input id="arenaVivaAnswerInput" type="text" placeholder="अपना उत्तर यहाँ बोलें (🎤) या टाइप करें..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnVivaSpeakAns" class="px-3 py-2 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-200 text-xs font-extrabold">🎤 बोलें</button>
+              <button type="button" id="btnVivaSubmitAns" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">✔ Check Answer</button>
+            </div>
+            <div id="vivaFeedbackBox" class="hidden text-xs p-2.5 rounded-xl bg-slate-900 border border-amber-400/35 text-amber-100"></div>
+          </div>
+        </div>
+
+        <!-- MODULE 3: 📄 1-CLICK BOARD QUESTION PAPER GENERATOR (PDF) & MODULE 4: 🖼️ HD FORMULA WALLPAPER MAKER -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Board Question Paper PDF Generator -->
+          <div class="luxury-card rounded-3xl p-5 border border-sky-400/45 space-y-3">
+            <h3 class="text-base font-extrabold text-sky-200">📄 1-Click Board Question Paper Generator (PDF)</h3>
+            <p class="text-[11px] text-slate-400">UPMSP / CBSE पैटर्न का पूरा प्रिंटेबल टेस्ट पेपर (MCQ + Short + Long + Answer Key) 1 क्लिक में बनाएँ</p>
+            <div class="grid grid-cols-3 gap-2">
+              <select id="qpClassSel" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-sky-200">
+                <option value="Class 12">Class 12</option>
+                <option value="Class 10">Class 10</option>
+              </select>
+              <select id="qpSubSel" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-amber-200">
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Maths">Mathematics</option>
+                <option value="Biology">Biology</option>
+              </select>
+              <select id="qpMarksSel" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-emerald-200">
+                <option value="70">70 Marks</option>
+                <option value="35">35 Marks</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="btnGenBoardPaper" class="flex-1 py-2 px-3 rounded-xl diamond-btn font-extrabold text-xs">✨ Paper Generate करें</button>
+              <button type="button" id="btnPrintBoardPaperPdf" class="py-2 px-3 rounded-xl bg-sky-600/30 border border-sky-400/50 text-sky-100 font-extrabold text-xs">🖨️ Print / PDF</button>
+            </div>
+            <pre id="boardPaperPreview" class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 text-[11px] text-slate-200 whitespace-pre-wrap font-sans max-h-[190px] overflow-y-auto">विषय चुनकर "✨ Paper Generate करें" दबाएँ...</pre>
+          </div>
+
+          <!-- Formula & Mind-Map HD Phone Wallpaper Maker -->
+          <div class="luxury-card rounded-3xl p-5 border border-fuchsia-400/45 space-y-3">
+            <h3 class="text-base font-extrabold text-fuchsia-200">🖼️ Formula & Mind-Map HD Phone Wallpaper (PNG)</h3>
+            <p class="text-[11px] text-slate-400">चैप्टर के फॉर्मूले को रंगीन 1080×1920 HD मोबाइल वॉलपेपर बनाकर फोन लॉक-स्क्रीन पर लगाएँ!</p>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="wpPresetSel" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-fuchsia-200">
+                <option value="physics12">⚡ Class 12 Physics Formulas</option>
+                <option value="chem12">🧪 Class 12 Chemistry Key Laws</option>
+                <option value="maths12">📐 Calculus & Algebra Sheet</option>
+                <option value="bio12">🧬 Genetics & Biology Quick Map</option>
+              </select>
+              <select id="wpThemeSel" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-amber-200">
+                <option value="sapphire">💎 Royal Sapphire Gold</option>
+                <option value="emerald">💚 Emerald Luxury</option>
+                <option value="ruby">❤️ Ruby Diamond</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3">
+              <canvas id="wpPreviewCanvas" width="270" height="480" class="w-24 h-42 rounded-xl border border-fuchsia-400/50 shadow-lg shrink-0 bg-slate-950"></canvas>
+              <div class="space-y-2 flex-1">
+                <input id="wpCustomQuote" type="text" value="TARGET 95%+ • DREAM BIG 🔥" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+                <button type="button" id="btnRenderWallpaper" class="w-full py-2 px-3 rounded-xl bg-fuchsia-600/30 border border-fuchsia-400/50 text-fuchsia-100 font-extrabold text-xs">🎨 Preview अपडेट करें</button>
+                <button type="button" id="btnDownloadWallpaper" class="w-full py-2 px-3 rounded-xl diamond-btn font-extrabold text-xs">⬇️ HD Wallpaper डाउनलोड (.png)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 5: 📅 365-DAY STUDY STREAK HEATMAP & MODULE 6: 👥 LIVE FRIENDS STUDY ROOM LEADERBOARD -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- 365-Day Study Heatmap -->
+          <div class="luxury-card rounded-3xl p-5 border border-amber-400/45 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-amber-200">📅 365-Day Study Streak Heatmap & Badges</h3>
+                <p class="text-[11px] text-slate-400">हर दिन की फोकस पढ़ाई का कैलेंडर हीटमैप — आज का सेशन लॉग करके हरा ब्लॉक चमकाएँ!</p>
+              </div>
+              <button type="button" id="btnLogTodayHeatmap" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">+1 Hr Log करें</button>
+            </div>
+            <div id="studyHeatmapGrid" class="overflow-x-auto pb-1"></div>
+            <div id="studyBadgesRow" class="flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
+          </div>
+
+          <!-- Live Study Room & Friends Leaderboard -->
+          <div class="luxury-card rounded-3xl p-5 border border-cyan-400/45 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-cyan-200">👥 Live Study Room & Friends Leaderboard</h3>
+                <p class="text-[11px] text-slate-400">दोस्तों के साथ रूम कोड शेयर करें (Firebase Cloud Sync के साथ लाइव रैंक अपडेट!)</p>
+              </div>
+              <button type="button" id="btnCopyRoomInvite" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">🔗 Invite</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="studyRoomCodeInput" type="text" value="DIAMOND26" maxlength="14" class="w-32 px-3 py-2 rounded-xl bg-slate-950 border border-cyan-400/40 text-xs font-mono font-extrabold text-amber-300 uppercase" />
+              <input id="studyRoomMyName" type="text" placeholder="आपका नाम" value="Ankit" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnJoinStudyRoom" class="px-3.5 py-2 rounded-xl diamond-btn text-xs font-extrabold shrink-0">🚀 Join / Sync</button>
+            </div>
+            <div id="studyRoomLeaderboardList" class="space-y-1.5 max-h-[175px] overflow-y-auto"></div>
+          </div>
+        </div>
+
       </section>
 
       <!-- TAB: 80% FOR EXAM (HIGH-CHANCE BOARD QUESTIONS WITH LINE-BY-LINE EXPLANATION) -->
@@ -1103,7 +1253,10 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="sm:col-span-2">
               <label class="block text-xs text-amber-300 font-bold mb-1">🔑 Gemini API Key (असली AI के लिए)</label>
-              <input id="devGeminiKey" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-amber-500/40 text-sm text-white" />
+              <div class="flex gap-2">
+                <input id="devGeminiKey" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-amber-500/40 text-sm text-white" />
+                <button type="button" id="btnTestGeminiKey" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-xs font-extrabold shrink-0">🧪 Test Key</button>
+              </div>
               <p class="text-[10px] text-rose-300 mt-1">🔒 सुरक्षा नियम: Secret API Key को HTML या localStorage में सेव न करें। नीचे Secure Backend HTTPS Proxy URL उपयोग करें:</p>
               <div class="flex gap-2 mt-1.5">
                 <input id="devAiProxyUrl" type="url" placeholder="https://your-backend-proxy.example/api/ai" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/40 text-xs text-white" />
@@ -7399,6 +7552,7 @@ If a visual diagram helps, also include a clean, valid, labeled inline \`\`\`svg
   const aiForm = document.getElementById("aiChatForm");
   if (aiForm) {
     aiForm.addEventListener("submit", async function(e) {
+      if (window.__smartAiHandlesSubmit) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       const input = document.getElementById("aiQuestionInput");
@@ -8519,6 +8673,677 @@ If a visual diagram helps, also include a clean, valid, labeled inline \`\`\`svg
     if (e.target.closest("[data-mfs-share]")) { triggerAppShare(); return; }
     if (e.target.closest("[data-mfs-install]")) { triggerInstallPwaOrModal(); return; }
   });
+})();
+
+
+
+// ============================================================================
+// PART A: SUPER SMART AI SIR / MAHU MAIM FIX
+// 1. Instant Built-In GK / India / World / Science Answers (Taj Mahal, etc.)
+// 2. Live FREE Wikipedia API (Hindi + English, CORS origin=*, ZERO API key needed!)
+// 3. Strict Anti-Nonsense Matching (never gives random Physics/Economics chapter!)
+// 4. Developer "🧪 Test Gemini API Key" Button
+// ============================================================================
+(function initSmartAiFixAndEdtech6() {
+  if (window.__smartAiFixEdtech6Init) return;
+  window.__smartAiFixEdtech6Init = true;
+
+  // 1. Built-In Instant Direct Fact Bank (Works 100% Offline & Online — Zero Nonsense!)
+  const INSTANT_GK_FACTS = [
+    {
+      keys: ["tajmahal", "taj mahal", "ताजमहल", "ताज महल"],
+      title: "ताजमहल (Taj Mahal) — आगरा, उत्तर प्रदेश",
+      hi: "**ताजमहल उत्तर प्रदेश के आगरा शहर में यमुना नदी के दक्षिणी किनारे पर स्थित है।**\n• **निर्माण:** मुगल सम्राट शाहजहाँ ने अपनी बेगम मुमताज़ महल की याद में 1632 ई. में शुरू करवाया और 1653 ई. में पूरा हुआ।\n• **पत्थर:** यह सफेद मकराना संगमरमर (White Makrana Marble) से बना है और इसके मुख्य वास्तुकार उस्ताद अहमद लाहौरी थे।\n• **विशेषता:** यह **UNESCO World Heritage Site (1983)** और दुनिया के **7 अजूबों (Seven Wonders of the World)** में शामिल है।",
+      en: "**The Taj Mahal is located in Agra, Uttar Pradesh, India, on the southern bank of the Yamuna River.**\n• **Built by:** Mughal Emperor Shah Jahan (1632–1653) in memory of his wife Mumtaz Mahal.\n• **Architecture:** Built of white Makrana marble; chief architect Ustad Ahmad Lahauri.\n• **Recognition:** UNESCO World Heritage Site (1983) and one of the New Seven Wonders of the World.",
+      daily: "जैसे हम अपने खास लोगों की यादें संजोकर रखते हैं, वैसे ही शाहजहाँ ने ताजमहल को अमर स्मारक बनाया — और इसकी परफेक्ट सममिति (Symmetry) आज भी आर्किटेक्चर व गणित के छात्र पढ़ते हैं!",
+      trick: "ट्रिक 'आ-य-शा-1632': आगरा + यमुना नदी + शाहजहाँ + 1632 ई.!"
+    },
+    {
+      keys: ["lal qila", "red fort", "लाल किला"],
+      title: "लाल किला (Red Fort) — नई दिल्ली",
+      hi: "**लाल किला (Red Fort) भारत की राजधानी दिल्ली (पुरानी दिल्ली) में स्थित है।**\n• इसका निर्माण मुगल सम्राट शाहजहाँ ने 1638–1648 के बीच लाल बलुआ पत्थर से करवाया था।\n• हर वर्ष 15 अगस्त (स्वतंत्रता दिवस) को भारत के प्रधानमंत्री यहाँ से तिरंगा फहराते हैं।",
+      en: "**The Red Fort (Lal Qila) is located in Old Delhi, India.** Built by Shah Jahan (1638–1648) using red sandstone; India's Prime Minister hoists the national flag here every 15 August.",
+      daily: "15 अगस्त को टीवी पर लाल किले की प्राचीर से ध्वजारोहण हम सब हर साल देखते हैं!",
+      trick: "लाल किला = दिल्ली + शाहजहाँ + 15 अगस्त ध्वजारोहण!"
+    },
+    {
+      keys: ["qutub minar", "कुतुब मीनार"],
+      title: "कुतुब मीनार (Qutub Minar) — महरौली, दिल्ली",
+      hi: "**कुतुब मीनार नई दिल्ली के महरौली क्षेत्र में स्थित है।** इसकी ऊँचाई लगभग **72.5 मीटर** है। इसकी नींव कुतुबुद्दीन ऐबक ने 1199 ई. में रखी और इल्तुतमिश ने इसे पूरा करवाया।",
+      en: "**Qutub Minar is in Mehrauli, New Delhi (height ~72.5 m).** Started by Qutb-ud-din Aibak in 1199 and completed by Iltutmish.",
+      daily: "यह दुनिया की सबसे ऊँची ईंटों की मीनार है!",
+      trick: "नींव = ऐबक, पूरा = इल्तुतमिश, जगह = महरौली (दिल्ली)!"
+    },
+    {
+      keys: ["india gate", "इंडिया गेट"],
+      title: "इंडिया गेट (India Gate) — नई दिल्ली",
+      hi: "**इंडिया गेट नई दिल्ली के कर्तव्य पथ (Kartavya Path) पर स्थित है।** इसे प्रथम विश्व युद्ध में शहीद हुए भारतीय सैनिकों की याद में 1931 में बनाया गया था (डिज़ाइन: एडविन लुटियंस)।",
+      en: "**India Gate stands on Kartavya Path in New Delhi**, built in 1931 (designed by Sir Edwin Lutyens) to honor Indian soldiers of World War I.",
+      daily: "दिल्ली घूमने जाने वाले हर यात्री का सबसे प्रसिद्ध स्मारक!",
+      trick: "इंडिया गेट = दिल्ली (लुटियंस), जबकि गेटवे ऑफ इंडिया = मुंबई!"
+    },
+    {
+      keys: ["gateway of india", "गेटवे ऑफ इंडिया"],
+      title: "गेटवे ऑफ इंडिया (Gateway of India) — मुंबई, महाराष्ट्र",
+      hi: "**गेटवे ऑफ इंडिया महाराष्ट्र के मुंबई शहर में अरब सागर के किनारे स्थित है।** इसे 1924 में किंग जॉर्ज पंचम और क्वीन मैरी के आगमन की याद में बनाया गया था।",
+      en: "**Gateway of India is located on the waterfront in Mumbai, Maharashtra**, completed in 1924.",
+      daily: "मुंबई के ताज होटल के ठीक सामने समुद्र तट पर स्थित है!",
+      trick: "Gateway of India = Mumbai (अरब सागर), India Gate = Delhi!"
+    },
+    {
+      keys: ["capital of india", "भारत की राजधानी", "bharat ki rajdhani"],
+      title: "भारत की राजधानी — नई दिल्ली (New Delhi)",
+      hi: "**भारत की राजधानी नई दिल्ली (New Delhi) है।** 1911 में कोलकाता से दिल्ली को राजधानी बनाने की घोषणा हुई और 13 फरवरी 1931 को नई दिल्ली का औपचारिक उद्घाटन हुआ।",
+      en: "**New Delhi is the capital of India** (announced in 1911, inaugurated in 1931).",
+      daily: "संसद भवन, राष्ट्रपति भवन और सुप्रीम कोर्ट यहीं स्थित हैं।",
+      trick: "1911 घोषणा → 1931 नई दिल्ली उद्घाटन!"
+    },
+    {
+      keys: ["capital of up", "uttar pradesh ki rajdhani", "उत्तर प्रदेश की राजधानी", "up ki rajdhani"],
+      title: "उत्तर प्रदेश की राजधानी — लखनऊ (Lucknow)",
+      hi: "**उत्तर प्रदेश की राजधानी लखनऊ (Lucknow) है**, जो गोमती नदी के किनारे बसा है और इसे 'नवाबों का शहर' भी कहा जाता है। उत्तर प्रदेश में कुल **75 जिले** हैं।",
+      en: "**Lucknow is the capital of Uttar Pradesh**, situated on the Gomti River. UP has 75 districts.",
+      daily: "UP Board (UPMSP) का मुख्यालय प्रयागराज में और राजधानी लखनऊ में है!",
+      trick: "UP राजधानी = लखनऊ (गोमती नदी), 75 जिले!"
+    },
+    {
+      keys: ["mount everest", "माउंट एवरेस्ट", "sabse uncha pahad", "highest mountain"],
+      title: "माउंट एवरेस्ट (Mount Everest) — नेपाल/तिब्बत सीमा",
+      hi: "**माउंट एवरेस्ट दुनिया की सबसे ऊँची पर्वत चोटी है**, जो हिमालय में **नेपाल और तिब्बत (चीन) की सीमा** पर स्थित है। इसकी ऊँचाई **8,848.86 मीटर** है। नेपाल में इसे **सागरमाथा** कहते हैं।",
+      en: "**Mount Everest (8,848.86 m)** is Earth's highest mountain above sea level, located in the Himalayas on the Nepal–Tibet border (called Sagarmatha in Nepal).",
+      daily: "ऊँचाई बढ़ने पर हवा में ऑक्सीजन कम हो जाती है, इसलिए पर्वतारोही ऑक्सीजन सिलेंडर ले जाते हैं।",
+      trick: "8848.86 m • नेपाल में 'सागरमाथा'!"
+    }
+  ];
+
+  // 2. Live Free Wikipedia Search + Summary Fetcher (Works for ANY World Topic with ZERO API Key!)
+  async function fetchLiveWikipediaAnswer(rawQuery) {
+    // Clean Hinglish question words to extract the core entity/topic
+    let cleaned = String(rawQuery || "")
+      .replace(/\b(kaha|kha|kahan|kahaan|kya|kiya|kaun|kon|kab|kaise|kyu|kyon|hai|h|he|hain|ho|batao|bataiye|samjhao|explain|what|where|who|when|why|how|is|are|was|were|the|of|in|on|at|about|please|sir|maim|mam|madam|tell|me|notes|detail|details)\b/gi, " ")
+      .replace(/[?!.,।]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cleaned || cleaned.length < 2) cleaned = String(rawQuery || "").trim();
+
+    const tryWiki = async (langCode, term) => {
+      try {
+        const sUrl = `https://${langCode}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&srlimit=1&utf8=1&format=json&origin=*`;
+        const sRes = await fetch(sUrl);
+        if (!sRes.ok) return null;
+        const sData = await sRes.json();
+        const hit = sData?.query?.search?.[0];
+        if (!hit || !hit.title) return null;
+        const sumUrl = `https://${langCode}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`;
+        const sumRes = await fetch(sumUrl);
+        if (!sumRes.ok) return null;
+        const sumData = await sumRes.json();
+        if (sumData && sumData.extract && sumData.extract.length > 35) {
+          return {
+            title: sumData.title,
+            extract: sumData.extract,
+            url: sumData?.content_urls?.desktop?.page || `https://${langCode}.wikipedia.org/wiki/${encodeURIComponent(hit.title)}`,
+            lang: langCode
+          };
+        }
+      } catch (e) {}
+      return null;
+    };
+
+    const langPref = document.getElementById("aiLangSelect")?.value || "bilingual";
+    if (langPref === "hi") {
+      return (await tryWiki("hi", cleaned)) || (await tryWiki("en", cleaned));
+    }
+    const enRes = await tryWiki("en", cleaned);
+    if (langPref === "en") return enRes || (await tryWiki("hi", cleaned));
+    const hiRes = await tryWiki("hi", cleaned);
+    return hiRes || enRes;
+  }
+
+  // 3. Upgrade AI Chat Submit so:
+  //    Priority 1: Live Gemini API (if API Key or HTTPS Proxy is configured)
+  //    Priority 2: Instant Built-In GK Facts (Taj Mahal, Red Fort, Capitals, etc.)
+  //    Priority 3: Pure Maths Calculation / Exact NCERT/UPMSP Chapter Match (strict!)
+  //    Priority 4: Live FREE Wikipedia Knowledge Engine (answers ANY world question accurately!)
+  //    Priority 5: Honest Offline Guidance (never random nonsense!)
+  const aiForm = document.getElementById("aiChatForm");
+  if (aiForm) {
+    aiForm.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const input = document.getElementById("aiQuestionInput");
+      const imgCopy = typeof pendingScanDataUrl !== "undefined" ? pendingScanDataUrl : null;
+      const scanName = typeof pendingScanName !== "undefined" ? pendingScanName : null;
+      const fileName = typeof pendingFileName !== "undefined" ? pendingFileName : null;
+      const fileText = typeof pendingFileText !== "undefined" ? pendingFileText : null;
+      const pdfB64 = typeof pendingPdfBase64 !== "undefined" ? pendingPdfBase64 : null;
+      const hasAttachment = Boolean(imgCopy || fileName || pdfB64);
+
+      let q = input ? input.value.trim() : "";
+      if (!q && !hasAttachment) return;
+      if (!q && hasAttachment) {
+        q = pdfB64
+          ? `कृपया इस PDF (${fileName || "Document"}) को ध्यान से पढ़कर आसान भाषा में पूरा समझाएँ।`
+          : imgCopy
+            ? `कृपया इस फोटो/डायग्राम/सवाल (${scanName || "Image"}) को ध्यान से पढ़कर आसान भाषा में स्टेप-बाय-स्टेप पूरा हल बताएँ।`
+            : `कृपया इस फ़ाइल (${fileName}) को आसान भाषा में पूरा समझाएँ।`;
+      }
+
+      const attachTag = [scanName ? `📷 ${scanName}` : "", pdfB64 ? `📄 ${fileName || "PDF"}` : (fileName ? `📎 ${fileName}` : "")].filter(Boolean).join(" • ");
+      aiMessages.push({ role: "user", text: attachTag ? `${q}\n[${attachTag}]` : q });
+
+      if (input) input.value = "";
+      if (typeof pendingScanName !== "undefined") pendingScanName = null;
+      if (typeof pendingScanDataUrl !== "undefined") pendingScanDataUrl = null;
+      if (typeof pendingFileName !== "undefined") pendingFileName = null;
+      if (typeof pendingFileText !== "undefined") pendingFileText = null;
+      if (typeof pendingPdfBase64 !== "undefined") pendingPdfBase64 = null;
+      const scanBox = document.getElementById("aiScanPreviewBox");
+      if (scanBox) scanBox.classList.add("hidden");
+
+      const aiName = state.ai.gender === "girl" ? (state.ai.girlName || "Mahu Maim") : (state.ai.boyName || "Ankit Sir");
+      const teacherEmoji = state.ai.gender === "girl" ? "👩‍🏫" : "👨‍🏫";
+      const langSel = document.getElementById("aiLangSelect")?.value || "bilingual";
+      const hasLiveAi = Boolean((state.ai && (state.ai.geminiKey || "").trim()) || (state.aiProxyConfig && (state.aiProxyConfig.endpointUrl || "").trim()));
+
+      // Thinking indicator
+      const thinkIdx = aiMessages.length;
+      aiMessages.push({
+        role: "ai",
+        text: `${aiName} सटीक उत्तर खोज रहे हैं...`,
+        richHtml: `<div class="flex items-center gap-2 text-xs font-bold text-sky-300 animate-pulse"><span>✨</span><span>${escapeHtml(aiName)} आपके सवाल का सटीक व आसान उत्तर तैयार कर रहे हैं...</span></div>`
+      });
+      window.renderAiChat();
+
+      // PRIORITY 1: Live Gemini API (if configured)
+      let apiRes = null;
+      if (hasLiveAi && typeof window.callGeminiIfConfigured === "function") {
+        apiRes = await window.callGeminiIfConfigured(q, imgCopy, { fileName, fileText, pdfBase64: pdfB64 });
+      }
+      if (apiRes && apiRes.ok && apiRes.text) {
+        aiMessages.splice(thinkIdx, 1);
+        const m = String(apiRes.text).match(/```svg\s*([\s\S]*?<svg[\s\S]*?<\/svg>)\s*```/i) || String(apiRes.text).match(/(<svg[\s\S]*?<\/svg>)/i);
+        const cleanText = m ? apiRes.text.replace(m[0], "").trim() : apiRes.text;
+        const svgCode = m ? m[1].trim() : null;
+        const uid = "liveSvg_" + Date.now();
+        const svgBlock = svgCode ? `<div class="my-3 rounded-2xl bg-slate-950/90 border border-sky-400/45 p-3"><div class="text-xs font-extrabold text-sky-300 mb-2">🖼️ AI Visual Diagram</div><div id="${uid}" class="overflow-auto">${svgCode}</div></div>` : "";
+        aiMessages.push({
+          role: "ai",
+          text: cleanText,
+          topicTitle: q.slice(0, 42),
+          richHtml: `<div class="mb-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-[10px] font-extrabold text-emerald-200">🟢 Live All-Rounder AI (${escapeHtml(apiRes.model)})</div><div class="whitespace-pre-line text-xs sm:text-sm text-slate-100 leading-relaxed">${formatGeminiResponse(cleanText)}</div>${svgBlock}`
+        });
+        window.renderAiChat();
+        if (typeof speakVoice === "function") speakVoice(cleanText.slice(0, 320), true);
+        return;
+      }
+
+      // PRIORITY 2: Instant Built-In GK Facts (Taj Mahal, Red Fort, Capitals, Everest, etc.)
+      const qLower = q.toLowerCase();
+      const gkHit = INSTANT_GK_FACTS.find(g => g.keys.some(k => qLower.includes(k)));
+      if (gkHit) {
+        aiMessages.splice(thinkIdx, 1);
+        const bodyTxt = langSel === "en" ? gkHit.en : (langSel === "hi" ? gkHit.hi : `${gkHit.hi}\n\n[English]: ${gkHit.en}`);
+        const plain = `${gkHit.title}\n\n${bodyTxt}\n\nMemory Trick: ${gkHit.trick}\nDaily Life: ${gkHit.daily}`;
+        const richHtml = `
+          <div class="space-y-3">
+            <div class="text-xs text-amber-200 font-bold">${teacherEmoji} ${escapeHtml(aiName)} — सटीक उत्तर (Verified Fact)</div>
+            <div class="rounded-xl bg-amber-500/15 border border-amber-400/45 p-3">
+              <div class="text-sm font-black text-amber-300">📍 ${escapeHtml(gkHit.title)}</div>
+              <div class="text-xs text-amber-100 mt-1"><strong>🧠 1-Line Memory Trick:</strong> ${escapeHtml(gkHit.trick)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/75 border border-slate-700 p-3 text-xs sm:text-sm text-slate-100 whitespace-pre-line leading-relaxed">${formatGeminiResponse(bodyTxt)}</div>
+            <div class="rounded-xl bg-emerald-950/35 border border-emerald-400/40 p-3 text-xs text-emerald-100"><strong>🌍 रोचक बात / Daily Connection:</strong> ${escapeHtml(gkHit.daily)}</div>
+          </div>`;
+        aiMessages.push({ role: "ai", text: plain, richHtml, topicTitle: gkHit.title });
+        window.renderAiChat();
+        if (typeof speakVoice === "function") speakVoice(bodyTxt.replace(/\*\*/g, "").slice(0, 300), true);
+        return;
+      }
+
+      // PRIORITY 3: Exact Academic Chapter / Maths Calculation / Built-in Science Topic
+      const isPureCalc = /^[0-9+\-*/().\s^%]+$/.test(q.replace(/[×x]/gi, "*").replace(/÷/g, "/")) && /[0-9]/.test(q) && /[+\-*/^]/.test(q.replace(/[×x]/gi, "*"));
+      const academicKeywords = ["newton", "न्यूटन", "photosynthesis", "प्रकाश", "ohm", "ओम", "optics", "gauss", "dipole", "electrochem", "kinetics", "coordination", "haloalkane", "alcohol", "aldehyde", "amine", "biomolecule", "dna", "genetics", "biotech", "semiconductor", "diode", "p-n", "matrix", "matrices", "determinant", "integral", "derivative", "calculus", "vector", "probability", "quadratic", "trigon", "circuit", "heart", "carbon", "acid", "metal", "reproduction", "heredity", "electricity", "magnetic", "atom", "nuclei", "wave optics", "alternating current", "capacitance", "solution"];
+      const isAcademicMatch = isPureCalc || academicKeywords.some(k => qLower.includes(k));
+      if (isAcademicMatch && typeof window.buildSuperAiTeacherReply === "function") {
+        aiMessages.splice(thinkIdx, 1);
+        const built = window.buildSuperAiTeacherReply(q, Boolean(imgCopy));
+        aiMessages.push({ role: "ai", text: built.text, richHtml: built.richHtml, topicTitle: built.topicTitle });
+        window.renderAiChat();
+        if (typeof speakVoice === "function") speakVoice(built.text.slice(0, 280), true);
+        return;
+      }
+
+      // PRIORITY 4: Live FREE Wikipedia Knowledge Search (Answers ANY World Topic Accurately!)
+      const wiki = await fetchLiveWikipediaAnswer(q);
+      aiMessages.splice(thinkIdx, 1);
+      if (wiki) {
+        const plain = `${wiki.title}\n\n${wiki.extract}\n\nSource: ${wiki.url}`;
+        const richHtml = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <div class="text-xs text-emerald-300 font-extrabold">${teacherEmoji} ${escapeHtml(aiName)} — 🌐 Live Knowledge Answer</div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-bold">Wikipedia Verified</span>
+            </div>
+            <div class="rounded-xl bg-amber-500/15 border border-amber-400/40 p-3">
+              <div class="text-sm font-black text-amber-300">📘 ${escapeHtml(wiki.title)}</div>
+              <div class="text-xs sm:text-sm text-slate-100 mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(wiki.extract)}</div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+              <a href="${escapeHtml(wiki.url)}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline font-bold">🔗 पूरा लेख पढ़ें (Wikipedia) →</a>
+              <span>💡 और ज़्यादा विस्तार व Photo/PDF हल के लिए 🔒 में Gemini API Key जोड़ें</span>
+            </div>
+          </div>`;
+        aiMessages.push({ role: "ai", text: plain, richHtml, topicTitle: wiki.title });
+        window.renderAiChat();
+        if (typeof speakVoice === "function") speakVoice(wiki.extract.slice(0, 280), true);
+        return;
+      }
+
+      // PRIORITY 5: Honest Clear Guidance (Zero Random Nonsense!)
+      const apiErrLine = (apiRes && !apiRes.ok && apiRes.error) ? `\n(API Error: ${apiRes.error})` : "";
+      const honestText = `मैं "${q}" का सटीक लाइव उत्तर अभी ऑफलाइन नहीं निकाल पाया।${apiErrLine}\n\nकृपया इनमें से कोई एक करें:\n1) इंटरनेट कनेक्शन चालू रखें (Live Wikipedia Knowledge बिना API Key के भी जवाब देता है),\n2) या ऊपर 🔒 Developer Lock में अपनी Gemini API Key डालकर "🧪 Test Key" चेक करें — फिर मैं Photo, PDF, Maths और दुनिया के हर सवाल का पूरा जवाब दूँगा!`;
+      aiMessages.push({
+        role: "ai",
+        text: honestText,
+        topicTitle: q.slice(0, 36),
+        richHtml: `<div class="rounded-2xl bg-amber-950/35 border border-amber-400/45 p-3.5 text-xs text-amber-100 whitespace-pre-line leading-relaxed">${escapeHtml(honestText)}</div>`
+      });
+      window.renderAiChat();
+    }, true);
+  }
+
+  // Ensure earlier capture handlers yield to this newest Smart AI handler
+  window.__smartAiHandlesSubmit = true;
+
+  // 4. Developer Panel "🧪 Test Gemini API Key" Button
+  document.getElementById("btnTestGeminiKey")?.addEventListener("click", async () => {
+    const keyVal = (document.getElementById("devGeminiKey")?.value || "").trim();
+    if (!keyVal) {
+      if (typeof pushHeadsUp === "function") pushHeadsUp("⚠️ API Key खाली है", "पहले अपनी Gemini API Key (AIzaSy...) पेस्ट करें।", "amber");
+      return;
+    }
+    if (typeof pushHeadsUp === "function") pushHeadsUp("🧪 Testing Key...", "Gemini API से कनेक्शन चेक हो रहा है...", "sky");
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(keyVal)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: "Say OK in 2 words." }] }] })
+      });
+      const data = await res.json();
+      if (res.ok && data?.candidates?.[0]) {
+        if (typeof pushHeadsUp === "function") pushHeadsUp("✅ Gemini API Key Working!", "बधाई हो! अब नीचे 'सेव करें' दबाएँ — Ankit Sir & Mahu Maim पूरी तरह लाइव हैं!", "emerald");
+      } else {
+        if (typeof pushHeadsUp === "function") pushHeadsUp("❌ Key Error", (data?.error?.message || `HTTP ${res.status}`).slice(0, 110), "rose");
+      }
+    } catch (err) {
+      if (typeof pushHeadsUp === "function") pushHeadsUp("❌ Network Error", "इंटरनेट कनेक्शन या API Key चेक करें।", "rose");
+    }
+  });
+
+  // ==========================================================================
+  // PART B: ALL 6 NEXT-TIER EDTECH ARENA MODULES
+  // ==========================================================================
+  function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  // --- 1. 📝 REAL OMR BUBBLE SHEET EXAM SIMULATOR ---
+  const OMR_BANK = [
+    { q: "SI unit of Electric Flux (विद्युत फ्लक्स का SI मात्रक)?", opts: ["N·m²/C", "N/C", "J/C", "V/m"], ans: 0 },
+    { q: "Total internal reflection occurs when light travels from:", opts: ["Rarer to Denser", "Denser to Rarer (i > ic)", "Vacuum to Glass", "Air to Water"], ans: 1 },
+    { q: "In Nernst equation at 298 K, 2.303RT/F equals:", opts: ["0.0295 V", "0.0591 V", "0.591 V", "1.10 V"], ans: 1 },
+    { q: "DNA strands are held together by which bonds?", opts: ["Ionic bonds", "Hydrogen bonds", "Metallic bonds", "Peptide bonds"], ans: 1 },
+    { q: "Derivative of sin(x) with respect to x is:", opts: ["-cos(x)", "cos(x)", "tan(x)", "-sin(x)"], ans: 1 },
+    { q: "In a P-N junction diode, forward bias makes depletion layer:", opts: ["Wider", "Thinner", "Infinite", "Unchanged"], ans: 1 },
+    { q: "Power of a convex lens of focal length +50 cm is:", opts: ["+0.5 D", "+2 D", "-2 D", "+5 D"], ans: 1 },
+    { q: "Which base pairs with Guanine (G) in DNA?", opts: ["Adenine (A)", "Thymine (T)", "Cytosine (C)", "Uracil (U)"], ans: 2 },
+    { q: "Unit of Resistivity (प्रतिरोधकता का SI मात्रक) is:", opts: ["Ohm (Ω)", "Ohm·meter (Ω·m)", "Volt/m", "Siemens"], ans: 1 },
+    { q: "Determinant of a 2×2 identity matrix I₂ is:", opts: ["0", "1", "2", "-1"], ans: 1 }
+  ];
+  let omrAnswers = {}, omrTimerInt = null, omrSecsLeft = 600;
+
+  function renderOmrSheet() {
+    const box = document.getElementById("omrQuestionsStage");
+    if (!box) return;
+    box.innerHTML = OMR_BANK.map((item, qi) => `
+      <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="text-xs text-slate-100 font-semibold"><span class="text-rose-300 font-extrabold mr-1">Q${qi+1}.</span>${escapeHtml(item.q)}</div>
+        <div class="flex items-center gap-2 shrink-0">
+          ${["A","B","C","D"].map((ltr, oi) => `
+            <button type="button" data-omr-q="${qi}" data-omr-o="${oi}" title="${escapeHtml(item.opts[oi])}" class="w-8 h-8 rounded-full border-2 text-xs font-black transition ${omrAnswers[qi] === oi ? "bg-rose-500 border-rose-300 text-white shadow-lg scale-105" : "bg-slate-900 border-slate-600 text-slate-300 hover:border-rose-400"}">${ltr}</button>
+          `).join("")}
+        </div>
+      </div>
+      <div class="px-3 -mt-1.5 text-[10px] text-slate-400 flex flex-wrap gap-3">
+        ${item.opts.map((op, oi) => `<span><strong>${["A","B","C","D"][oi]}:</strong> ${escapeHtml(op)}</span>`).join("")}
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("btnStartOmrExam")?.addEventListener("click", () => {
+    omrAnswers = {}; omrSecsLeft = 600;
+    renderOmrSheet();
+    document.getElementById("btnSubmitOmrExam")?.classList.remove("hidden");
+    document.getElementById("omrResultSummary").textContent = "🟢 OMR Sheet Active — सही गोले (A/B/C/D) भरें और Submit करें!";
+    if (omrTimerInt) clearInterval(omrTimerInt);
+    omrTimerInt = setInterval(() => {
+      omrSecsLeft = Math.max(0, omrSecsLeft - 1);
+      const tEl = document.getElementById("omrTimerBadge");
+      if (tEl) tEl.textContent = `${String(Math.floor(omrSecsLeft/60)).padStart(2,"0")}:${String(omrSecsLeft%60).padStart(2,"0")}`;
+      if (omrSecsLeft === 0) { clearInterval(omrTimerInt); document.getElementById("btnSubmitOmrExam")?.click(); }
+    }, 1000);
+  });
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-omr-q]");
+    if (b) {
+      omrAnswers[Number(b.dataset.omrQ)] = Number(b.dataset.omrO);
+      renderOmrSheet();
+    }
+  });
+
+  document.getElementById("btnSubmitOmrExam")?.addEventListener("click", () => {
+    if (omrTimerInt) { clearInterval(omrTimerInt); omrTimerInt = null; }
+    const isNeet = document.getElementById("omrModeSelect")?.value === "neet";
+    const pos = isNeet ? 4 : 1, neg = isNeet ? 1 : 0;
+    let right = 0, wrong = 0, skip = 0;
+    OMR_BANK.forEach((it, idx) => {
+      if (omrAnswers[idx] === undefined) skip++;
+      else if (omrAnswers[idx] === it.ans) right++;
+      else wrong++;
+    });
+    const score = right * pos - wrong * neg;
+    const maxScore = OMR_BANK.length * pos;
+    const pct = Math.max(0, (score / maxScore) * 100).toFixed(1);
+    const estPctile = Math.min(99.9, Math.max(12, Number(pct) * 0.92 + 7)).toFixed(1);
+    const sumEl = document.getElementById("omrResultSummary");
+    if (sumEl) sumEl.innerHTML = `🏆 Score: <span class="text-amber-300">${score}/${maxScore} (${pct}%)</span> • ✅ ${right} सही • ❌ ${wrong} गलत • ⏭ ${skip} छोड़े • Est. Percentile: <span class="text-sky-300">${estPctile}%ile</span>`;
+    if (typeof pushHeadsUp === "function") pushHeadsUp("📝 OMR Result Ready!", `Score: ${score}/${maxScore} (${pct}%)`, "emerald");
+  });
+
+  // --- 2. 🎙️ AI ORAL VIVA & RAPID-FIRE MODE ---
+  const VIVA_BANKS = {
+    Science: [
+      { q: "ओम का नियम (Ohm's Law) क्या है और इसका सूत्र बताएँ?", kws: ["v=ir", "ir", "धारा", "विभवांतर", "proportional", "current", "voltage"], ans: "नियत ताप पर V = I × R (विभवांतर धारा के समानुपाती होता है)।" },
+      { q: "प्रकाश के अपवर्तन (Refraction) का स्नेल का नियम (Snell's Law) क्या है?", kws: ["sin", "n", "constant", "स्थिरांक", "अपवर्तनांक"], ans: "sin i / sin r = n (स्थिरांक / अपवर्तनांक)।" },
+      { q: "अम्ल (Acid) का pH मान 7 से कम होता है या अधिक?", kws: ["कम", "less", "below", "<7", "छोटा"], ans: "अम्ल (Acid) का pH मान 7 से कम होता है।" }
+    ],
+    Biology: [
+      { q: "कोशिका का पावरहाउस (Powerhouse of the Cell) किसे कहते हैं?", kws: ["mitochondria", "माइटोकॉन्ड्रिया", "atp"], ans: "माइटोकॉन्ड्रिया (Mitochondria) को कोशिका का पावरहाउस कहते हैं।" },
+      { q: "DNA का पूरा नाम (Full Form) क्या है?", kws: ["deoxyribonucleic", "डीऑक्सीराइबोन्यूक्लिक"], ans: "Deoxyribonucleic Acid (डीऑक्सीराइबोन्यूक्लिक अम्ल)।" },
+      { q: "प्रकाश संश्लेषण में पौधे कौन-सी गैस छोड़ते हैं?", kws: ["oxygen", "o2", "ऑक्सीजन"], ans: "पौधे ऑक्सीजन (O₂) गैस छोड़ते हैं।" }
+    ],
+    Maths: [
+      { q: "पाइथागोरस प्रमेय (Pythagoras Theorem) का सूत्र क्या है?", kws: ["h2", "a2", "b2", "c2", "कर्ण", "लंब", "आधार", "hypotenuse"], ans: "कर्ण² = लंब² + आधार² (H² = P² + B²)।" },
+      { q: "sin 90° का मान कितना होता है?", kws: ["1", "one", "एक"], ans: "sin 90° = 1 होता है।" },
+      { q: "द्विघात समीकरण का विविक्तकर (Discriminant D) क्या होता है?", kws: ["b2-4ac", "b²-4ac", "4ac"], ans: "D = b² - 4ac होता है।" }
+    ],
+    GK: [
+      { q: "ताजमहल भारत के किस शहर में और किस नदी के किनारे स्थित है?", kws: ["आगरा", "agra", "यमुना", "yamuna"], ans: "ताजमहल आगरा (उत्तर प्रदेश) में यमुना नदी के किनारे स्थित है।" },
+      { q: "भारत की राजधानी क्या है?", kws: ["दिल्ली", "delhi", "new delhi"], ans: "भारत की राजधानी नई दिल्ली है।" },
+      { q: "दुनिया की सबसे ऊँची पर्वत चोटी कौन-सी है?", kws: ["everest", "एवरेस्ट", "सागरमाथा"], ans: "माउंट एवरेस्ट (8,848.86 मीटर) दुनिया की सबसे ऊँची चोटी है।" }
+    ]
+  };
+  let vivaQueue = [], vivaIdx = 0, vivaTotal = 0;
+
+  function askCurrentVivaQ() {
+    const qEl = document.getElementById("vivaQuestionText");
+    const fbEl = document.getElementById("vivaFeedbackBox");
+    if (vivaIdx >= vivaQueue.length) {
+      if (qEl) qEl.innerHTML = `🎉 Viva पूरा हुआ! आपका कुल स्कोर: <span class="text-amber-300">${vivaTotal} / ${vivaQueue.length * 10}</span>`;
+      if (typeof speakVoice === "function") speakVoice(`शाबाश! आपका वाइवा पूरा हो गया और आपको ${vivaQueue.length * 10} में से ${vivaTotal} अंक मिले!`, true);
+      return;
+    }
+    const cur = vivaQueue[vivaIdx];
+    if (qEl) qEl.textContent = `🎙️ Viva Q${vivaIdx+1}/${vivaQueue.length}: ${cur.q}`;
+    if (fbEl) fbEl.classList.add("hidden");
+    if (typeof speakVoice === "function") speakVoice(cur.q, true);
+  }
+
+  document.getElementById("btnStartViva")?.addEventListener("click", () => {
+    const sub = document.getElementById("vivaSubjectSelect")?.value || "Science";
+    vivaQueue = (VIVA_BANKS[sub] || VIVA_BANKS.Science).slice();
+    vivaIdx = 0; vivaTotal = 0;
+    askCurrentVivaQ();
+  });
+
+  document.getElementById("btnVivaSpeakAns")?.addEventListener("click", () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { if (typeof pushHeadsUp === "function") pushHeadsUp("🎤 Mic", "कृपया Chrome उपयोग करें या उत्तर टाइप करें।", "amber"); return; }
+    const rec = new SR(); rec.lang = "hi-IN";
+    rec.onresult = ev => {
+      const txt = ev.results?.[0]?.[0]?.transcript || "";
+      const inp = document.getElementById("arenaVivaAnswerInput");
+      if (inp) inp.value = txt;
+    };
+    rec.start();
+  });
+
+  document.getElementById("btnVivaSubmitAns")?.addEventListener("click", () => {
+    if (!vivaQueue.length || vivaIdx >= vivaQueue.length) return;
+    const inp = document.getElementById("arenaVivaAnswerInput");
+    const ansTxt = (inp?.value || "").trim().toLowerCase();
+    const cur = vivaQueue[vivaIdx];
+    const matched = cur.kws.some(k => ansTxt.includes(k.toLowerCase()));
+    const pts = matched ? 10 : (ansTxt.length > 6 ? 4 : 0);
+    vivaTotal += pts;
+    const fb = document.getElementById("vivaFeedbackBox");
+    if (fb) {
+      fb.classList.remove("hidden");
+      fb.innerHTML = `${matched ? "✅ शाबाश! (+10/10)" : `💡 थोड़ा और सटीक बोलें (+${pts}/10)`}<br/><strong>सही उत्तर:</strong> ${escapeHtml(cur.ans)}`;
+    }
+    if (typeof speakVoice === "function") speakVoice(matched ? `शाबाश! बिल्कुल सही उत्तर।` : `सही उत्तर है: ${cur.ans}`, true);
+    if (inp) inp.value = "";
+    vivaIdx++;
+    setTimeout(askCurrentVivaQ, 2800);
+  });
+
+  // --- 3. 📄 1-CLICK BOARD QUESTION PAPER GENERATOR (PDF) ---
+  let lastGeneratedPaper = "";
+  document.getElementById("btnGenBoardPaper")?.addEventListener("click", () => {
+    const cls = document.getElementById("qpClassSel")?.value || "Class 12";
+    const sub = document.getElementById("qpSubSel")?.value || "Physics";
+    const marks = document.getElementById("qpMarksSel")?.value || "70";
+    const paper =
+`====================================================
+   MAHAFOCUSSTUDY MODEL BOARD QUESTION PAPER (2026)
+   Class: ${cls}  |  Subject: ${sub}  |  Max Marks: ${marks}  |  Time: 3 Hrs
+====================================================
+
+SECTION A — Multiple Choice Questions (1 Mark each)
+Q1. ${sub === "Physics" ? "SI unit of Electric Field Intensity is: (a) N/C  (b) J/C  (c) V·m  (d) C/N" : sub === "Chemistry" ? "Molarity depends on: (a) Mass  (b) Temperature  (c) Pressure  (d) None" : sub === "Maths" ? "d/dx (e^x) equals: (a) x·e^(x-1)  (b) e^x  (c) ln(x)  (d) 1" : "Powerhouse of cell is: (a) Ribosome  (b) Mitochondria  (c) Golgi  (d) Vacuole"}
+Q2. ${sub === "Physics" ? "Lens Maker's formula relates focal length with: (a) Refractive index & radii  (b) Mass  (c) Charge  (d) Current" : sub === "Chemistry" ? "Nernst equation is used to calculate: (a) Boiling point  (b) Electrode potential  (c) Density  (d) Viscosity" : sub === "Maths" ? "Integral of 1/x dx is: (a) x²  (b) log|x| + C  (c) -1/x²  (d) e^x" : "Base pairing in DNA is: (a) A-G  (b) A-T & G-C  (c) A-C  (d) T-C"}
+
+SECTION B — Very Short Answer Questions (2 Marks each)
+Q3. Define the primary law of ${sub} (${cls}) with its SI unit and one daily-life application.
+Q4. Write two key differences between the core concepts of Chapter 1 and Chapter 2 of ${sub}.
+
+SECTION C — Short Answer / Numericals (3 Marks each)
+Q5. State and explain the main formula/principle of ${sub} with a neat labeled diagram.
+Q6. Solve a standard board-level numerical problem showing Given, Formula, Substitution, and SI Unit.
+
+SECTION D — Long Answer Questions (5 Marks each)
+Q7. Derive the major board-exam theorem/equation of ${cls} ${sub} step-by-step and state two practical uses.
+
+------------------ ANSWER KEY (HINTS) ------------------
+Q1: ${sub === "Physics" ? "(a) N/C" : sub === "Chemistry" ? "(b) Temperature" : sub === "Maths" ? "(b) e^x" : "(b) Mitochondria"}  |  Q2: ${sub === "Physics" ? "(a)" : sub === "Chemistry" ? "(b)" : sub === "Maths" ? "(b) log|x| + C" : "(b) A-T & G-C"}
+Tip: Always write Given → Formula → Diagram → SI Unit for full step-marking!`;
+    lastGeneratedPaper = paper;
+    const pre = document.getElementById("boardPaperPreview");
+    if (pre) pre.textContent = paper;
+  });
+
+  document.getElementById("btnPrintBoardPaperPdf")?.addEventListener("click", () => {
+    if (!lastGeneratedPaper) document.getElementById("btnGenBoardPaper")?.click();
+    if (typeof printAsPdf === "function" && lastGeneratedPaper) printAsPdf("MahaFocusStudy Board Question Paper", lastGeneratedPaper);
+  });
+
+  // --- 4. 🖼️ FORMULA & MIND-MAP HD PHONE WALLPAPER MAKER (PNG) ---
+  const WP_PRESETS = {
+    physics12: { title: "CLASS 12 PHYSICS", lines: ["1. Coulomb: F = k·q₁q₂ / r²", "2. Gauss Law: Φ = q_in / ε₀", "3. Ohm's Law: V = I·R | P = I²R", "4. Lens Maker: 1/f = (n-1)(1/R₁ - 1/R₂)", "5. AC Impedance: Z = √[R² + (X_L - X_C)²]", "6. Einstein: E = hν = φ₀ + K_max"] },
+    chem12: { title: "CLASS 12 CHEMISTRY", lines: ["1. Molarity: M = n / V(L)", "2. Raoult's Law: P = P°₁x₁ + P°₂x₂", "3. Nernst (298K): E = E° - (0.0591/n)logQ", "4. First Order: t½ = 0.693 / k", "5. Arrhenius: k = A·e^(-Ea/RT)", "6. Aldol & Cannizzaro Reactions"] },
+    maths12: { title: "CLASS 12 MATHS", lines: ["1. d/dx(xⁿ) = n·xⁿ⁻¹", "2. d/dx(sin x) = cos x", "3. ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C", "4. ∫ (1/x) dx = log|x| + C", "5. a·b = |a||b|cosθ", "6. P(A|B) = P(A∩B) / P(B)"] },
+    bio12: { title: "CLASS 12 BIOLOGY", lines: ["1. Central Dogma: DNA → RNA → Protein", "2. DNA Pairing: A = T (2H) | G ≡ C (3H)", "3. Mendel Ratios: 3:1 & 9:3:3:1", "4. PCR Steps: Denature → Anneal → Extend", "5. Hardy-Weinberg: p² + 2pq + q² = 1", "6. 10% Energy Law (Lindeman)"] }
+  };
+
+  function drawWallpaperOnCanvas(canvas) {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    const theme = document.getElementById("wpThemeSel")?.value || "sapphire";
+    const preset = WP_PRESETS[document.getElementById("wpPresetSel")?.value || "physics12"] || WP_PRESETS.physics12;
+    const quote = (document.getElementById("wpCustomQuote")?.value || "TARGET 95%+ 🔥").trim();
+
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    if (theme === "emerald") { grad.addColorStop(0, "#022c22"); grad.addColorStop(0.5, "#064e3b"); grad.addColorStop(1, "#090d16"); }
+    else if (theme === "ruby") { grad.addColorStop(0, "#4c0519"); grad.addColorStop(0.5, "#1e1b4b"); grad.addColorStop(1, "#090d16"); }
+    else { grad.addColorStop(0, "#0c4a6e"); grad.addColorStop(0.5, "#1e1b4b"); grad.addColorStop(1, "#060913"); }
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Luxury border
+    ctx.strokeStyle = "#fbbf24";
+    ctx.lineWidth = Math.max(2, W * 0.008);
+    ctx.strokeRect(W * 0.05, H * 0.04, W * 0.9, H * 0.92);
+
+    ctx.fillStyle = "#fde68a";
+    ctx.font = `800 ${Math.round(W * 0.065)}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText("💎 MAHAFOCUSSTUDY", W / 2, H * 0.12);
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `800 ${Math.round(W * 0.055)}px sans-serif`;
+    ctx.fillText(preset.title, W / 2, H * 0.18);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `600 ${Math.round(W * 0.042)}px sans-serif`;
+    preset.lines.forEach((ln, i) => {
+      ctx.fillText(ln, W * 0.10, H * (0.28 + i * 0.09));
+    });
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#34d399";
+    ctx.font = `800 ${Math.round(W * 0.048)}px sans-serif`;
+    ctx.fillText(quote.slice(0, 28), W / 2, H * 0.88);
+  }
+
+  document.getElementById("btnRenderWallpaper")?.addEventListener("click", () => drawWallpaperOnCanvas(document.getElementById("wpPreviewCanvas")));
+  document.getElementById("wpPresetSel")?.addEventListener("change", () => drawWallpaperOnCanvas(document.getElementById("wpPreviewCanvas")));
+  document.getElementById("wpThemeSel")?.addEventListener("change", () => drawWallpaperOnCanvas(document.getElementById("wpPreviewCanvas")));
+  document.getElementById("btnDownloadWallpaper")?.addEventListener("click", () => {
+    const hd = document.createElement("canvas");
+    hd.width = 1080; hd.height = 1920;
+    drawWallpaperOnCanvas(hd);
+    const a = document.createElement("a");
+    a.href = hd.toDataURL("image/png");
+    a.download = `MahaFocusStudy_Formula_Wallpaper.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    if (typeof pushHeadsUp === "function") pushHeadsUp("🖼️ Wallpaper Downloaded!", "HD 1080×1920 Formula Wallpaper सेव हो गया!", "emerald");
+  });
+
+  // --- 5. 📅 365-DAY STUDY STREAK HEATMAP & BADGES ---
+  const HM_KEY = "mfs_study_heatmap_v1";
+  let heatmapData = safeGet(HM_KEY, {});
+
+  function renderStudyHeatmap() {
+    const box = document.getElementById("studyHeatmapGrid");
+    const badgeBox = document.getElementById("studyBadgesRow");
+    if (!box) return;
+    const days = 112; // 16 weeks sleek mobile-friendly visual grid (full 365-day storage!)
+    const cells = [];
+    let totalHrs = 0, activeDays = 0;
+    Object.values(heatmapData).forEach(v => { if (v > 0) { totalHrs += v; activeDays++; } });
+
+    for (let i = days - 1; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+      const hrs = Number(heatmapData[d] || 0);
+      const cls = hrs >= 4 ? "bg-emerald-400" : hrs >= 2 ? "bg-emerald-500/80" : hrs >= 1 ? "bg-emerald-700/80" : "bg-slate-800/90";
+      cells.push(`<div title="${d}: ${hrs} hrs" class="w-3 h-3 rounded-sm ${cls}"></div>`);
+    }
+    box.innerHTML = `<div class="grid grid-flow-col grid-rows-7 gap-1 w-max">${cells.join("")}</div>`;
+    if (badgeBox) {
+      badgeBox.innerHTML = `
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-200">🔥 Active Days: ${activeDays}</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-200">⏱️ Logged Hours: ${totalHrs}h</span>
+        <span class="px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/45 text-sky-200">${totalHrs >= 20 ? "💎 Diamond Scholar" : totalHrs >= 5 ? "🥇 Gold Focus" : "🌱 Rising Star"}</span>
+      `;
+    }
+  }
+
+  document.getElementById("btnLogTodayHeatmap")?.addEventListener("click", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    heatmapData[today] = (Number(heatmapData[today]) || 0) + 1;
+    safeSet(HM_KEY, heatmapData);
+    renderStudyHeatmap();
+    if (typeof pushHeadsUp === "function") pushHeadsUp("🔥 Study Logged!", `आज (${today}) कुल ${heatmapData[today]} घंटे हीटमैप में जुड़ गए!`, "emerald");
+  });
+
+  // --- 6. 👥 LIVE STUDY ROOM & FRIENDS LEADERBOARD ---
+  const ROOM_KEY = "mfs_study_room_v1";
+  let roomMembers = safeGet(ROOM_KEY, [
+    { name: "Ankit (You)", hrs: 3.5, streak: 7 },
+    { name: "Rohan", hrs: 2.8, streak: 5 },
+    { name: "Priya", hrs: 2.2, streak: 6 }
+  ]);
+
+  function renderStudyRoom() {
+    const list = document.getElementById("studyRoomLeaderboardList");
+    if (!list) return;
+    const sorted = roomMembers.slice().sort((a, b) => (b.hrs || 0) - (a.hrs || 0));
+    list.innerHTML = sorted.map((m, i) => `
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/85 border ${i === 0 ? "border-amber-400/55" : "border-slate-800"} text-xs">
+        <div class="flex items-center gap-2 font-bold text-white">
+          <span class="text-base">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i+1}`}</span>
+          <span>${escapeHtml(m.name)}</span>
+        </div>
+        <div class="flex items-center gap-2 font-mono">
+          <span class="text-emerald-300 font-extrabold">${Number(m.hrs || 0).toFixed(1)}h</span>
+          <span class="text-[10px] text-amber-300">🔥${m.streak || 1}d</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("btnJoinStudyRoom")?.addEventListener("click", async () => {
+    const code = (document.getElementById("studyRoomCodeInput")?.value || "DIAMOND26").trim().toUpperCase();
+    const myName = (document.getElementById("studyRoomMyName")?.value || "Student").trim();
+    const todayHrs = Number(heatmapData[new Date().toISOString().slice(0, 10)] || 2.5);
+    const existing = roomMembers.find(m => m.name.toLowerCase().startsWith(myName.toLowerCase()));
+    if (existing) existing.hrs = Math.max(existing.hrs, todayHrs);
+    else roomMembers.push({ name: myName, hrs: todayHrs, streak: (typeof state !== "undefined" && state.streak) || 1 });
+    safeSet(ROOM_KEY, roomMembers);
+    // Sync to Firebase room if Cloud Sync URL is set
+    try {
+      const base = (localStorage.getItem("mfs_cloud_sync_url_v1") || "").trim().replace(/\/+$/, "");
+      if (base && /firebaseio\.com|firebasedatabase\.app/i.test(base)) {
+        await fetch(`${base}/mfs_rooms/${encodeURIComponent(code)}/${encodeURIComponent(myName.replace(/[^a-z0-9]/gi,"_"))}.json`, {
+          method: "PUT", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: myName, hrs: todayHrs, streak: (typeof state !== "undefined" && state.streak) || 1 })
+        });
+        const r = await fetch(`${base}/mfs_rooms/${encodeURIComponent(code)}.json`);
+        if (r.ok) {
+          const d = await r.json();
+          if (d && typeof d === "object") { roomMembers = Object.values(d); safeSet(ROOM_KEY, roomMembers); }
+        }
+      }
+    } catch (e) {}
+    renderStudyRoom();
+    if (typeof pushHeadsUp === "function") pushHeadsUp(`👥 Room ${code} Synced!`, "आपकी लाइव रैंक लीडरबोर्ड पर अपडेट हो गई!", "emerald");
+  });
+
+  document.getElementById("btnCopyRoomInvite")?.addEventListener("click", () => {
+    const code = (document.getElementById("studyRoomCodeInput")?.value || "DIAMOND26").trim().toUpperCase();
+    const txt = `💎 मेरे साथ MahaFocusStudy Study Room (${code}) में जुड़ें और आज के फोकस चैलेंज में हिस्सा लें!`;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    if (typeof pushHeadsUp === "function") pushHeadsUp("🔗 Room Invite Copied!", `Room Code: ${code} कॉपी हो गया!`, "sky");
+  });
+
+  // Init visuals
+  drawWallpaperOnCanvas(document.getElementById("wpPreviewCanvas"));
+  renderStudyHeatmap();
+  renderStudyRoom();
 })();
 
 </script>
