@@ -7512,7 +7512,7 @@ If a visual diagram helps, also include a clean, valid, labeled inline \`\`\`svg
 
     // 2) Try Direct Gemini API with automatic model fallback (2.5-flash -> 2.0-flash -> 1.5-flash)
     if (key) {
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+      const models = typeof window.discoverWorkingGeminiModels === "function" ? await window.discoverWorkingGeminiModels(key) : ["gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-pro", "gemini-2.0-flash"];
       let lastErrMsg = "";
       for (const model of models) {
         try {
@@ -9443,7 +9443,7 @@ Tip: Always write Given → Formula → Diagram → SI Unit for full step-markin
 
     // Verify Gemini API Key with real lightweight call (2.5-flash -> 2.0-flash -> 1.5-flash)
     if (key) {
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+      const models = typeof window.discoverWorkingGeminiModels === "function" ? await window.discoverWorkingGeminiModels(key) : ["gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-pro", "gemini-2.0-flash"];
       let lastErr = "";
       for (const m of models) {
         try {
@@ -9918,6 +9918,209 @@ Tip: Always write Given → Formula → Diagram → SI Unit for full step-markin
       if (tabName && tabName !== "ai") autoLockDeveloperPanelNow();
       return prevSwitch.apply(this, arguments);
     };
+  }
+})();
+
+
+
+// ============================================================================
+// FUTURE-PROOF DYNAMIC GEMINI MODEL AUTO-DISCOVERY ENGINE
+// Queries Google's ListModels API for the user's exact API key so deprecated
+// models (like gemini-2.5-flash for new users) NEVER cause a Key Error!
+// ============================================================================
+(function initDynamicGeminiModelDiscovery() {
+  if (window.__dynamicGeminiDiscoveryInit) return;
+  window.__dynamicGeminiDiscoveryInit = true;
+
+  const FALLBACK_MODELS = [
+    "gemini-flash-latest",
+    "gemini-2.5-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-3.0-flash",
+    "gemini-2.5-pro",
+    "gemini-2.0-flash",
+    "gemini-2.5-flash"
+  ];
+
+  let cachedModelsByKey = {};
+
+  window.discoverWorkingGeminiModels = async function(key) {
+    const k = String(key || "").trim();
+    if (!k) return [];
+    if (cachedModelsByKey[k] && cachedModelsByKey[k].length) return cachedModelsByKey[k];
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(k)}`);
+      if (res.ok) {
+        const data = await res.json();
+        const rawList = (data && Array.isArray(data.models)) ? data.models : [];
+        const usable = rawList
+          .filter(m =>
+            m && m.name &&
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes("generateContent") &&
+            /gemini/i.test(m.name) &&
+            !/embedding|imagen|veo|tts|audio|robotics|computer-use|deep-research/i.test(m.name)
+          )
+          .map(m => m.name.replace(/^models\//, ""));
+
+        if (usable.length) {
+          // Prioritize flash-latest / flash-lite / newest flash / pro models first
+          const score = name => {
+            let s = 0;
+            if (/flash-latest/i.test(name)) s += 100;
+            if (/gemini-3/i.test(name)) s += 90;
+            if (/flash/i.test(name)) s += 50;
+            if (/lite/i.test(name)) s += 20;
+            if (/pro/i.test(name)) s += 15;
+            if (/exp|preview/i.test(name)) s -= 5;
+            if (/gemini-1\./i.test(name)) s -= 40;
+            return s;
+          };
+          usable.sort((a, b) => score(b) - score(a));
+          const merged = [...new Set([...usable, ...FALLBACK_MODELS])];
+          cachedModelsByKey[k] = merged;
+          return merged;
+        }
+      }
+    } catch (e) {}
+    return FALLBACK_MODELS;
+  };
+
+  window.callGeminiDynamic = async function(key, payload) {
+    const models = await window.discoverWorkingGeminiModels(key);
+    let lastErrMsg = "";
+    for (const model of models.slice(0, 8)) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          const txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim();
+          if (txt) {
+            // Move working model to front of cache so next calls are instant!
+            cachedModelsByKey[key] = [model, ...models.filter(m => m !== model)];
+            return { ok: true, text: txt, model };
+          }
+        } else {
+          lastErrMsg = data?.error?.message || `HTTP ${res.status}`;
+          // Stop immediately ONLY if API key itself is invalid/unauthorized
+          if (/api key not valid|invalid api key|api_key_invalid/i.test(lastErrMsg)) {
+            return { ok: false, error: lastErrMsg };
+          }
+          // Otherwise (model deprecated / no longer available / 404 / quota on one model) continue to next available model!
+        }
+      } catch (err) {
+        lastErrMsg = err && err.message ? err.message : "Network error";
+      }
+    }
+    return { ok: false, error: lastErrMsg || "No active Gemini model responded" };
+  };
+
+  // Override callGeminiIfConfigured to use callGeminiDynamic (auto-discovered active model!)
+  const origCallGemini = window.callGeminiIfConfigured;
+  window.callGeminiIfConfigured = async function(q, imgDataUrl, extraMeta) {
+    const key = (typeof state !== "undefined" && state.ai && state.ai.geminiKey || "").trim();
+    const proxyUrl = (typeof state !== "undefined" && state.aiProxyConfig && state.aiProxyConfig.endpointUrl || "").trim();
+    if (!key && !proxyUrl) return null;
+
+    if (proxyUrl && /^https:\/\//i.test(proxyUrl) && typeof origCallGemini === "function") {
+      const pRes = await origCallGemini(q, imgDataUrl, extraMeta);
+      if (pRes && pRes.ok) return pRes;
+    }
+    if (!key) return null;
+
+    const teacherName = state.ai.gender === "girl" ? (state.ai.girlName || "Mahu Maim") : (state.ai.boyName || "Ankit Sir");
+    const langSel = document.getElementById("aiLangSelect") ? document.getElementById("aiLangSelect").value : (state.lang === "en" ? "en" : "bilingual");
+    const clsSel = document.getElementById("aiClassSelect") ? document.getElementById("aiClassSelect").value : "All Classes";
+    const subSel = document.getElementById("aiSubjectSelect") ? document.getElementById("aiSubjectSelect").value : "All Subjects";
+    const lvl = state.aiLevel || "basic";
+
+    const langRule = langSel === "en"
+      ? "Write completely in crystal-clear, super-easy English."
+      : langSel === "hi"
+        ? "Write completely in super-easy, friendly Hindi (Devanagari) with clear English technical/formula terms in brackets."
+        : "Write in super-easy Hinglish / Hindi + English Bilingual so every Indian student understands immediately and remembers forever.";
+
+    const systemInstruction = `You are ${teacherName}, India's most loved, warm, all-rounder personal AI teacher inside MahaFocusStudy.
+You can solve and explain EVERYTHING in the world: any Maths problem, Physics numerical/derivation, Chemistry reaction, Biology concept, History/Geography/GK, Coding, Exams, uploaded Photos, Diagrams, PDFs, Book pages, or any general world question.
+Student Context: Class/Exam = ${clsSel}, Subject = ${subSel}, Depth = ${lvl}.
+Language Rule: ${langRule}
+Structure your answer clearly so it sticks in one reading:
+1. Direct, accurate answer first + 🧠 1-Line Memory Trick
+2. 📖 Simple Step-by-Step Explanation (for Maths/Science numericals: Given → Formula → Every Step → Final Answer → Verification)
+3. 🌍 2–3 Daily Life Real-World Examples
+4. ⚡ Quick Revision Tip`;
+
+    const recentHistory = (Array.isArray(aiMessages) ? aiMessages.slice(-6, -1) : [])
+      .filter(m => m && m.text)
+      .map(m => `${m.role === "user" ? "Student" : teacherName}: ${String(m.text).slice(0, 600)}`)
+      .join("\n");
+
+    let userPrompt = recentHistory ? `Previous Chat:\n${recentHistory}\n\nNew Student Request: ${q}` : `Student Request: ${q}`;
+    const fileText = (extraMeta && extraMeta.fileText) || (typeof pendingFileText !== "undefined" ? pendingFileText : null);
+    const fileName = (extraMeta && extraMeta.fileName) || (typeof pendingFileName !== "undefined" ? pendingFileName : null);
+    const pdfB64 = (extraMeta && extraMeta.pdfBase64) || (typeof pendingPdfBase64 !== "undefined" ? pendingPdfBase64 : null);
+    if (fileText) userPrompt += `\n\nAttached File (${fileName || "Document"}):\n${String(fileText).slice(0, 60000)}`;
+
+    const parts = [{ text: userPrompt }];
+    if (imgDataUrl && imgDataUrl.includes(",")) {
+      const [meta, b64] = imgDataUrl.split(",");
+      const mime = (meta.match(/data:(.*?);/) || [])[1] || "image/jpeg";
+      parts.push({ inline_data: { mime_type: mime, data: b64 } });
+    }
+    if (pdfB64) parts.push({ inline_data: { mime_type: "application/pdf", data: pdfB64 } });
+
+    const payload = {
+      system_instruction: { parts: [{ text: systemInstruction }] },
+      contents: [{ role: "user", parts }],
+      generationConfig: { temperature: 0.45, maxOutputTokens: 4096 }
+    };
+    return await window.callGeminiDynamic(key, payload);
+  };
+
+  // Replace "🧪 Test Key" button click cleanly in capture phase using callGeminiDynamic!
+  const btnTest = document.getElementById("btnTestGeminiKey");
+  if (btnTest) {
+    btnTest.addEventListener("click", async e => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const keyVal = (document.getElementById("devGeminiKey")?.value || "").trim();
+      if (!keyVal) {
+        if (typeof pushHeadsUp === "function") pushHeadsUp("⚠️ API Key खाली है", "पहले अपनी Gemini API Key (AIzaSy...) पेस्ट करें।", "amber");
+        return;
+      }
+      if (typeof pushHeadsUp === "function") pushHeadsUp("🧪 Auto-Discovering Model...", "आपके API Key के लिए लाइव Gemini मॉडल खोजा जा रहा है...", "sky");
+      const res = await window.callGeminiDynamic(keyVal, {
+        contents: [{ parts: [{ text: "Reply OK" }] }],
+        generationConfig: { maxOutputTokens: 10 }
+      });
+      if (res && res.ok) {
+        if (typeof state !== "undefined" && state.ai) {
+          state.ai.geminiKey = keyVal;
+          if (typeof saveState === "function") saveState();
+        }
+        if (typeof pushHeadsUp === "function") {
+          pushHeadsUp("✅ API Key Working!", `लाइव मॉडल मिल गया: ${res.model} — Ankit Sir & Mahu Maim अब 100% Online हैं!`, "emerald");
+        }
+        // Refresh Online status immediately
+        const baseName = (state.ai && state.ai.gender === "girl") ? (state.ai.girlName || "Mahu Maim") : (state.ai.boyName || "Ankit Sir");
+        const hdr = document.getElementById("aiHeaderTitle");
+        if (hdr) { hdr.textContent = `🟢 Online ${baseName}`; hdr.className = "text-xl font-extrabold text-emerald-300"; }
+        const nav = document.getElementById("navAiLabel");
+        if (nav) nav.textContent = `Online ${baseName}`;
+        const badge = document.getElementById("aiLiveKeyBadge");
+        if (badge) {
+          badge.className = "px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 font-extrabold text-[11px]";
+          badge.textContent = `🟢 Online (${res.model})`;
+        }
+      } else {
+        if (typeof pushHeadsUp === "function") pushHeadsUp("❌ Key Error", (res && res.error ? res.error : "API Key काम नहीं कर रही").slice(0, 140), "rose");
+      }
+    }, true);
   }
 })();
 
