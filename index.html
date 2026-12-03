@@ -198,7 +198,7 @@
     }
     .diamond-tile-vivid:hover::after { left: 135%; }
   
-    html, body { max-width: 100vw; overflow-x: hidden; }
+    html, body { max-width: 100vw; overflow-x: clip; }
   
     /* === 6 LUXURY DIAMOND THEMES === */
     body.theme-emerald {
@@ -237,6 +237,33 @@
       background: #070b18;
       z-index: 9999;
       pointer-events: none;
+    }
+  
+    body.android-wv-safe #mfsFixedHeader {
+      top: max(env(safe-area-inset-top, 0px), 32px) !important;
+    }
+  
+    /* === TRUE FIXED HEADER + SAFE NOTIFICATION POSITION === */
+    #mfsFixedHeader {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 70 !important;
+      width: 100% !important;
+    }
+    body.android-wv-safe #mfsFixedHeader {
+      top: max(env(safe-area-inset-top, 0px), 30px) !important;
+    }
+    /* Never let heads-up notifications hide under Status Bar or Header! */
+    #headsUpContainer, #toastBox, .heads-up-box {
+      top: 96px !important;
+      z-index: 999 !important;
+    }
+    body.android-wv-safe #headsUpContainer,
+    body.android-wv-safe #toastBox,
+    body.android-wv-safe .heads-up-box {
+      top: calc(max(env(safe-area-inset-top, 0px), 30px) + 96px) !important;
     }
   </style>
   <meta name="theme-color" content="#070b18" />
@@ -386,7 +413,7 @@
     </div>
   </div>
 
-  <header class="relative z-40 w-full bg-slate-950/92 backdrop-blur-xl border-b border-sky-400/25">
+  <header id="mfsFixedHeader" class="sticky top-0 z-40 w-full bg-slate-950/95 backdrop-blur-xl border-b border-sky-400/30 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 min-w-0">
       <!-- Row 1: Left Menu Button + Brand + Search -->
       <div class="flex items-center justify-between gap-2.5 min-w-0 lg:shrink-0">
@@ -449,6 +476,9 @@
       <nav class="luxury-card rounded-2xl p-2.5 flex flex-col gap-1.5">
         <button data-tab="dashboard" class="nav-btn active flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition">
           <i data-lucide="layout-dashboard" class="w-5 h-5"></i> <span data-i18n="navDashboard">होम डैशबोर्ड</span>
+        </button>
+        <button data-tab="studytube" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold text-rose-200 hover:bg-slate-800/70 whitespace-nowrap transition">
+          <i data-lucide="play-square" class="w-5 h-5 text-rose-400"></i> <span>📺 StudyTube (Top 5)</span>
         </button>
         <button data-tab="next30" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold text-cyan-200 hover:bg-slate-800/70 whitespace-nowrap transition">
           <i data-lucide="rocket" class="w-5 h-5 text-cyan-400"></i> <span>🚀 Next-Level 30 Arena</span>
@@ -609,7 +639,7 @@
               <p class="text-[11px] text-slate-400">किसी भी टूल को एक क्लिक में खोलें — साफ़, तेज़ और यूज़र-फ्रेंडली डैशबोर्ड</p>
             </div>
             <div class="flex flex-wrap gap-1.5" id="dashGridFilterBar">
-              <button type="button" data-grid-cat="all" class="dash-cat-btn px-3 py-1 rounded-xl bg-sky-400/25 border border-sky-300/60 text-sky-100 text-[11px] font-bold">✨ सभी (18)</button>
+              <button type="button" data-grid-cat="all" class="dash-cat-btn px-3 py-1 rounded-xl bg-sky-400/25 border border-sky-300/60 text-sky-100 text-[11px] font-bold">✨ सभी (19)</button>
               <button type="button" data-grid-cat="study" class="dash-cat-btn px-3 py-1 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 text-[11px] font-bold">📚 AI & Exam</button>
               <button type="button" data-grid-cat="focus" class="dash-cat-btn px-3 py-1 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 text-[11px] font-bold">⚡ Focus & Plan</button>
               <button type="button" data-grid-cat="tools" class="dash-cat-btn px-3 py-1 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 text-[11px] font-bold">🧰 Tools & ERP</button>
@@ -735,6 +765,17 @@
               <div>
                 <div class="text-sm sm:text-base font-extrabold text-white">स्टैट्स & रिपोर्ट</div>
                 <div class="text-[11px] text-sky-100/90 mt-0.5">Study Hours, Streaks & Progress Graphs</div>
+              </div>
+            </button>
+
+            <button type="button" data-goto="studytube" data-cat="study" class="goto-btn diamond-tile-vivid rounded-2xl p-4 text-left flex flex-col justify-between gap-3 bg-gradient-to-br from-rose-600/35 via-red-500/25 to-amber-500/25 border border-rose-400/70">
+              <div class="flex items-center justify-between gap-2">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-lg flex items-center justify-center text-2xl">📺</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/30 border border-rose-300/60 text-rose-100">Top 5 Free</span>
+              </div>
+              <div>
+                <div class="text-sm sm:text-base font-extrabold text-white">StudyTube (Only Study)</div>
+                <div class="text-[11px] text-rose-100/90 mt-0.5">NCERT Wallah, Learn & Share, Khan Academy, Magnet Brains, Dear Sir</div>
               </div>
             </button>
 
@@ -888,6 +929,117 @@
       
       
       
+      
+      <!-- TAB: 📺 STUDYTUBE — TOP 5 PURE EDUCATION YOUTUBE CHANNELS (IN-APP ONLY, NO SHORTS/DISTRACTION) -->
+      <section id="tab-studytube" class="tab-panel hidden space-y-5">
+        <div class="luxury-card diamond-hero-frame rounded-3xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-white to-amber-300">📺 StudyTube — Top 5 Free Education Channels (In-App Only)</h2>
+              <p class="text-xs text-slate-300">सिर्फ पढ़ाई वाले 5 चुनिंदा फ्री चैनल्स • कोई Shorts, कोई फालतू वीडियो या बाहर का YouTube नहीं — 100% ऐप के अंदर!</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold">🔒 Focus-Safe Player</span>
+          </div>
+
+          <!-- Top 5 Curated Channel Filter Pills -->
+          <div id="ytChannelFilterBar" class="flex flex-wrap gap-1.5">
+            <button type="button" data-yt-ch="all" class="yt-ch-btn px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-extrabold">✨ सभी Top 5 Channels</button>
+            <button type="button" data-yt-ch="ncert_wallah" class="yt-ch-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">1. NCERT Wallah</button>
+            <button type="button" data-yt-ch="learn_share" class="yt-ch-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">2. Learn and Share (Hindi)</button>
+            <button type="button" data-yt-ch="khan_india" class="yt-ch-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">3. Khan Academy India</button>
+            <button type="button" data-yt-ch="magnet_brains" class="yt-ch-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">4. Magnet Brains</button>
+            <button type="button" data-yt-ch="dear_sir" class="yt-ch-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">5. Dear Sir (Maths)</button>
+          </div>
+        </div>
+
+        <!-- Embedded In-App Video Player (Plays inside MahaFocusStudy Only!) -->
+        <div id="ytPlayerCardWrap" class="luxury-card rounded-3xl p-4 sm:p-5 border border-rose-400/45 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div id="ytNowPlayingChannel" class="text-[11px] font-extrabold text-amber-300">🎓 NCERT Wallah • Free Complete One-Shot</div>
+              <h3 id="ytNowPlayingTitle" class="text-sm sm:text-base font-black text-white">Class 12 Physics Complete One Shot Revision</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" id="btnYtAutoPdfNotes" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">📄 पूरी वीडियो के PDF Notes बनाएँ</button>
+              <button type="button" id="btnYtAskAiDoubt" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">🤖 डाउट AI Sir से पूछें</button>
+            </div>
+          </div>
+
+          <div id="ytVideoFrameWrap" class="relative w-full min-h-[245px] overflow-hidden rounded-2xl border border-slate-700 bg-slate-950" style="padding-top: 56.25%;">
+            <div id="ytSandboxNotice" class="hidden absolute inset-0 z-20 bg-slate-950 flex flex-col items-center justify-center p-3 text-center space-y-1.5">
+              <img id="ytFallbackThumb" src="https://i.ytimg.com/vi/GtN6qRR78A8/hqdefault.jpg" alt="Lecture Thumbnail" class="w-36 h-20 rounded-xl object-cover border border-amber-400/60 shadow-lg" />
+              <div class="text-xs font-extrabold text-amber-300">📺 Preview में Embed ब्लॉक है — Live GitHub / APK में यहीं चलेगा!</div>
+              <p class="text-[10px] text-slate-300 max-w-xs">अभी लेक्चर देखने या पूरी क्लास के PDF नोट्स बनाने के लिए नीचे टैप करें:</p>
+              <div class="flex flex-wrap justify-center gap-2 pt-0.5">
+                <a id="ytSandboxWatchBtn" href="https://www.youtube.com/watch?v=GtN6qRR78A8" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">▶ Watch Lecture</a>
+                <button type="button" id="btnYtTryEmbedAnyway" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-sky-400/50 text-sky-200 text-xs font-bold">🔄 Try Player</button>
+              </div>
+            </div>
+            <iframe id="studyTubeIframe"
+              src="https://www.youtube.com/embed/GtN6qRR78A8?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
+              title="MahaFocusStudy In-App Education Player"
+              class="absolute inset-0 w-full h-full"
+              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <!-- Video Controls Bar: Play, Pause, -10s, +10s, Fullscreen -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnYtPlay" class="px-3 py-1.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/55 text-emerald-100 text-xs font-extrabold">▶ Play</button>
+              <button type="button" id="btnYtPause" class="px-3 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/55 text-amber-100 text-xs font-extrabold">⏸ Pause</button>
+              <button type="button" id="btnYtFullscreen" class="px-3 py-1.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/55 text-sky-100 text-xs font-extrabold">⛶ Fullscreen</button>
+              <a id="ytWatchExternalLink" href="https://www.youtube.com/watch?v=GtN6qRR78A8" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-[11px] font-bold hover:text-white">📺 Watch / Save Offline</a>
+            </div>
+            <span class="text-[10px] text-slate-400">नोट: GitHub लाइव URL (`https://...`) पर वीडियो सीधे यहीं चलेगा; PDF नोट्स ऑफलाइन भी बनते हैं।</span>
+          </div>
+
+                    <!-- 🎬 Video Timestamp Bookmarks (Jump to Exact Minute!) -->
+          <div class="rounded-2xl bg-slate-950/75 border border-sky-400/35 p-3 space-y-2">
+            <div class="text-xs font-extrabold text-sky-200">📌 Video Timestamp Bookmarks (सीधे उस मिनट पर जंप करें)</div>
+            <div class="flex flex-wrap sm:flex-nowrap gap-1.5">
+              <input id="ytBmTimeInput" type="text" placeholder="Time (e.g. 12:45)" class="w-28 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-amber-300" />
+              <input id="ytBmNoteInput" type="text" placeholder="नोट लिखें (e.g. Gauss Law Proof)..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnYtPinTimestamp" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold shrink-0">📌 Pin</button>
+            </div>
+            <div id="ytBmList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Auto-Generated Video PDF Notes Preview Box -->
+          <div id="ytAutoNotesBox" class="hidden rounded-2xl bg-slate-950/90 border border-emerald-400/45 p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-emerald-300">📝 Auto-Generated Video Lecture Notes</div>
+              <div class="flex gap-2">
+                <button type="button" id="btnYtDownloadPdfNow" class="px-3 py-1 rounded-xl diamond-btn text-xs font-extrabold">🖨️ Download / Print PDF</button>
+                <button type="button" id="btnYtDownloadTxtNow" class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold">⬇ .TXT</button>
+              </div>
+            </div>
+            <pre id="ytAutoNotesContent" class="text-xs text-slate-100 whitespace-pre-wrap font-sans leading-relaxed max-h-[240px] overflow-y-auto"></pre>
+          </div>
+        </div>
+
+        <!-- Curated Free Science & Maths Classes Grid -->
+        <div class="luxury-card rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+              <h3 class="text-sm sm:text-base font-extrabold text-sky-200">📚 चुनिंदा फ्री Science & Maths क्लासेस (चुनें और यहीं देखें)</h3>
+              <input id="ytClassSearchInput" type="search" placeholder="🔎 चैप्टर/टॉपिक खोजें (e.g. Physics, Matrix, Optics)..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl bg-slate-950 border border-sky-400/40 text-xs text-white placeholder-slate-400" />
+            </div>
+            <select id="ytSubjectFilter" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-amber-200">
+              <option value="all">सभी विषय (Physics, Chem, Maths, Science)</option>
+              <option value="Physics">⚡ Physics</option>
+              <option value="Chemistry">🧪 Chemistry</option>
+              <option value="Maths">📐 Mathematics</option>
+              <option value="Science">🔬 Complete Science</option>
+            </select>
+          </div>
+          <div id="ytClassesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
       <!-- TAB: 🚀 NEXT-LEVEL 30 ARENA (30 UNIQUE NEXT-GEN FEATURES) -->
       <section id="tab-next30" class="tab-panel hidden space-y-5">
         <div class="luxury-card diamond-hero-frame rounded-3xl p-5 space-y-3">
@@ -1860,6 +2012,71 @@
           </div>
         </div>
 
+        
+        <!-- ================================================================ -->
+        <!-- 🌟 ULTRA PRO 4 MODULES (PHOTO-TO-AUDIO, WEAK RE-TEST, BEDTIME, TROPHY WALL) -->
+        <!-- ================================================================ -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- 📸 Book/Copy Photo-to-Audio & Auto Flashcards -->
+          <div class="luxury-card rounded-3xl p-5 border border-amber-400/45 space-y-3">
+            <h3 class="text-base font-extrabold text-amber-200">📸 Book / Copy Photo-to-Audio & Auto Flashcards</h3>
+            <p class="text-[11px] text-slate-400">किताब या कॉपी के पेज की फोटो डालें — AI उसे पढ़कर सुनाएगा और 1 क्लिक में Flashcard बना देगा!</p>
+            <div class="flex flex-wrap gap-2">
+              <label class="px-3.5 py-2 rounded-xl diamond-btn text-xs font-extrabold cursor-pointer">
+                📷 फोटो चुनें (Book / Copy)
+                <input id="s6PhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              </label>
+              <button type="button" id="btnS6ReadAloud" class="px-3 py-2 rounded-xl bg-sky-600/30 border border-sky-400/50 text-sky-100 text-xs font-extrabold">🔊 बोलकर सुनें</button>
+              <button type="button" id="btnS6MakeFc" class="px-3 py-2 rounded-xl bg-fuchsia-600/30 border border-fuchsia-400/50 text-fuchsia-100 text-xs font-extrabold">🧠 Save Flashcard</button>
+            </div>
+            <textarea id="s6PhotoTextOut" rows="3" placeholder="फोटो से निकला टेक्स्ट यहाँ दिखेगा (ऑफलाइन होने पर आप खुद भी टेक्स्ट पेस्ट करके सुन व Flashcard बना सकते हैं)..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
+          </div>
+
+          <!-- 🎯 Smart Weak-Chapter Auto Re-Test -->
+          <div class="luxury-card rounded-3xl p-5 border border-rose-400/45 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-rose-200">🎯 Smart Weak-Chapter Auto Re-Test</h3>
+                <p class="text-[11px] text-slate-400">आपकी गलतियों से कमजोर टॉपिक पहचानकर तुरंत मिनी री-टेस्ट चलाएँ</p>
+              </div>
+              <button type="button" id="btnS6StartWeakTest" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">⚡ Start Re-Test</button>
+            </div>
+            <div id="s6WeakTopicTag" class="text-xs font-bold text-amber-300">🔍 Detected Focus Area: Ray Optics & Gauss Law</div>
+            <div id="s6WeakTestBox" class="p-3 rounded-2xl bg-slate-950/85 border border-rose-500/30 text-xs text-slate-200 space-y-2">
+              "⚡ Start Re-Test" दबाकर तुरंत कमजोर चैप्टर का प्रैक्टिस टेस्ट शुरू करें!
+            </div>
+          </div>
+
+          <!-- 🌙 Auto Bedtime Wind-Down Mode -->
+          <div class="luxury-card rounded-3xl p-5 border border-indigo-400/45 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-indigo-200">🌙 Auto Bedtime Wind-Down Mode</h3>
+                <p class="text-[11px] text-slate-400">तय समय पर Eye-Care + 5-Min Quick Recap + Morning Alarm एक साथ सेट करें</p>
+              </div>
+              <button type="button" id="btnS6BedtimeNow" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">🌙 Activate Now</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-300">सोने का समय:</span>
+              <input id="s6BedTimeInp" type="time" value="22:30" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="button" id="btnS6SaveBedTime" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">💾 Schedule</button>
+            </div>
+            <div id="s6BedtimeStatus" class="text-xs text-indigo-100">रात 22:30 पर Wind-Down रिमाइंडर सेट है।</div>
+          </div>
+
+          <!-- 🏆 Monthly Scholarship & Streak Certificate Trophy Wall -->
+          <div class="luxury-card rounded-3xl p-5 border border-emerald-400/45 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-emerald-200">🏆 Monthly Trophy & Achievement Wall</h3>
+                <p class="text-[11px] text-slate-400">पूरे महीने की पढ़ाई, स्ट्रीक और अचीवमेंट बैज एक जगह</p>
+              </div>
+              <button type="button" id="btnS6PrintTrophy" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🖨️ Print Wall PDF</button>
+            </div>
+            <div id="s6TrophyGrid" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+          </div>
+        </div>
+
         <!-- MODULE 5: 📅 365-DAY STUDY STREAK HEATMAP & MODULE 6: 👥 LIVE FRIENDS STUDY ROOM LEADERBOARD -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- 365-Day Study Heatmap -->
@@ -2106,7 +2323,11 @@
               <input id="devWelcomeNote" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
             </div>
             <div class="flex items-end">
-              <button id="btnSaveAiConfig" class="w-full py-2.5 px-4 rounded-xl luxury-gold-btn font-extrabold text-sm" data-i18n="saveAiBtn">सेव करें</button>
+              <div class="flex flex-wrap gap-2 w-full">
+                <button type="button" id="btnTestBoyVoiceDev" class="flex-1 py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 font-extrabold text-xs">🔊 Test Sir आवाज़</button>
+                <button type="button" id="btnTestGirlVoiceDev" class="flex-1 py-2 px-3 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/50 text-pink-200 font-extrabold text-xs">🔊 Test Maim आवाज़</button>
+                <button id="btnSaveAiConfig" class="flex-1 py-2.5 px-4 rounded-xl luxury-gold-btn font-extrabold text-sm" data-i18n="saveAiBtn">सेव करें</button>
+              </div>
             </div>
           </div>
 
@@ -2169,6 +2390,16 @@
               <button type="button" id="btnSaveCloudSync" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">💾 Save Cloud Sync</button>
             </div>
           </div>
+
+          <!-- 📦 DIRECT APK DOWNLOAD & SHARE URL (DEVELOPER CONTROL) -->
+          <div class="mt-3 pt-3 border-t border-amber-400/30 space-y-2">
+            <h4 class="text-xs font-extrabold text-amber-300">📦 Direct APK Download & Share Link (Install / Share पर यही .apk फाइल जाएगी)</h4>
+            <div class="flex flex-wrap sm:flex-nowrap gap-2">
+              <input id="devApkDownloadUrl" type="url" value="https://ankitsharma143.github.io/MahaStudyFocus/MahaFocusStudy.apk" placeholder="https://ankitsharma143.github.io/MahaStudyFocus/MahaFocusStudy.apk" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-950 border border-amber-400/40 text-xs text-white" />
+              <button type="button" id="btnSaveApkUrl" class="px-3.5 py-1.5 rounded-xl diamond-btn text-xs font-extrabold shrink-0">💾 Save APK Link</button>
+            </div>
+          </div>
+
 
 
         </div>
@@ -12034,9 +12265,834 @@ TEACHING STYLE (VERY IMPORTANT — TEACH LIKE A REAL PASSIONATE INDIAN TEACHER):
   const ua = navigator.userAgent || "";
   const isAndroidWebView = /Android/i.test(ua) && (/;\s*wv\)/i.test(ua) || /Version\/\d+\.\d+/i.test(ua));
   const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
-  if (isAndroidWebView || isStandalone) {
+  if (!window.AndroidNative && (isAndroidWebView || isStandalone)) {
     document.body.classList.add("android-wv-safe");
   }
+})();
+
+
+
+// ============================================================================
+// DIRECT APK DOWNLOAD & APK FILE/LINK SHARE ENGINE
+// ============================================================================
+(function initDirectApkDownloadAndShare() {
+  if (window.__directApkShareInit) return;
+  window.__directApkShareInit = true;
+
+  const APK_URL_KEY = "mfs_direct_apk_url_v1";
+  const DEFAULT_APK_URL = "https://ankitsharma143.github.io/MahaStudyFocus/MahaFocusStudy.apk";
+
+  function getApkUrl() {
+    try { return (localStorage.getItem(APK_URL_KEY) || "").trim() || DEFAULT_APK_URL; } catch (e) { return DEFAULT_APK_URL; }
+  }
+
+  const apkInp = document.getElementById("devApkDownloadUrl");
+  if (apkInp) apkInp.value = getApkUrl();
+  document.getElementById("btnSaveApkUrl")?.addEventListener("click", () => {
+    const u = (apkInp?.value || "").trim() || DEFAULT_APK_URL;
+    try { localStorage.setItem(APK_URL_KEY, u); } catch (e) {}
+    if (typeof pushHeadsUp === "function") pushHeadsUp("📦 APK Link Saved!", "अब Install और Share दोनों पर यही APK लिंक जाएगा!", "emerald");
+  });
+
+  function downloadApkFileNow() {
+    const apkUrl = getApkUrl();
+    const a = document.createElement("a");
+    a.href = apkUrl;
+    a.download = "MahaFocusStudy.apk";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (typeof pushHeadsUp === "function") {
+      pushHeadsUp("📲 APK Downloading...", "MahaFocusStudy.apk डाउनलोड शुरू हो गया है! डाउनलोड पूरा होने पर इंस्टॉल करें।", "emerald");
+    }
+  }
+
+  async function shareApkFileOrLink() {
+    const apkUrl = getApkUrl();
+    const shareText = `💎 MahaFocusStudy — Luxury Diamond AI Study App (Ankit Sir & Mahu Maim, Sweet Alarm, OMR, 60+ Pro Tools)!\n\n📲 Direct Android APK Download करें:\n${apkUrl}`;
+
+    // 1. Try sharing the actual .apk file if browser supports File sharing & APK is reachable
+    try {
+      if (navigator.share && navigator.canShare) {
+        const resp = await fetch(apkUrl);
+        if (resp.ok) {
+          const blob = await resp.blob();
+          const apkFile = new File([blob], "MahaFocusStudy.apk", { type: "application/vnd.android.package-archive" });
+          if (navigator.canShare({ files: [apkFile] })) {
+            await navigator.share({
+              title: "MahaFocusStudy.apk",
+              text: "💎 MahaFocusStudy Android App (.apk) इंस्टॉल करें!",
+              files: [apkFile]
+            });
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+
+    // 2. Fallback: Native Share Sheet with Direct APK Download Link
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "MahaFocusStudy Android App (.APK)",
+          text: shareText,
+          url: apkUrl
+        });
+        return;
+      }
+    } catch (e) {}
+
+    // 3. Desktop Fallback: Copy Direct APK Link
+    try {
+      if (navigator.clipboard) await navigator.clipboard.writeText(shareText);
+      if (typeof pushHeadsUp === "function") {
+        pushHeadsUp("🔗 APK Share Link Copied!", "MahaFocusStudy.apk का डायरेक्ट लिंक कॉपी हो गया — WhatsApp पर पेस्ट करके भेजें!", "emerald");
+      }
+    } catch (e) {}
+  }
+
+  // Intercept Install / Download APK & Share buttons globally in capture phase
+  document.addEventListener("click", e => {
+    if (e.target.closest("#btnInstallApp") || e.target.closest("[data-mfs-install]") || e.target.closest("#btnTriggerNativeInstall")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      downloadApkFileNow();
+      return;
+    }
+    if (e.target.closest("#btnShareApp") || e.target.closest("[data-mfs-share]") || e.target.closest("#btnShareFromInstallModal")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      shareApkFileOrLink();
+      return;
+    }
+  }, true);
+})();
+
+
+
+// ============================================================================
+// MASTER FIX ENGINE:
+// 1. True Fixed Header Spacing   2. Clean Safe-Area Notifications
+// 3. Native Android TTS (Clear Boy/Girl Voice) & Native Mic Bridge
+// 4. Native Android Background App-Blocker Focus Lock Bridge
+// 5. Bulletproof Gemini Key -> Online Ankit Sir / Mahu Maim Status Sync
+// ============================================================================
+(function initMasterFixEngine() {
+  if (window.__masterFixEngineInit) return;
+  window.__masterFixEngineInit = true;
+
+  // --- 1. Dynamic Spacing Below True Fixed Header ---
+  function syncFixedHeaderOffset() {
+    const hdr = document.getElementById("mfsFixedHeader");
+    if (!hdr) return;
+    const h = hdr.getBoundingClientRect().height || 86;
+    const mainWrap = hdr.nextElementSibling;
+    if (mainWrap) mainWrap.style.marginTop = (h + 6) + "px";
+  }
+  window.addEventListener("load", syncFixedHeaderOffset);
+  window.addEventListener("resize", syncFixedHeaderOffset);
+  setTimeout(syncFixedHeaderOffset, 150);
+  setTimeout(syncFixedHeaderOffset, 600);
+
+  // --- 2. Fix Notification Toast Position so it NEVER clips under Status Bar ---
+  const origPushHeadsUp = window.pushHeadsUp;
+  if (typeof origPushHeadsUp === "function") {
+    window.pushHeadsUp = function(title, msg, tone) {
+      const out = origPushHeadsUp.apply(this, arguments);
+      // Reposition any fixed top notification banner safely below the fixed header
+      const hdr = document.getElementById("mfsFixedHeader");
+      const safeTop = (hdr ? hdr.getBoundingClientRect().bottom : 88) + 8;
+      document.querySelectorAll('[id*="headsUp"], [id*="toast"], [id*="banner"]').forEach(el => {
+        const cs = window.getComputedStyle(el);
+        if (cs.position === "fixed" && parseFloat(cs.top) < safeTop) {
+          el.style.top = safeTop + "px";
+          el.style.zIndex = "999";
+        }
+      });
+      return out;
+    };
+  }
+
+  // --- 3. Native Android TTS (Crystal Clear Boy/Girl Voice) + Web Fallback ---
+  const prevSpeakVoice = window.speakVoice;
+  const prevStopAudio = window.stopAllTeacherAudio;
+
+  window.speakVoice = function(text, force) {
+    const clean = String(text || "")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/https?:\/\/\S+/g, " ")
+      .replace(/[#*_`~>|]/g, " ")
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!clean) return;
+    const isGirl = typeof state !== "undefined" && state.ai && state.ai.gender === "girl";
+    const rate = (typeof state !== "undefined" && state.ai && state.ai.rate) ? Number(state.ai.rate) : 0.96;
+
+    // If running inside our Native Android APK -> use crystal-clear Android TextToSpeech!
+    if (window.AndroidNative && typeof window.AndroidNative.speak === "function") {
+      try {
+        window.AndroidNative.speak(clean, isGirl ? "girl" : "boy", rate);
+        document.getElementById("floatingStopAudioBtn")?.classList.remove("hidden");
+        return;
+      } catch (e) {}
+    }
+    if (typeof prevSpeakVoice === "function") prevSpeakVoice(clean, force);
+  };
+
+  window.stopAllTeacherAudio = function() {
+    if (window.AndroidNative && typeof window.AndroidNative.stopSpeaking === "function") {
+      try { window.AndroidNative.stopSpeaking(); } catch (e) {}
+    }
+    if (typeof prevStopAudio === "function") prevStopAudio();
+    document.getElementById("floatingStopAudioBtn")?.classList.add("hidden");
+  };
+
+  // --- 4. Native Android Voice Input Bridge (Fixes Mic & Voice Task Selection inside APK!) ---
+  window.__onNativeVoiceResult = function(spokenText) {
+    const txt = String(spokenText || "").trim();
+    if (!txt) return;
+    const targetId = window.__nativeVoiceTargetId || "aiQuestionInput";
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.value = txt;
+      if (targetId === "aiQuestionInput") {
+        document.getElementById("aiChatForm")?.dispatchEvent(new Event("submit", { cancelable: true }));
+      } else if (targetId === "__voice_task_cmd__") {
+        // Voice task selection / creation!
+        handleVoiceTaskCommand(txt);
+      }
+    } else if (targetId === "__voice_task_cmd__") {
+      handleVoiceTaskCommand(txt);
+    }
+  };
+
+  function handleVoiceTaskCommand(spoken) {
+    const low = spoken.toLowerCase();
+    // If user mentions an existing schedule slot, switch to it; otherwise add as a new To-Do task!
+    if (typeof state !== "undefined" && Array.isArray(state.todos)) {
+      state.todos.unshift({ id: "t_" + Date.now(), title: spoken, done: false });
+      if (typeof saveState === "function") saveState();
+      if (typeof renderAll === "function") renderAll();
+      window.speakVoice(`ठीक है चैंपियन! मैंने "${spoken}" को आज के टास्क में जोड़ दिया है।`, true);
+      if (typeof pushHeadsUp === "function") pushHeadsUp("🎤 Voice Task Added!", `"${spoken}" आज की लिस्ट में जुड़ गया!`, "emerald");
+    }
+  }
+
+  window.startUniversalVoiceInput = function(targetInputId) {
+    window.__nativeVoiceTargetId = targetInputId || "aiQuestionInput";
+    const langSel = document.getElementById("aiLangSelect")?.value || "hi";
+    const langCode = langSel === "en" ? "en-IN" : "hi-IN";
+    if (window.AndroidNative && typeof window.AndroidNative.startVoiceInput === "function") {
+      try { window.AndroidNative.startVoiceInput(langCode); return; } catch (e) {}
+    }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      if (typeof pushHeadsUp === "function") pushHeadsUp("🎤 Mic Notice", "वॉइस इनपुट के लिए नया Android APK या Chrome ब्राउज़र उपयोग करें।", "amber");
+      return;
+    }
+    const rec = new SR();
+    rec.lang = langCode;
+    rec.onresult = ev => {
+      const t = ev.results?.[0]?.[0]?.transcript || "";
+      if (t) window.__onNativeVoiceResult(t);
+    };
+    rec.start();
+  };
+
+  // Wire AI Mic button + Add "🎤 बोलकर टास्क चुनें/जोड़ें" right next to "बोलकर टास्क सुनें"
+  document.getElementById("btnAiMic")?.addEventListener("click", e => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.startUniversalVoiceInput("aiQuestionInput");
+  }, true);
+
+  const speakTodoBtn = document.getElementById("btnSpeakCurrentTodo");
+  if (speakTodoBtn && !document.getElementById("btnVoiceAddTaskDash")) {
+    const vBtn = document.createElement("button");
+    vBtn.type = "button";
+    vBtn.id = "btnVoiceAddTaskDash";
+    vBtn.className = "py-2 px-4 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 border border-sky-400/50 text-sky-200 font-bold text-xs flex items-center justify-center gap-1.5 transition";
+    vBtn.innerHTML = "🎤 बोलकर टास्क चुनें / जोड़ें";
+    vBtn.addEventListener("click", () => window.startUniversalVoiceInput("__voice_task_cmd__"));
+    speakTodoBtn.parentNode.insertBefore(vBtn, speakTodoBtn.nextSibling);
+  }
+
+  // --- 5. Native Android Background Focus App Blocker Bridge ---
+  function notifyNativeFocusState(active) {
+    if (window.AndroidNative && typeof window.AndroidNative.setFocusLock === "function") {
+      try {
+        const subject = document.getElementById("dashCurrentSlotTitle")?.textContent || "Study Session";
+        window.AndroidNative.setFocusLock(Boolean(active), subject);
+      } catch (e) {}
+    }
+  }
+  document.getElementById("btnStartFocus")?.addEventListener("click", () => {
+    setTimeout(() => notifyNativeFocusState(true), 120);
+  });
+  document.getElementById("btnStopFocus")?.addEventListener("click", () => {
+    setTimeout(() => notifyNativeFocusState(false), 120);
+  });
+
+  // --- 6. Bulletproof Gemini API Key -> Online Ankit Sir / Mahu Maim Sync ---
+  window.__mfsLiveVerified = { online: false, model: "" };
+
+  function forcePaintOnlineBadge() {
+    const isGirl = typeof state !== "undefined" && state.ai && state.ai.gender === "girl";
+    const baseName = isGirl ? ((state.ai && state.ai.girlName) || "Mahu Maim") : ((state.ai && state.ai.boyName) || "Ankit Sir");
+    const isOnline = window.__mfsLiveVerified.online && navigator.onLine;
+    const hdr = document.getElementById("aiHeaderTitle");
+    if (hdr) {
+      hdr.textContent = isOnline ? `🟢 Online ${baseName}` : `🔴 Offline ${baseName}`;
+      hdr.className = isOnline ? "text-xl font-extrabold text-emerald-300" : "text-xl font-extrabold text-rose-300";
+    }
+    const nav = document.getElementById("navAiLabel");
+    if (nav) nav.textContent = isOnline ? `Online ${baseName}` : `Offline ${baseName}`;
+    const badge = document.getElementById("aiLiveKeyBadge");
+    if (badge) {
+      badge.className = isOnline
+        ? "px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 font-extrabold text-[11px]"
+        : "px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/60 text-rose-200 font-extrabold text-[11px]";
+      badge.textContent = isOnline ? `🟢 Online (${window.__mfsLiveVerified.model || "Gemini"})` : `🔴 Offline ${baseName}`;
+    }
+  }
+
+  window.forceVerifyAndGoOnline = async function() {
+    const inpVal = (document.getElementById("devGeminiKey")?.value || "").trim();
+    if (inpVal && typeof state !== "undefined" && state.ai) {
+      state.ai.geminiKey = inpVal;
+      if (typeof saveState === "function") saveState();
+    }
+    const key = (typeof state !== "undefined" && state.ai && state.ai.geminiKey || "").trim();
+    if (!key || !navigator.onLine) {
+      window.__mfsLiveVerified = { online: false, model: "" };
+      forcePaintOnlineBadge();
+      return false;
+    }
+    if (typeof window.callGeminiDynamic === "function") {
+      const r = await window.callGeminiDynamic(key, {
+        contents: [{ parts: [{ text: "OK" }] }],
+        generationConfig: { maxOutputTokens: 8 }
+      });
+      if (r && r.ok) {
+        window.__mfsLiveVerified = { online: true, model: r.model || "Gemini Live" };
+        forcePaintOnlineBadge();
+        return true;
+      }
+    }
+    window.__mfsLiveVerified = { online: false, model: "" };
+    forcePaintOnlineBadge();
+    return false;
+  };
+
+  // Hook btnSaveAiConfig so saving the key ALWAYS verifies with callGeminiDynamic and keeps Online badge!
+  document.getElementById("btnSaveAiConfig")?.addEventListener("click", () => {
+    setTimeout(() => window.forceVerifyAndGoOnline(), 180);
+  });
+  ["btnAiBoy", "btnAiGirl"].forEach(id => {
+    document.getElementById(id)?.addEventListener("click", () => setTimeout(forcePaintOnlineBadge, 80));
+  });
+  window.addEventListener("load", () => setTimeout(() => window.forceVerifyAndGoOnline(), 450));
+})();
+
+
+
+// Ensure latest GitHub index.html always loads immediately (clear old stale SW caches)
+(function ensureFreshGitHubSw() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(regs => {
+      regs.forEach(r => r.update().catch(() => {}));
+    }).catch(() => {});
+  }
+})();
+
+
+
+// ============================================================================
+// VOICE TEST BUTTONS IN DEVELOPER / SETTINGS + LIVE PITCH/SPEED PREVIEW
+// ============================================================================
+(function initVoiceTestButtons() {
+  if (window.__voiceTestBtnsInit) return;
+  window.__voiceTestBtnsInit = true;
+
+  function testVoiceSample(gender) {
+    const pitch = parseFloat(document.getElementById("devAiPitch")?.value || (gender === "girl" ? "1.08" : "0.90"));
+    const rate = parseFloat(document.getElementById("devAiRate")?.value || "0.96");
+    const boyName = (document.getElementById("devBoyName")?.value || "Ankit Sir").trim();
+    const girlName = (document.getElementById("devGirlName")?.value || "Mahu Maim").trim();
+    const sample = gender === "girl"
+      ? `नमस्ते बेटा! मैं ${girlName} हूँ। मेरी आवाज़ और स्पीड अब बिल्कुल साफ़ सेट हो गई है!`
+      : `शाबाश चैंपियन! मैं ${boyName} हूँ। मेरी आवाज़ अब एकदम साफ़ और नेचुरल है, चलो पढ़ाई शुरू करें!`;
+
+    if (typeof state !== "undefined" && state.ai) {
+      state.ai.gender = gender;
+      state.ai.pitch = pitch;
+      state.ai.rate = rate;
+    }
+    if (window.AndroidNative && typeof window.AndroidNative.speakWithPitch === "function") {
+      try { window.AndroidNative.speakWithPitch(sample, gender, pitch, rate); return; } catch (e) {}
+    }
+    if (typeof window.speakVoice === "function") window.speakVoice(sample, true);
+  }
+
+  document.getElementById("btnTestBoyVoiceDev")?.addEventListener("click", () => testVoiceSample("boy"));
+  document.getElementById("btnTestGirlVoiceDev")?.addEventListener("click", () => testVoiceSample("girl"));
+})();
+
+
+
+// ============================================================================
+// 📺 STUDYTUBE — TOP 5 CURATED FREE EDUCATION CHANNELS (IN-APP PLAYER ONLY)
+// ============================================================================
+(function initStudyTubeEngine() {
+  if (window.__studyTubeInit) return;
+  window.__studyTubeInit = true;
+
+  const CURATED_CLASSES = [
+    // 1. NCERT Wallah
+    { chKey: "ncert_wallah", channel: "NCERT Wallah", subject: "Physics", title: "Class 12 Physics Complete One Shot Revision (All 14 Chapters)", vid: "GtN6qRR78A8", dur: "2h 39m" },
+    { chKey: "ncert_wallah", channel: "NCERT Wallah", subject: "Chemistry", title: "Class 12 Physical Chemistry One Shot (Solutions, Electrochemistry, Kinetics)", vid: "ip6sNvps2Ew", dur: "5h 46m" },
+    { chKey: "ncert_wallah", channel: "NCERT Wallah", subject: "Maths", title: "Class 12 Maths Complete Book 1 Marathon (All Chapters)", vid: "nbruaXpyTjk", dur: "7h 26m" },
+    { chKey: "ncert_wallah", channel: "NCERT Wallah", subject: "Science", title: "Class 12 Science One Shot Series (Physics, Chem, Bio & Maths)", vid: "ERvwy7iSLYc", dur: "6m" },
+
+    // 2. Learn and Share (Hindi Medium / UP Board)
+    { chKey: "learn_share", channel: "Learn and Share", subject: "Physics", title: "विद्युत धारा One Shot (Class 12 Physics Hindi Medium)", vid: "N5tWAcrxzto", dur: "2h 41m" },
+    { chKey: "learn_share", channel: "Learn and Share", subject: "Chemistry", title: "वैद्युतरसायन (Electrochemistry) One Shot Class 12 Hindi", vid: "J9S17PLJ8i4", dur: "4h 32m" },
+    { chKey: "learn_share", channel: "Learn and Share", subject: "Chemistry", title: "Haloalkanes & Haloarenes Class 12 One Shot (Hindi/NCERT)", vid: "O5joOEfhJK0", dur: "6h 39m" },
+    { chKey: "learn_share", channel: "Learn and Share", subject: "Chemistry", title: "Class 12 Complete Inorganic & Physical Chemistry Marathon", vid: "6ZY3B8u94Xk", dur: "5h 36m" },
+
+    // 3. Khan Academy India
+    { chKey: "khan_india", channel: "Khan Academy India", subject: "Maths", title: "Introduction to Linear Programming [Hinglish] Class 12", vid: "bDkcpqxU4zc", dur: "4m" },
+    { chKey: "khan_india", channel: "Khan Academy India", subject: "Maths", title: "Solving LPPs Graphically [Hinglish] Class 12 Maths", vid: "bcpG8C81hKs", dur: "7m" },
+    { chKey: "khan_india", channel: "Khan Academy India", subject: "Maths", title: "Bayes' Theorem & Probability [Hinglish] Class 12", vid: "gLXS5nDwLQc", dur: "9m" },
+    { chKey: "khan_india", channel: "Khan Academy India", subject: "Maths", title: "Patterns in Mathematics (Foundation Class 6–10 NCERT)", vid: "qg-U9Q3_cWU", dur: "4m" },
+
+    // 4. Magnet Brains
+    { chKey: "magnet_brains", channel: "Magnet Brains", subject: "Maths", title: "Continuity & Differentiability One Shot (Class 12 Maths Ch 5)", vid: "4c0VjLFkPaE", dur: "3h 18m" },
+    { chKey: "magnet_brains", channel: "Magnet Brains", subject: "Maths", title: "Matrices One Shot Revision (Class 12 Maths Ch 3)", vid: "tBgpbhP7ve4", dur: "2h 14m" },
+    { chKey: "magnet_brains", channel: "Magnet Brains", subject: "Maths", title: "Vector Algebra One Shot Revision (Class 12 Maths Ch 10)", vid: "JJv31wMgbwQ", dur: "3h 28m" },
+
+    // 5. Dear Sir
+    { chKey: "dear_sir", channel: "Dear Sir", subject: "Maths", title: "Surface Area & Volume Full Chapter (Class 10 Maths)", vid: "0bh-Pp9ob10", dur: "2h 03m" },
+    { chKey: "dear_sir", channel: "Dear Sir", subject: "Maths", title: "Mensuration Formulas & Short Tricks (All Classes)", vid: "5NkmE49Fiso", dur: "17m" },
+    { chKey: "dear_sir", channel: "Dear Sir", subject: "Maths", title: "Areas Related to Circles Full Chapter (Class 10 Maths)", vid: "xcfASunvobM", dur: "1h 56m" },
+    { chKey: "dear_sir", channel: "Dear Sir", subject: "Maths", title: "Limits & Derivatives One Shot (Class 11 Maths)", vid: "et7nT2Gu1mI", dur: "1h 42m" }
+  ];
+
+  let activeCh = "all";
+  let activeSub = "all";
+  let currentPlaying = CURATED_CLASSES[0];
+
+  function renderStudyTubeGrid() {
+    const grid = document.getElementById("ytClassesGrid");
+    if (!grid) return;
+    const filtered = CURATED_CLASSES.filter(c => (activeCh === "all" || c.chKey === activeCh) && (activeSub === "all" || c.subject === activeSub));
+    grid.innerHTML = filtered.map(c => `
+      <button type="button" data-yt-play="${c.vid}" class="text-left p-3 rounded-2xl bg-slate-950/85 hover:bg-slate-900 border ${currentPlaying.vid === c.vid ? "border-rose-400 shadow-lg" : "border-slate-800"} flex items-center gap-3 transition">
+        <img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="${escapeHtml(c.title)}" class="w-24 h-16 rounded-xl object-cover border border-slate-700 shrink-0" />
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 text-[10px] font-extrabold">
+            <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200">${escapeHtml(c.channel)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200">${escapeHtml(c.subject)}</span>
+            <span class="text-slate-400">${escapeHtml(c.dur)}</span>
+          </div>
+          <div class="text-xs font-bold text-white mt-1 line-clamp-2">${escapeHtml(c.title)}</div>
+        </div>
+      </button>
+    `).join("");
+  }
+
+  document.addEventListener("click", e => {
+    const chBtn = e.target.closest(".yt-ch-btn");
+    if (chBtn) {
+      activeCh = chBtn.dataset.ytCh || "all";
+      document.querySelectorAll(".yt-ch-btn").forEach(b => {
+        const isOn = b.dataset.ytCh === activeCh;
+        b.className = isOn
+          ? "yt-ch-btn px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-extrabold"
+          : "yt-ch-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold";
+      });
+      renderStudyTubeGrid();
+      return;
+    }
+
+    const playBtn = e.target.closest("[data-yt-play]");
+    if (playBtn) {
+      const vid = playBtn.dataset.ytPlay;
+      const found = CURATED_CLASSES.find(c => c.vid === vid);
+      if (found) {
+        currentPlaying = found;
+        const iframe = document.getElementById("studyTubeIframe");
+        if (iframe) iframe.src = `https://www.youtube.com/embed/${vid}?enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        const ext = document.getElementById("ytWatchExternalLink");
+        if (ext) ext.href = `https://www.youtube.com/watch?v=${vid}`;
+        const chLbl = document.getElementById("ytNowPlayingChannel");
+        const tLbl = document.getElementById("ytNowPlayingTitle");
+        if (chLbl) chLbl.textContent = `🎓 ${found.channel} • ${found.subject} (${found.dur})`;
+        if (tLbl) tLbl.textContent = found.title;
+        renderStudyTubeGrid();
+        document.getElementById("tab-studytube")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  });
+
+  document.getElementById("ytSubjectFilter")?.addEventListener("change", e => {
+    activeSub = e.target.value || "all";
+    renderStudyTubeGrid();
+  });
+
+  document.getElementById("btnYtAskAiDoubt")?.addEventListener("click", () => {
+    if (typeof switchTab === "function") switchTab("ai");
+    const inp = document.getElementById("aiQuestionInput");
+    if (inp && currentPlaying) {
+      inp.value = `${currentPlaying.title} (${currentPlaying.subject}) के मुख्य कॉन्सेप्ट, फॉर्मूले और उदाहरण आसान भाषा में समझाएँ।`;
+      document.getElementById("aiChatForm")?.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
+  });
+
+  renderStudyTubeGrid();
+})();
+
+
+
+// ============================================================================
+// 📺 STUDYTUBE PLAY/PAUSE/FULLSCREEN + AUTO VIDEO-TO-PDF NOTES GENERATOR
+// ============================================================================
+(function initStudyTubeControlsAndPdfNotes() {
+  if (window.__studyTubeCtrlInit) return;
+  window.__studyTubeCtrlInit = true;
+
+  function sendYtCommand(funcName) {
+    const iframe = document.getElementById("studyTubeIframe");
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: funcName, args: [] }), "*");
+    }
+  }
+
+  document.getElementById("btnYtPlay")?.addEventListener("click", () => sendYtCommand("playVideo"));
+  document.getElementById("btnYtPause")?.addEventListener("click", () => sendYtCommand("pauseVideo"));
+  document.getElementById("btnYtFullscreen")?.addEventListener("click", () => {
+    const wrap = document.getElementById("ytVideoFrameWrap") || document.getElementById("studyTubeIframe");
+    if (!document.fullscreenElement) {
+      wrap?.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  let lastGeneratedVideoNotes = "";
+  let lastGeneratedVideoTitle = "Video Lecture Notes";
+
+  function buildOfflineVideoNotes(title, channelText) {
+    const cleanT = String(title || "").trim();
+    const tLow = cleanT.toLowerCase();
+    const matchedChapters = [];
+    if (typeof RICH_CHAPTERS_DB !== "undefined") {
+      Object.values(RICH_CHAPTERS_DB).forEach(ch => {
+        const sub = (ch.subject || "").toLowerCase();
+        const th = ((ch.title && ch.title.hi) || "").toLowerCase();
+        const te = ((ch.title && ch.title.en) || "").toLowerCase();
+        if (
+          (tLow.includes("physics") && sub === "physics") ||
+          (tLow.includes("chemistry") && sub === "chemistry") ||
+          (tLow.includes("maths") && (sub === "mathematics" || sub === "maths")) ||
+          (th && tLow.includes(th.split(":")[0])) ||
+          (te && tLow.includes(te.split(":")[0]))
+        ) {
+          matchedChapters.push(ch);
+        }
+      });
+    }
+
+    let body = `========================================================\n` +
+      `  MAHAFOCUSSTUDY — AUTO VIDEO LECTURE PDF NOTES\n` +
+      `  Class: ${cleanT}\n` +
+      `  Channel: ${channelText}\n` +
+      `  Generated: ${new Date().toLocaleString()}\n` +
+      `========================================================\n\n`;
+
+    if (matchedChapters.length) {
+      matchedChapters.slice(0, 8).forEach((ch, idx) => {
+        const s = ch.sections || {};
+        body += `${idx + 1}. ${(ch.title && (ch.title.hi || ch.title.en)) || ch.id}\n` +
+          `--------------------------------------------------------\n` +
+          `• परिचय (Intro): ${(s.intro && (s.intro.hi || s.intro.en)) || ""}\n` +
+          `• मुख्य व्याख्या: ${(s.explain && (s.explain.hi || s.explain.en)) || ""}\n` +
+          `• मुख्य सूत्र (Formulas): ${(s.formulas && (s.formulas.hi || s.formulas.en)) || ""}\n` +
+          `• दैनिक जीवन उदाहरण: ${(s.daily && (s.daily.hi || s.daily.en)) || ""}\n` +
+          `• क्विक रिवीज़न: ${(s.onePage && (s.onePage.hi || s.onePage.en)) || ""}\n\n`;
+      });
+    } else {
+      body += `1. मुख्य विषय (Core Concepts): ${cleanT}\n` +
+        `• इस लेक्चर के सभी परिभाषाएँ, नियम और सूत्र ध्यान से नोट करें।\n` +
+        `• हर न्यूमेरिकल के लिए Given → Formula → Step-by-Step → SI Unit क्रम अपनाएँ।\n` +
+        `• परीक्षा में पूरे अंक के लिए साफ नामांकित चित्र (Diagram) ज़रूर बनाएँ।\n\n`;
+    }
+    body += `💡 Tip: ऑनलाइन होने पर 🔒 में Gemini API Key डालने से AI इस वीडियो के और भी कस्टम प्रश्न-उत्तर तैयार कर देगा!`;
+    return body;
+  }
+
+  document.getElementById("btnYtAutoPdfNotes")?.addEventListener("click", async () => {
+    const title = document.getElementById("ytNowPlayingTitle")?.textContent || "Study Class";
+    const chTxt = document.getElementById("ytNowPlayingChannel")?.textContent || "Top 5 Education";
+    lastGeneratedVideoTitle = title;
+
+    const box = document.getElementById("ytAutoNotesBox");
+    const pre = document.getElementById("ytAutoNotesContent");
+    if (box) box.classList.remove("hidden");
+    if (pre) pre.textContent = "⏳ पूरी वीडियो के लिए स्ट्रक्चर्ड PDF नोट्स तैयार हो रहे हैं...";
+
+    let finalNotes = "";
+    // If Gemini API Key is configured & online, generate ultra-detailed AI lecture notes!
+    const hasKey = Boolean(typeof state !== "undefined" && state.ai && (state.ai.geminiKey || "").trim());
+    if (navigator.onLine && hasKey && typeof window.callGeminiIfConfigured === "function") {
+      const res = await window.callGeminiIfConfigured(
+        `Create complete, board-exam-ready structured PDF lecture notes in Hindi+English Bilingual for the YouTube class: "${title}" (${chTxt}). Include: 1) Chapter Overview, 2) All Key Definitions & Formulas, 3) Important Derivations/Rules, 4) Daily Life Examples, 5) 5 Expected Board Exam Q&A.`,
+        null
+      );
+      if (res && res.ok && res.text) finalNotes = res.text;
+    }
+
+    if (!finalNotes) finalNotes = buildOfflineVideoNotes(title, chTxt);
+    lastGeneratedVideoNotes = finalNotes;
+    if (pre) pre.textContent = finalNotes;
+    if (typeof pushHeadsUp === "function") pushHeadsUp("📄 Video Notes Ready!", "नोट्स तैयार हैं — ऊपर '🖨️ Download / Print PDF' दबाकर PDF सेव करें!", "emerald");
+  });
+
+  document.getElementById("btnYtDownloadPdfNow")?.addEventListener("click", () => {
+    if (!lastGeneratedVideoNotes) return;
+    if (typeof printAsPdf === "function") printAsPdf(lastGeneratedVideoTitle, lastGeneratedVideoNotes);
+  });
+  document.getElementById("btnYtDownloadTxtNow")?.addEventListener("click", () => {
+    if (!lastGeneratedVideoNotes) return;
+    if (typeof downloadTextFile === "function") downloadTextFile("Video_Lecture_Notes.txt", lastGeneratedVideoNotes);
+  });
+})();
+
+
+
+// Smart YouTube Origin Check (Fixes Error 153 in APK & shows clean fallback in sandboxed Canvas)
+(function initSmartYt153Guard() {
+  if (window.__smartYt153Init) return;
+  window.__smartYt153Init = true;
+
+  const isSandboxedOrigin = (location.origin === "null" || location.protocol === "about:" || location.protocol === "blob:" || location.protocol === "data:");
+  const notice = document.getElementById("ytSandboxNotice");
+  const iframe = document.getElementById("studyTubeIframe");
+  if (isSandboxedOrigin && notice) {
+    notice.classList.remove("hidden");
+    if (iframe) iframe.classList.add("hidden");
+  }
+  document.getElementById("btnYtTryEmbedAnyway")?.addEventListener("click", () => {
+    notice?.classList.add("hidden");
+    iframe?.classList.remove("hidden");
+  });
+
+  // Keep fallback thumbnail & watch link synced when user clicks any class
+  document.addEventListener("click", e => {
+    const playBtn = e.target.closest("[data-yt-play]");
+    if (playBtn) {
+      const vid = playBtn.dataset.ytPlay;
+      const th = document.getElementById("ytFallbackThumb");
+      const wb = document.getElementById("ytSandboxWatchBtn");
+      if (th) th.src = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+      if (wb) wb.href = `https://www.youtube.com/watch?v=${vid}`;
+    }
+  });
+})();
+
+
+
+// ============================================================================
+// 🌟 ALL 6 NEW SUPER-UPGRADES ENGINE
+// ============================================================================
+(function initSuper6Upgrades() {
+  if (window.__super6Init) return;
+  window.__super6Init = true;
+
+  const sGet = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } };
+  const sSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  // 1. StudyTube In-Video Search Filter (Live filter on #ytClassesGrid!)
+  document.getElementById("ytClassSearchInput")?.addEventListener("input", e => {
+    const q = (e.target.value || "").trim().toLowerCase();
+    document.querySelectorAll("#ytClassesGrid [data-yt-play]").forEach(card => {
+      card.classList.toggle("hidden", Boolean(q) && !card.textContent.toLowerCase().includes(q));
+    });
+  });
+
+  // 2. StudyTube Timestamp Bookmarks (Jump iframe directly to MM:SS!)
+  const YT_BM_KEY = "mfs_yt_timestamps_v1";
+  let ytBookmarks = sGet(YT_BM_KEY, [
+    { vid: "GtN6qRR78A8", time: "07:10", secs: 430, note: "Electric Charges & Fields" },
+    { vid: "GtN6qRR78A8", time: "1:42:14", secs: 6134, note: "Ray Optics & Instruments" }
+  ]);
+
+  function parseTimeToSecs(str) {
+    const parts = String(str || "").trim().split(":").map(Number);
+    if (parts.some(Number.isNaN)) return 0;
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    return parts[0] || 0;
+  }
+
+  function renderYtBookmarks() {
+    const box = document.getElementById("ytBmList");
+    if (!box) return;
+    box.innerHTML = ytBookmarks.map((b, i) => `
+      <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-900 border border-sky-400/40 text-[11px]">
+        <button type="button" data-yt-jump="${b.vid}|${b.secs}" class="text-sky-200 font-bold hover:text-amber-300">⏱ ${escapeHtml(b.time)} — ${escapeHtml(b.note)}</button>
+        <button type="button" data-yt-bmdel="${i}" class="text-rose-400 font-bold ml-1">✕</button>
+      </div>
+    `).join("");
+  }
+  renderYtBookmarks();
+
+  document.getElementById("btnYtPinTimestamp")?.addEventListener("click", () => {
+    const tStr = (document.getElementById("ytBmTimeInput")?.value || "").trim();
+    const note = (document.getElementById("ytBmNoteInput")?.value || "").trim() || "Important Concept";
+    if (!tStr) return;
+    const iframe = document.getElementById("studyTubeIframe");
+    const m = (iframe?.src || "").match(/embed\/([a-zA-Z0-9_-]+)/);
+    const vid = m ? m[1] : "GtN6qRR78A8";
+    ytBookmarks.unshift({ vid, time: tStr, secs: parseTimeToSecs(tStr), note });
+    sSet(YT_BM_KEY, ytBookmarks);
+    document.getElementById("ytBmTimeInput").value = "";
+    document.getElementById("ytBmNoteInput").value = "";
+    renderYtBookmarks();
+  });
+
+  document.addEventListener("click", e => {
+    const jb = e.target.closest("[data-yt-jump]");
+    if (jb) {
+      const [vid, secs] = jb.dataset.ytJump.split("|");
+      const iframe = document.getElementById("studyTubeIframe");
+      if (iframe) {
+        iframe.src = `https://www.youtube.com/embed/${vid}?start=${secs}&enablejsapi=1&autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      }
+      return;
+    }
+    const db = e.target.closest("[data-yt-bmdel]");
+    if (db) {
+      ytBookmarks.splice(Number(db.dataset.ytBmdel), 1);
+      sSet(YT_BM_KEY, ytBookmarks);
+      renderYtBookmarks();
+    }
+  });
+
+  // 3. Book / Copy Photo-to-Audio & Auto Flashcards
+  document.getElementById("s6PhotoInput")?.addEventListener("change", e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = async ev => {
+      const dataUrl = ev.target.result;
+      const outBox = document.getElementById("s6PhotoTextOut");
+      const hasKey = Boolean(typeof state !== "undefined" && state.ai && (state.ai.geminiKey || "").trim());
+      if (navigator.onLine && hasKey && typeof window.callGeminiIfConfigured === "function") {
+        if (outBox) outBox.value = "⏳ फोटो पढ़ी जा रही है...";
+        const res = await window.callGeminiIfConfigured("Extract all text/questions/formulas from this book/notebook photo clearly in Hindi+English and give a 3-line simple summary.", dataUrl);
+        if (res && res.ok && res.text) {
+          outBox.value = res.text;
+          if (typeof window.speakVoice === "function") window.speakVoice(res.text, true);
+          return;
+        }
+      }
+      if (outBox) outBox.value = `📷 फोटो (${file.name}) लोड हो गई! लाइव OCR पढ़ने के लिए 🔒 Developer Lock में Gemini API Key सेव करें, या नीचे टेक्स्ट पेस्ट करके '🔊 बोलकर सुनें' और '🧠 Save Flashcard' उपयोग करें।`;
+    };
+    r.readAsDataURL(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("btnS6ReadAloud")?.addEventListener("click", () => {
+    const txt = (document.getElementById("s6PhotoTextOut")?.value || "").trim();
+    if (txt && typeof window.speakVoice === "function") window.speakVoice(txt, true);
+  });
+
+  document.getElementById("btnS6MakeFc")?.addEventListener("click", () => {
+    const txt = (document.getElementById("s6PhotoTextOut")?.value || "").trim();
+    if (!txt) return;
+    const fcKey = "mfs_smart_flashcards_v1";
+    const list = sGet(fcKey, []);
+    list.unshift({ id: "fc_ph_" + Date.now(), subject: "Photo Note", front: txt.slice(0, 80) + "...", back: txt.slice(0, 350), nextDue: Date.now() });
+    sSet(fcKey, list);
+    if (typeof pushHeadsUp === "function") pushHeadsUp("🧠 Flashcard Created!", "फोटो नोट से नया Flashcard सेव हो गया!", "emerald");
+  });
+
+  // 4. Smart Weak-Chapter Auto Re-Test
+  const WEAK_QS = [
+    { q: "Concave mirror में वस्तु की दूरी u हमेशा कैसी ली जाती है?", opts: ["धनात्मक (+)", "ऋणात्मक (−)", "शून्य", "अनंत"], a: 1 },
+    { q: "Gauss's Law के अनुसार बंद पृष्ठ से कुल विद्युत फ्लक्स Φ =", opts: ["q·ε₀", "q / ε₀", "ε₀ / q", "q / 4πε₀"], a: 1 },
+    { q: "लेंस की क्षमता (Power) का SI मात्रक क्या है?", opts: ["Watt", "Dioptre (D)", "Newton", "Joule"], a: 1 }
+  ];
+  let weakIdx = 0, weakScore = 0;
+
+  function renderWeakTestQ() {
+    const box = document.getElementById("s6WeakTestBox");
+    if (!box) return;
+    if (weakIdx >= WEAK_QS.length) {
+      box.innerHTML = `<div class="text-emerald-300 font-extrabold">🎉 Re-Test Complete! Score: ${weakScore}/${WEAK_QS.length} — बहुत बढ़िया सुधार!</div>`;
+      return;
+    }
+    const cur = WEAK_QS[weakIdx];
+    box.innerHTML = `<div class="font-bold text-white">Q${weakIdx+1}. ${escapeHtml(cur.q)}</div><div class="grid grid-cols-2 gap-1.5 pt-1">${cur.opts.map((o, i) => `<button type="button" data-weak-opt="${i}" class="p-1.5 rounded-xl bg-slate-900 hover:bg-rose-500/25 border border-slate-700 text-left text-[11px] font-bold">${escapeHtml(o)}</button>`).join("")}</div>`;
+  }
+
+  document.getElementById("btnS6StartWeakTest")?.addEventListener("click", () => {
+    const mks = sGet("mfs_mistake_vault_v1", []);
+    if (mks.length) document.getElementById("s6WeakTopicTag").textContent = `🔍 Weakest Logged Area: ${mks[0].slice(0, 50)}`;
+    weakIdx = 0; weakScore = 0;
+    renderWeakTestQ();
+  });
+
+  document.addEventListener("click", e => {
+    const wb = e.target.closest("[data-weak-opt]");
+    if (!wb) return;
+    if (Number(wb.dataset.weakOpt) === WEAK_QS[weakIdx].a) weakScore++;
+    weakIdx++;
+    renderWeakTestQ();
+  });
+
+  // 5. Auto Bedtime Wind-Down Mode
+  function activateBedtimeWindDown() {
+    document.body.classList.add("eye-care-mode");
+    const st = document.getElementById("s6BedtimeStatus");
+    if (st) st.textContent = "🌙 Wind-Down ON: Eye-Care चालू! अब 5 मिनट Flashcards दोहराएँ और समय पर सो जाएँ।";
+    if (typeof window.speakVoice === "function") {
+      window.speakVoice("अब सोने और आराम करने का समय हो गया है। Eye-Care मोड चालू कर दिया गया है, 5 मिनट क्विक रिवीज़न करके आराम से सो जाओ ताकि सुबह पूरी ऊर्जा से उठ सको!", true);
+    }
+    if (typeof pushHeadsUp === "function") pushHeadsUp("🌙 Bedtime Wind-Down ON", "Eye-Care चालू हो गया — 5-Min Quick Recap करें!", "sky");
+  }
+  document.getElementById("btnS6BedtimeNow")?.addEventListener("click", activateBedtimeWindDown);
+  document.getElementById("btnS6SaveBedTime")?.addEventListener("click", () => {
+    const t = document.getElementById("s6BedTimeInp")?.value || "22:30";
+    sSet("mfs_bedtime_str", t);
+    document.getElementById("s6BedtimeStatus").textContent = `✅ Scheduled: रोज़ रात ${t} पर Wind-Down याद दिलाया जाएगा।`;
+  });
+
+  // 6. Monthly Trophy & Achievement Wall
+  function renderTrophyWall() {
+    const grid = document.getElementById("s6TrophyGrid");
+    if (!grid) return;
+    const hm = sGet("mfs_study_heatmap_v1", {});
+    const totalH = Object.values(hm).reduce((a, b) => a + (Number(b) || 0), 0);
+    const xp = (typeof state !== "undefined" && state.xp) || 350;
+    const st = (typeof state !== "undefined" && state.streak) || 7;
+    const badges = [
+      { ico: "🔥", title: `${st} Days`, sub: "Focus Streak" },
+      { ico: "💎", title: `${xp} XP`, sub: "Diamond Points" },
+      { ico: "⏱️", title: `${totalH} Hrs`, sub: "Monthly Logged" }
+    ];
+    grid.innerHTML = badges.map(b => `<div class="p-2.5 rounded-2xl bg-slate-950/90 border border-emerald-400/35"><div class="text-2xl">${b.ico}</div><div class="font-black text-amber-300 mt-0.5">${escapeHtml(b.title)}</div><div class="text-[10px] text-slate-400">${escapeHtml(b.sub)}</div></div>`).join("");
+  }
+  renderTrophyWall();
+  document.getElementById("btnS6PrintTrophy")?.addEventListener("click", () => {
+    if (typeof printAsPdf === "function") {
+      printAsPdf("MahaFocusStudy Trophy Wall", `Monthly Trophy Wall (${new Date().toLocaleDateString()})\nStreak: ${(typeof state !== "undefined" && state.streak) || 7} Days\nXP: ${(typeof state !== "undefined" && state.xp) || 350}\nKeep Shining Champion!`);
+    }
+  });
 })();
 
 </script>
