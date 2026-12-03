@@ -223,6 +223,21 @@
       transform: translateY(-50%);
     }
     .breath-circle { transition: transform 4s ease-in-out, box-shadow 4s ease-in-out; }
+  
+    /* Android APK WebView Safe-Area Padding (Status Bar & Bottom Gesture Bar Fix via GitHub!) */
+    body.android-wv-safe {
+      padding-top: max(env(safe-area-inset-top, 0px), 32px) !important;
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 20px) !important;
+    }
+    body.android-wv-safe::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: max(env(safe-area-inset-top, 0px), 32px);
+      background: #070b18;
+      z-index: 9999;
+      pointer-events: none;
+    }
   </style>
   <meta name="theme-color" content="#070b18" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -12010,6 +12025,18 @@ TEACHING STYLE (VERY IMPORTANT — TEACH LIKE A REAL PASSIONATE INDIAN TEACHER):
       closeDrawer();
     }
   });
+})();
+
+
+
+// Auto-apply Status Bar & Bottom Bar Safe-Area Padding inside Android APK WebView (Zero APK Rebuild Needed!)
+(function initAndroidWebViewSafeArea() {
+  const ua = navigator.userAgent || "";
+  const isAndroidWebView = /Android/i.test(ua) && (/;\s*wv\)/i.test(ua) || /Version\/\d+\.\d+/i.test(ua));
+  const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+  if (isAndroidWebView || isStandalone) {
+    document.body.classList.add("android-wv-safe");
+  }
 })();
 
 </script>
