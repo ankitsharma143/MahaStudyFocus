@@ -476,6 +476,9 @@
      💎 CLEAN 5-GROUP WORKSPACE + FIXED BOTTOM NAV (ZERO FUNCTIONS REMOVED!)
      ======================================================================== */
   body { padding-bottom: 86px !important; }
+  /* STRICT SINGLE-VIEW LOCK: Only ONE active tab/section can EVER be visible! */
+  section[id^="tab-"] { display: none !important; }
+  section[id^="tab-"].mfs-active-view { display: block !important; }
 
   /* Hide cluttered legacy dashboard blocks cleanly (keep all IDs alive in DOM) */
   #tab-dashboard > *:not(#mfsCleanHomeWorkspace) { display: none !important; }
@@ -14421,21 +14424,24 @@ window.MFS_ADMIN_TEACHER_CONFIG = {
     return null;
   }
 
+  function enforceSingleActiveSection(tabId) {
+    const cleanId = String(tabId || "dashboard").replace(/^tab-/, "");
+    const targetEl = document.getElementById("tab-" + cleanId) || document.getElementById("tab-dashboard");
+    const finalId = targetEl ? targetEl.id.replace(/^tab-/, "") : "dashboard";
+    document.querySelectorAll('section[id^="tab-"]').forEach(sec => {
+      const isMatch = (sec === targetEl);
+      sec.classList.toggle("mfs-active-view", isMatch);
+      sec.classList.toggle("hidden", !isMatch);
+    });
+    updateSubBarAndBottomNav(finalId);
+  }
+
   function navigateToTab(tabId) {
-    // Use existing tab switcher if available, else toggle sections directly
-    if (typeof window.switchTab === "function") {
-      try { window.switchTab(tabId); } catch(e) {}
-    } else {
-      const existingBtn = document.querySelector(`[data-goto="${tabId}"], [data-tab="${tabId}"]`);
-      if (existingBtn && !existingBtn.closest("#mfsCleanHomeWorkspace") && !existingBtn.closest("#mfsBottomNav") && !existingBtn.closest("#mfsHubSubBar")) {
-        existingBtn.click();
-      } else {
-        document.querySelectorAll('section[id^="tab-"]').forEach(sec => {
-          sec.classList.toggle("hidden", sec.id !== `tab-${tabId}`);
-        });
-      }
+    const cleanId = String(tabId || "dashboard").replace(/^tab-/, "");
+    if (typeof window.__origSwitchTab === "function") {
+      try { window.__origSwitchTab(cleanId); } catch(e) {}
     }
-    updateSubBarAndBottomNav(tabId);
+    enforceSingleActiveSection(cleanId);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -14575,14 +14581,27 @@ window.MFS_ADMIN_TEACHER_CONFIG = {
       });
     }
 
-    // Sync sub-bar whenever any external drawer/button changes tabs
+    // Wrap global switchTab so even legacy buttons/drawer strictly show ONLY 1 section!
+    if (typeof window.switchTab === "function" && !window.__mfsSwitchWrapped) {
+      window.__origSwitchTab = window.switchTab;
+      window.__mfsSwitchWrapped = true;
+      window.switchTab = function(tabId) {
+        try { window.__origSwitchTab(tabId); } catch(e) {}
+        enforceSingleActiveSection(tabId);
+      };
+    }
+
+    // Intercept ANY [data-goto] or [data-tab] click anywhere (drawer, header, cards)
     document.addEventListener("click", (e) => {
       const t = e.target.closest("[data-goto], [data-tab]");
       if (t) {
         const id = t.getAttribute("data-goto") || t.getAttribute("data-tab");
-        if (id) setTimeout(() => updateSubBarAndBottomNav(id), 80);
+        if (id) setTimeout(() => enforceSingleActiveSection(id), 30);
       }
-    });
+    }, true);
+
+    // On initial load, guarantee ONLY #tab-dashboard is visible!
+    enforceSingleActiveSection("dashboard");
   }
 
   if (document.readyState === "loading") {
