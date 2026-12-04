@@ -325,49 +325,255 @@
     text-shadow: 0 0 24px rgba(16, 185, 129, 0.55), 0 0 12px rgba(251, 191, 36, 0.45) !important;
   }
 </style>
+
 <style id="mfsCleanAiTeacherCSS">
-  /* Ultra-Clean ChatGPT-Style AI Teacher UI — Zero Clutter! */
-  #tab-ai .mfs-ai-clutter-hidden { display: none !important; }
-  #tab-ai #aiAvatarBadge {
-    width: 54px !important;
-    height: 54px !important;
-    border-radius: 9999px !important;
-    overflow: hidden !important;
-    border: 2px solid rgba(251, 191, 36, 0.85) !important;
-    box-shadow: 0 0 18px rgba(245, 158, 11, 0.4) !important;
+  /* ========================================================================
+     ✨ PURE GEMINI-STYLE ULTRA-CLEAN AI TEACHER INTERFACE (ZERO CLUTTER!)
+     ======================================================================== */
+  #tab-ai .mfs-gem-hide { display: none !important; }
+  #tab-ai > .luxury-card:first-of-type {
+    padding: 12px !important;
+    background: linear-gradient(180deg, #0b1222 0%, #070c18 100%) !important;
+    border: 1px solid rgba(251, 191, 36, 0.28) !important;
+    border-radius: 22px !important;
+  }
+  /* Minimal Gemini Top Bar: Avatar + Single Sir/Maim Dropdown + Stop/Admin icons */
+  #mfsGeminiTopBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    margin-bottom: 10px;
+  }
+  #mfsGeminiAvatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1.5px solid rgba(251, 191, 36, 0.8);
+    background: #0f172a;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    font-size: 20px;
   }
-  #tab-ai #aiAvatarBadge img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  #mfsGeminiAvatar img { width: 100%; height: 100%; object-fit: cover; }
+  #mfsGeminiTopBar > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
   }
+  #mfsGeminiTopBar > div:last-child {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #mfsGeminiTeacherSelect {
+    background: rgba(30, 41, 59, 0.92);
+    color: #f8fafc;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    border-radius: 9999px;
+    padding: 6px 26px 6px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    outline: none;
+    cursor: pointer;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+  }
+  /* Clean Spacious Gemini Chat Area */
   #tab-ai #aiChatMessages {
-    min-height: 46vh !important;
-    max-height: 60vh !important;
-    padding: 14px !important;
-    background: rgba(6, 11, 25, 0.72) !important;
-    border: 1.5px solid rgba(245, 190, 75, 0.3) !important;
-    border-radius: 20px !important;
+    min-height: 55vh !important;
+    max-height: 64vh !important;
+    padding: 12px 10px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
   }
+  /* Pure Gemini Pill Bottom Input Bar (+ | Ask anything... | Mic | Send) */
   #tab-ai #aiChatForm {
-    background: rgba(10, 18, 38, 0.96) !important;
-    border: 1.5px solid rgba(251, 191, 36, 0.5) !important;
-    border-radius: 20px !important;
-    padding: 10px !important;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
+    position: relative;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 8px !important;
+    margin-top: 8px !important;
+    background: #131c31 !important;
+    border: 1.5px solid rgba(148, 163, 184, 0.35) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
   }
-  /* Clean Dashboard Guide Subtitle so every button is immediately obvious */
-  .mfs-clean-guide-bar {
-    background: linear-gradient(135deg, rgba(16, 32, 70, 0.9), rgba(8, 14, 32, 0.95));
-    border: 1px solid rgba(251, 191, 36, 0.4);
+  #tab-ai #aiChatForm:focus-within {
+    border-color: rgba(251, 191, 36, 0.85) !important;
+  }
+  #tab-ai #aiQuestionInput {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 8px 6px !important;
+    font-size: 14px !important;
+    color: #f8fafc !important;
+    outline: none !important;
+  }
+  .mfs-gem-icon-btn {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    padding: 0 !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .mfs-gem-icon-btn:active { transform: scale(0.93); }
+  #mfsGeminiPlusMenu {
+    position: absolute;
+    bottom: 54px;
+    left: 6px;
+    z-index: 60;
+    background: #0f172a;
+    border: 1px solid rgba(251, 191, 36, 0.55);
     border-radius: 16px;
-    padding: 10px 14px;
+    padding: 6px;
+    min-width: 180px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  }
+  #mfsGeminiPlusMenu button {
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #mfsGeminiPlusMenu button:hover { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+</style>
+<style id="mfsCleanWorkspaceCSS">
+  /* ========================================================================
+     💎 CLEAN 5-GROUP WORKSPACE + FIXED BOTTOM NAV (ZERO FUNCTIONS REMOVED!)
+     ======================================================================== */
+  body { padding-bottom: 86px !important; }
+
+  /* Hide cluttered legacy dashboard blocks cleanly (keep all IDs alive in DOM) */
+  #tab-dashboard > *:not(#mfsCleanHomeWorkspace) { display: none !important; }
+
+  /* Clean Home Cards */
+  .mfs-work-card {
+    background: linear-gradient(155deg, rgba(17, 27, 56, 0.94), rgba(9, 15, 34, 0.96));
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    border-radius: 22px;
+    padding: 16px;
+    text-align: left;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  }
+  .mfs-work-card:hover, .mfs-work-card:active {
+    transform: translateY(-2px);
+    border-color: rgba(251, 191, 36, 0.85);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.2);
+  }
+  .mfs-work-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  /* Contextual Work-Group Sub-Tab Bar */
+  #mfsHubSubBar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    background: rgba(11, 18, 38, 0.92);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 16px;
+    scrollbar-width: none;
+  }
+  #mfsHubSubBar::-webkit-scrollbar { display: none; }
+  .mfs-sub-pill {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 9999px;
     font-size: 12px;
-    color: #e2e8f0;
+    font-weight: 800;
+    background: rgba(30, 41, 59, 0.85);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mfs-sub-pill.active {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #0b1120;
+    border-color: #fde68a;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+  }
+
+  /* Sleek Fixed Bottom Navigation Bar (5 Work Groups) */
+  #mfsBottomNav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: rgba(8, 13, 28, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 6px 4px max(8px, env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  }
+  .mfs-bnav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    color: #94a3b8;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+  .mfs-bnav-btn .ico { font-size: 19px; line-height: 1.1; }
+  .mfs-bnav-btn.active {
+    color: #fbbf24;
+    font-weight: 900;
+    transform: translateY(-1px);
   }
 </style>
 </head>
@@ -13888,127 +14094,215 @@ window.MFS_OWNER_SHARED_GEMINI_KEY = "";
 })();
 </script>
 
+
+
 <script id="mfsCleanAiTeacherJS">
 // ============================================================================
 // 👨‍🏫 OWNER DEFAULT SIR / MAIM NAME & PHOTO (Optional: Set once on GitHub!)
 // ============================================================================
 window.MFS_ADMIN_TEACHER_CONFIG = {
-  boyName: "",    // e.g. "Ankit Sir"
-  girlName: "",   // e.g. "Mahu Maim"
-  boyPhoto: "",   // Paste image URL or base64 data URI
-  girlPhoto: ""   // Paste image URL or base64 data URI
+  boyName: "",
+  girlName: "",
+  boyPhoto: "",
+  girlPhoto: ""
 };
 
-(function initCleanAiTeacherAndAdminPhoto() {
-  if (window.__mfsCleanAiBound) return;
-  window.__mfsCleanAiBound = true;
+(function initPureGeminiAiInterface() {
+  if (window.__mfsGeminiUiBound) return;
+  window.__mfsGeminiUiBound = true;
 
   const PHOTO_KEY = "mfs_admin_teacher_photos_v1";
 
-  function loadTeacherPhotos() {
+  function loadTeacherCfg() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(PHOTO_KEY) || "{}"); } catch(e) {}
     return {
-      boyName: saved.boyName || window.MFS_ADMIN_TEACHER_CONFIG.boyName || "",
-      girlName: saved.girlName || window.MFS_ADMIN_TEACHER_CONFIG.girlName || "",
+      boyName: saved.boyName || window.MFS_ADMIN_TEACHER_CONFIG.boyName || (typeof state !== "undefined" && state.ai?.boyName) || "Ankit Sir",
+      girlName: saved.girlName || window.MFS_ADMIN_TEACHER_CONFIG.girlName || (typeof state !== "undefined" && state.ai?.girlName) || "Mahu Maim",
       boyPhoto: saved.boyPhoto || window.MFS_ADMIN_TEACHER_CONFIG.boyPhoto || "",
       girlPhoto: saved.girlPhoto || window.MFS_ADMIN_TEACHER_CONFIG.girlPhoto || ""
     };
   }
 
-  function saveTeacherPhotos(obj) {
+  function saveTeacherCfg(obj) {
     try { localStorage.setItem(PHOTO_KEY, JSON.stringify(obj)); } catch(e) {}
   }
 
-  function applyTeacherIdentityUI() {
-    const cfg = loadTeacherPhotos();
+  function syncGeminiTopBar() {
+    const cfg = loadTeacherCfg();
     if (typeof state !== "undefined" && state.ai) {
-      if (cfg.boyName) state.ai.boyName = cfg.boyName;
-      if (cfg.girlName) state.ai.girlName = cfg.girlName;
+      state.ai.boyName = cfg.boyName;
+      state.ai.girlName = cfg.girlName;
     }
     const isGirl = (typeof state !== "undefined" && state.ai && state.ai.gender === "girl");
-    const displayName = isGirl
-      ? (cfg.girlName || (typeof state !== "undefined" && state.ai?.girlName) || "Mahu Maim")
-      : (cfg.boyName || (typeof state !== "undefined" && state.ai?.boyName) || "Ankit Sir");
-    const photoUrl = isGirl ? cfg.girlPhoto : cfg.boyPhoto;
-
-    const titleEl = document.getElementById("aiHeaderTitle");
-    if (titleEl) titleEl.textContent = `${displayName} — AI Teacher`;
-
-    const subEl = document.getElementById("aiSubtitle");
-    if (subEl) subEl.textContent = "कुछ भी पूछें, बोलकर सवाल करें या फ़ाइल/फ़ोटो अपलोड करें — असली टीचर की तरह आसान समझ!";
-
-    const avatar = document.getElementById("aiAvatarBadge");
-    if (avatar) {
-      if (photoUrl) {
-        avatar.innerHTML = `<img src="${photoUrl}" alt="${displayName}" />`;
+    const sel = document.getElementById("mfsGeminiTeacherSelect");
+    if (sel) {
+      sel.options[0].textContent = `👨‍🏫 ${cfg.boyName}`;
+      sel.options[1].textContent = `👩‍🏫 ${cfg.girlName}`;
+      sel.value = isGirl ? "girl" : "boy";
+    }
+    const av = document.getElementById("mfsGeminiAvatar");
+    if (av) {
+      const pUrl = isGirl ? cfg.girlPhoto : cfg.boyPhoto;
+      if (pUrl) {
+        av.innerHTML = `<img src="${pUrl}" alt="Teacher" />`;
       } else {
-        avatar.textContent = isGirl ? "👩‍🏫" : "👨‍🏫";
+        const origImg = document.getElementById("aiAvatarBadge");
+        if (origImg && origImg.tagName === "IMG" && origImg.src) {
+          av.innerHTML = `<img src="${origImg.src}" alt="Teacher" />`;
+        } else {
+          av.textContent = isGirl ? "👩‍🏫" : "👨‍🏫";
+        }
       }
     }
-
-    const bBtn = document.getElementById("btnAiBoy");
-    if (bBtn) bBtn.textContent = `👨‍🏫 ${cfg.boyName || (typeof state !== "undefined" && state.ai?.boyName) || "Ankit Sir"}`;
-    const gBtn = document.getElementById("btnAiGirl");
-    if (gBtn) gBtn.textContent = `👩‍🏫 ${cfg.girlName || (typeof state !== "undefined" && state.ai?.girlName) || "Mahu Maim"}`;
   }
 
-  function declutterAiTab() {
+  function buildPureGeminiUi() {
     const tabAi = document.getElementById("tab-ai");
-    if (!tabAi) return;
+    const mainCard = tabAi ? tabAi.querySelector(":scope > .luxury-card") : null;
+    const chatBox = document.getElementById("aiChatMessages");
+    const chatForm = document.getElementById("aiChatForm");
+    if (!tabAi || !mainCard || !chatBox || !chatForm) return;
 
-    // Hide cluttered secondary panels inside #tab-ai (keep in DOM so zero JS errors!)
-    const clutterIds = [
-      "btnToggleVoiceClassroom",
-      "aiHomeworkInput",
-      "voiceClassroomStatus",
-      "aiContextBanner",
-      "btnCreateManualNote",
-      "manualNoteBox",
-      "doubtVaultList",
-      "storagePdfUploadInput",
-      "aiClassSelect",
-      "aiSubjectSelect",
-      "aiLiveKeyBadge"
-    ];
-    clutterIds.forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      // If it's a whole wrapper card (like doubt vault or manual note card), hide its parent card cleanly
-      const parentCard = el.closest(".luxury-card, .rounded-2xl");
-      if (parentCard && !parentCard.contains(document.getElementById("aiChatMessages")) &&
-          !parentCard.contains(document.getElementById("aiChatForm")) &&
-          !parentCard.contains(document.getElementById("aiHeaderTitle")) &&
-          !parentCard.contains(document.getElementById("developerSecretPanel"))) {
-        parentCard.classList.add("mfs-ai-clutter-hidden");
-      } else {
-        el.classList.add("mfs-ai-clutter-hidden");
-      }
+    // 1. Hide EVERY secondary sibling card in #tab-ai EXCEPT mainCard and developerSecretPanel!
+    Array.from(tabAi.children).forEach(child => {
+      if (child === mainCard) return;
+      if (child.id === "developerSecretPanel" || child.querySelector("#developerSecretPanel")) return;
+      child.classList.add("mfs-gem-hide");
     });
 
-    // Make question input placeholder super clear
-    const qInp = document.getElementById("aiQuestionInput");
-    if (qInp) {
-      qInp.placeholder = "🔍 कुछ भी पूछें, चैप्टर खोजें या फ़ाइल पर सवाल पूछें...";
+    // 2. Inside mainCard, hide EVERY cluttered bar above #aiChatMessages (Level, Bilingual, Homework, 5 pills, 9 topic chips, old header)!
+    Array.from(mainCard.children).forEach(child => {
+      if (child === chatBox || child.contains(chatBox)) return;
+      if (child === chatForm || child.contains(chatForm)) return;
+      if (child.id === "aiScanPreviewBox" || child.contains(document.getElementById("aiScanPreviewBox"))) return;
+      if (child.id === "mfsGeminiTopBar") return;
+      child.classList.add("mfs-gem-hide");
+    });
+
+    // 3. Inject Ultra-Clean Gemini Top Bar (Avatar + Single Sir/Maim Dropdown + Stop Audio + Admin Gear)
+    if (!document.getElementById("mfsGeminiTopBar")) {
+      const topBar = document.createElement("div");
+      topBar.id = "mfsGeminiTopBar";
+      topBar.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="mfsGeminiAvatar">👨‍🏫</div>
+          <select id="mfsGeminiTeacherSelect" aria-label="Choose Teacher">
+            <option value="boy">👨‍🏫 Ankit Sir</option>
+            <option value="girl">👩‍🏫 Mahu Maim</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="mfsGemStopAudio" class="mfs-gem-icon-btn bg-slate-800/90 border border-slate-700 text-amber-300 text-sm" title="Stop Voice">🔇</button>
+          <button type="button" id="mfsGemAdminBtn" class="mfs-gem-icon-btn bg-slate-800/90 border border-slate-700 text-slate-300 text-sm" title="Admin: Name, Photo & API Key">⚙️</button>
+        </div>
+      `;
+      mainCard.insertBefore(topBar, mainCard.firstChild);
+
+      document.getElementById("mfsGeminiTeacherSelect")?.addEventListener("change", e => {
+        const val = e.target.value;
+        if (val === "girl") document.getElementById("btnAiGirl")?.click();
+        else document.getElementById("btnAiBoy")?.click();
+        setTimeout(syncGeminiTopBar, 60);
+      });
+      document.getElementById("mfsGemStopAudio")?.addEventListener("click", () => {
+        document.getElementById("btnStopAiAudio")?.click();
+        if (window.AndroidNative && window.AndroidNative.stopSpeaking) {
+          try { window.AndroidNative.stopSpeaking(); } catch(e) {}
+        }
+      });
+      document.getElementById("mfsGemAdminBtn")?.addEventListener("click", () => {
+        document.getElementById("btnDevLockIcon")?.click();
+      });
     }
 
-    // Add Admin Sir/Maim Photo & Name uploader right inside #developerSecretPanel
+    // 4. Transform #aiChatForm into Exact Gemini Pill Bar: [ + ] [ Ask anything... ] [ 🎤 ] [ ➤ ]
+    if (!document.getElementById("mfsGeminiPlusBtn")) {
+      // Hide old separate scan/file/pdf labels visually (keep their <input type="file"> working!)
+      chatForm.querySelectorAll("label").forEach(lbl => lbl.classList.add("mfs-gem-hide"));
+
+      // Create Plus (+) button + Popup Menu
+      const plusBtn = document.createElement("button");
+      plusBtn.type = "button";
+      plusBtn.id = "mfsGeminiPlusBtn";
+      plusBtn.className = "mfs-gem-icon-btn bg-slate-800 hover:bg-slate-700 text-white text-xl font-bold border border-slate-600/70";
+      plusBtn.title = "Photo, PDF या File अपलोड करें";
+      plusBtn.textContent = "+";
+
+      const plusMenu = document.createElement("div");
+      plusMenu.id = "mfsGeminiPlusMenu";
+      plusMenu.className = "hidden";
+      plusMenu.innerHTML = `
+        <button type="button" id="mfsPlusPhoto">📷 Photo / Camera Scan</button>
+        <button type="button" id="mfsPlusPdf">📄 PDF File अपलोड करें</button>
+        <button type="button" id="mfsPlusAny">📎 कोई भी File अपलोड करें</button>
+      `;
+
+      chatForm.insertBefore(plusBtn, chatForm.firstChild);
+      chatForm.appendChild(plusMenu);
+
+      plusBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        plusMenu.classList.toggle("hidden");
+      });
+      document.addEventListener("click", () => plusMenu.classList.add("hidden"));
+      document.getElementById("mfsPlusPhoto")?.addEventListener("click", () => {
+        plusMenu.classList.add("hidden");
+        document.getElementById("aiScanInput")?.click();
+      });
+      document.getElementById("mfsPlusPdf")?.addEventListener("click", () => {
+        plusMenu.classList.add("hidden");
+        document.getElementById("aiPdfUploadInput")?.click();
+      });
+      document.getElementById("mfsPlusAny")?.addEventListener("click", () => {
+        plusMenu.classList.add("hidden");
+        document.getElementById("aiFileUploadInput")?.click();
+      });
+
+      // Clean Mic button -> sleek circular mic icon only!
+      const micBtn = document.getElementById("btnAiMic");
+      if (micBtn) {
+        micBtn.className = "mfs-gem-icon-btn bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/45 text-base";
+        micBtn.innerHTML = "🎤";
+        micBtn.title = "बोलकर पूछें";
+      }
+
+      // Clean Question Input
+      const qInp = document.getElementById("aiQuestionInput");
+      if (qInp) {
+        qInp.placeholder = "कुछ भी पूछें... (Basic से Advance)";
+      }
+
+      // Clean Submit button -> sleek circular golden arrow icon!
+      const sendBtn = chatForm.querySelector('button[type="submit"]');
+      if (sendBtn) {
+        sendBtn.className = "mfs-gem-icon-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base shadow-lg";
+        sendBtn.innerHTML = "➤";
+        sendBtn.title = "भेजें";
+      }
+
+      // Reorder cleanly inside pill: [+] [input] [🎤] [➤]
+      if (qInp) chatForm.insertBefore(qInp, plusBtn.nextSibling);
+      if (micBtn) chatForm.insertBefore(micBtn, sendBtn || null);
+    }
+
+    // 5. Inject Admin Sir/Maim Photo & Display Name Editor inside #developerSecretPanel
     const devBoyInp = document.getElementById("devBoyName");
     if (devBoyInp && !document.getElementById("devTeacherPhotoBox")) {
-      const cfg = loadTeacherPhotos();
+      const cfg = loadTeacherCfg();
       const box = document.createElement("div");
       box.id = "devTeacherPhotoBox";
-      box.className = "p-3 rounded-2xl bg-slate-950/80 border border-amber-400/45 space-y-2.5 mt-2";
+      box.className = "p-3 rounded-2xl bg-slate-950/85 border border-amber-400/45 space-y-2.5 mt-2";
       box.innerHTML = `
-        <div class="text-xs font-black text-amber-300">🖼️ Admin: Sir &amp; Maim Display Name + Photo बदलें</div>
+        <div class="text-xs font-black text-amber-300">🖼️ Admin: Sir &amp; Maim का नाम व फ़ोटो बदलें</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div class="space-y-1.5">
-            <label class="text-[11px] font-bold text-sky-300 block">👨‍🏫 Sir की फ़ोटो चुनें (Gallery या URL):</label>
+            <label class="text-[11px] font-bold text-sky-300 block">👨‍🏫 Sir की फ़ोटो (Gallery या URL):</label>
             <input type="file" id="devBoyPhotoFile" accept="image/*" class="block w-full text-[11px] text-slate-300" />
             <input type="text" id="devBoyPhotoUrl" value="${(cfg.boyPhoto || "").startsWith("http") ? cfg.boyPhoto : ""}" placeholder="या Sir Photo URL पेस्ट करें..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
           </div>
           <div class="space-y-1.5">
-            <label class="text-[11px] font-bold text-pink-300 block">👩‍🏫 Maim की फ़ोटो चुनें (Gallery या URL):</label>
+            <label class="text-[11px] font-bold text-pink-300 block">👩‍🏫 Maim की फ़ोटो (Gallery या URL):</label>
             <input type="file" id="devGirlPhotoFile" accept="image/*" class="block w-full text-[11px] text-slate-300" />
             <input type="text" id="devGirlPhotoUrl" value="${(cfg.girlPhoto || "").startsWith("http") ? cfg.girlPhoto : ""}" placeholder="या Maim Photo URL पेस्ट करें..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
           </div>
@@ -14023,7 +14317,7 @@ window.MFS_ADMIN_TEACHER_CONFIG = {
       let pendingBoyData = cfg.boyPhoto || "";
       let pendingGirlData = cfg.girlPhoto || "";
 
-      function readResizedAvatar(file, cb) {
+      function readAvatar(file, cb) {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
@@ -14042,11 +14336,11 @@ window.MFS_ADMIN_TEACHER_CONFIG = {
 
       document.getElementById("devBoyPhotoFile")?.addEventListener("change", e => {
         const f = e.target.files?.[0];
-        if (f) readResizedAvatar(f, d => { pendingBoyData = d; });
+        if (f) readAvatar(f, d => { pendingBoyData = d; });
       });
       document.getElementById("devGirlPhotoFile")?.addEventListener("change", e => {
         const f = e.target.files?.[0];
-        if (f) readResizedAvatar(f, d => { pendingGirlData = d; });
+        if (f) readAvatar(f, d => { pendingGirlData = d; });
       });
 
       document.getElementById("btnSaveTeacherIdentityNow")?.addEventListener("click", () => {
@@ -14054,35 +14348,247 @@ window.MFS_ADMIN_TEACHER_CONFIG = {
         const gName = (document.getElementById("devGirlName")?.value || "").trim() || "Mahu Maim";
         const bUrl = (document.getElementById("devBoyPhotoUrl")?.value || "").trim();
         const gUrl = (document.getElementById("devGirlPhotoUrl")?.value || "").trim();
-        const newCfg = {
+        saveTeacherCfg({
           boyName: bName,
           girlName: gName,
           boyPhoto: bUrl || pendingBoyData,
           girlPhoto: gUrl || pendingGirlData
-        };
-        saveTeacherPhotos(newCfg);
+        });
         if (typeof state !== "undefined" && state.ai) {
           state.ai.boyName = bName;
           state.ai.girlName = gName;
           if (typeof saveState === "function") saveState();
         }
-        applyTeacherIdentityUI();
-        const btnS = document.getElementById("btnSaveTeacherIdentityNow"); if (btnS) { btnS.textContent = "✅ सेव हो गया!"; setTimeout(() => { btnS.textContent = "✅ Sir / Maim Name & Photo सेव करें"; }, 2000); }
+        syncGeminiTopBar();
+        const btnS = document.getElementById("btnSaveTeacherIdentityNow");
+        if (btnS) {
+          btnS.textContent = "✅ सेव हो गया!";
+          setTimeout(() => { btnS.textContent = "✅ Sir / Maim Name & Photo सेव करें"; }, 2000);
+        }
       });
     }
 
-    // Re-apply whenever user switches Sir / Maim or clicks Save in Dev Panel
-    document.getElementById("btnAiBoy")?.addEventListener("click", () => setTimeout(applyTeacherIdentityUI, 60));
-    document.getElementById("btnAiGirl")?.addEventListener("click", () => setTimeout(applyTeacherIdentityUI, 60));
-    document.getElementById("btnSaveAiConfig")?.addEventListener("click", () => setTimeout(applyTeacherIdentityUI, 100));
-
-    applyTeacherIdentityUI();
+    syncGeminiTopBar();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(declutterAiTab, 120));
+    document.addEventListener("DOMContentLoaded", () => setTimeout(buildPureGeminiUi, 140));
   } else {
-    setTimeout(declutterAiTab, 120);
+    setTimeout(buildPureGeminiUi, 140);
+  }
+})();
+</script>
+
+<script id="mfsCleanWorkspaceJS">
+(function initCleanFiveGroupWorkspace() {
+  if (window.__mfsCleanWorkspaceBound) return;
+  window.__mfsCleanWorkspaceBound = true;
+
+  // Work-Based Groups (ALL 17 tabs cleanly organized — ZERO functions removed!)
+  const WORK_GROUPS = {
+    focus: {
+      tabs: [
+        { id: "blocker", label: "⏱ Focus Mode" },
+        { id: "timetable", label: "📅 Time-Table" },
+        { id: "todos", label: "✅ To-Do" },
+        { id: "motivation", label: "🔥 Motivation" },
+        { id: "rescue", label: "🆘 Exam Rescue" }
+      ]
+    },
+    exams: {
+      tabs: [
+        { id: "exam80", label: "📝 Board Exam" },
+        { id: "stats", label: "📊 Progress" },
+        { id: "career", label: "🎓 Career Guide" }
+      ]
+    },
+    tools: {
+      tabs: [
+        { id: "prosuite", label: "💎 Pro Suite" },
+        { id: "diamondsuite", label: "✨ Diamond" },
+        { id: "toolkit", label: "🧰 Toolkit" },
+        { id: "luxury30", label: "🏆 Luxury 30" },
+        { id: "next30", label: "🚀 Next 30" },
+        { id: "settings", label: "⚙️ Settings" }
+      ]
+    }
+  };
+
+  function findGroupForTab(tabId) {
+    for (const [gKey, gVal] of Object.entries(WORK_GROUPS)) {
+      if (gVal.tabs.some(t => t.id === tabId)) return gKey;
+    }
+    return null;
+  }
+
+  function navigateToTab(tabId) {
+    // Use existing tab switcher if available, else toggle sections directly
+    if (typeof window.switchTab === "function") {
+      try { window.switchTab(tabId); } catch(e) {}
+    } else {
+      const existingBtn = document.querySelector(`[data-goto="${tabId}"], [data-tab="${tabId}"]`);
+      if (existingBtn && !existingBtn.closest("#mfsCleanHomeWorkspace") && !existingBtn.closest("#mfsBottomNav") && !existingBtn.closest("#mfsHubSubBar")) {
+        existingBtn.click();
+      } else {
+        document.querySelectorAll('section[id^="tab-"]').forEach(sec => {
+          sec.classList.toggle("hidden", sec.id !== `tab-${tabId}`);
+        });
+      }
+    }
+    updateSubBarAndBottomNav(tabId);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function updateSubBarAndBottomNav(activeTabId) {
+    // 1. Update Contextual Sub-Bar
+    const subBar = document.getElementById("mfsHubSubBar");
+    const grp = findGroupForTab(activeTabId);
+    if (subBar) {
+      if (grp && WORK_GROUPS[grp]) {
+        subBar.classList.remove("hidden");
+        subBar.innerHTML = WORK_GROUPS[grp].tabs.map(t => `
+          <button type="button" data-sub-tab="${t.id}" class="mfs-sub-pill ${t.id === activeTabId ? 'active' : ''}">${t.label}</button>
+        `).join("");
+        subBar.querySelectorAll(".mfs-sub-pill").forEach(btn => {
+          btn.addEventListener("click", () => navigateToTab(btn.getAttribute("data-sub-tab")));
+        });
+      } else {
+        subBar.classList.add("hidden");
+      }
+    }
+
+    // 2. Highlight active Bottom Nav icon
+    let bKey = "dashboard";
+    if (activeTabId === "ai") bKey = "ai";
+    else if (activeTabId === "studytube") bKey = "studytube";
+    else if (grp === "focus") bKey = "blocker";
+    else if (grp === "tools" || grp === "exams") bKey = "prosuite";
+
+    document.querySelectorAll("#mfsBottomNav .mfs-bnav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-bnav") === bKey);
+    });
+  }
+
+  function buildCleanWorkspace() {
+    const dash = document.getElementById("tab-dashboard");
+    if (!dash) return;
+
+    // 1. Build Clean 5-Group Home Workspace inside #tab-dashboard
+    if (!document.getElementById("mfsCleanHomeWorkspace")) {
+      const home = document.createElement("div");
+      home.id = "mfsCleanHomeWorkspace";
+      home.className = "space-y-4 pb-4";
+      home.innerHTML = `
+        <!-- Clean Welcome & Status Strip -->
+        <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-slate-900/95 via-indigo-950/80 to-slate-950 border border-amber-400/40 shadow-xl flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">✨ MahaFocusStudy Workspace</div>
+            <h1 class="text-lg sm:text-xl font-black text-white mt-0.5">अपना काम चुनें और पढ़ाई शुरू करें</h1>
+            <p class="text-xs text-slate-300 mt-0.5">सारे फीचर्स काम के हिसाब से 5 साफ़ ग्रुप में — कोई भीड़ या दोहराव नहीं।</p>
+          </div>
+          <button type="button" data-clean-go="blocker" class="px-3.5 py-2 rounded-2xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 text-xs font-black hover:bg-emerald-500/30">🔔 Focus Mode शुरू करें</button>
+        </div>
+
+        <!-- 4 Clean Primary Work Cards (2x2 Grid) -->
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" data-clean-go="ai" class="mfs-work-card">
+            <div class="mfs-work-icon bg-violet-500/20 border border-violet-400/50">🤖</div>
+            <div class="text-sm sm:text-base font-black text-white">AI Teacher</div>
+            <div class="text-[11px] text-slate-300 mt-1 leading-snug">Sir / Maim से बोलकर या फ़ाइल से Basic → Advance सीखें</div>
+          </button>
+
+          <button type="button" data-clean-go="studytube" class="mfs-work-card">
+            <div class="mfs-work-icon bg-rose-500/20 border border-rose-400/50">📺</div>
+            <div class="text-sm sm:text-base font-black text-white">StudyTube</div>
+            <div class="text-[11px] text-slate-300 mt-1 leading-snug">Class 9–12 Chapter-Wise हिंदी/English वीडियो व PDF</div>
+          </button>
+
+          <button type="button" data-clean-go="blocker" class="mfs-work-card">
+            <div class="mfs-work-icon bg-emerald-500/20 border border-emerald-400/50">⏱</div>
+            <div class="text-sm sm:text-base font-black text-white">Focus &amp; Routine</div>
+            <div class="text-[11px] text-slate-300 mt-1 leading-snug">फोकस मोड, 1-Min मोटिवेशन, टाइम-टेबल व टू-डू</div>
+          </button>
+
+          <button type="button" data-clean-go="exam80" class="mfs-work-card">
+            <div class="mfs-work-icon bg-sky-500/20 border border-sky-400/50">📝</div>
+            <div class="text-sm sm:text-base font-black text-white">Exams &amp; Career</div>
+            <div class="text-[11px] text-slate-300 mt-1 leading-snug">बोर्ड मॉक टेस्ट, प्रोग्रेस रिपोर्ट व करियर गाइड</div>
+          </button>
+        </div>
+
+        <!-- 2 Clean Utility Rows (Zero Clutter) -->
+        <div class="space-y-2.5">
+          <button type="button" data-clean-go="prosuite" class="mfs-work-card w-full flex items-center justify-between gap-3 !p-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="mfs-work-icon !mb-0 bg-amber-500/20 border border-amber-400/50 shrink-0">🧰</div>
+              <div class="min-w-0">
+                <div class="text-sm font-black text-white">Smart Study Tools Hub</div>
+                <div class="text-[11px] text-slate-300 truncate">फ्लैशकार्ड, व्हाइटबोर्ड, 40Hz साउंड, Pro / Diamond / 30+ टूल्स</div>
+              </div>
+            </div>
+            <span class="text-amber-300 font-black text-sm shrink-0">खोलें →</span>
+          </button>
+
+          <button type="button" data-clean-go="settings" class="mfs-work-card w-full flex items-center justify-between gap-3 !p-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="mfs-work-icon !mb-0 bg-slate-700/60 border border-slate-500/50 shrink-0">⚙️</div>
+              <div class="min-w-0">
+                <div class="text-sm font-black text-white">Settings, Admin &amp; Backup</div>
+                <div class="text-[11px] text-slate-300 truncate">भाषा (हिंदी/EN), Sir/Maim नाम-फ़ोटो, थीम व क्लाउड सिंक</div>
+              </div>
+            </div>
+            <span class="text-slate-300 font-black text-sm shrink-0">खोलें →</span>
+          </button>
+        </div>
+      `;
+      dash.insertBefore(home, dash.firstChild);
+
+      home.querySelectorAll("[data-clean-go]").forEach(btn => {
+        btn.addEventListener("click", () => navigateToTab(btn.getAttribute("data-clean-go")));
+      });
+    }
+
+    // 2. Insert Contextual Sub-Tab Bar right above main sections container
+    const mainParent = dash.parentElement;
+    if (mainParent && !document.getElementById("mfsHubSubBar")) {
+      const subBar = document.createElement("div");
+      subBar.id = "mfsHubSubBar";
+      subBar.className = "hidden";
+      mainParent.insertBefore(subBar, mainParent.firstChild);
+    }
+
+    // 3. Add Sleek Fixed Bottom Navigation Bar (5 Clean Tabs)
+    if (!document.getElementById("mfsBottomNav")) {
+      const bnav = document.createElement("nav");
+      bnav.id = "mfsBottomNav";
+      bnav.setAttribute("aria-label", "Main Navigation");
+      bnav.innerHTML = `
+        <button type="button" data-bnav="dashboard" class="mfs-bnav-btn active"><span class="ico">🏠</span><span>Home</span></button>
+        <button type="button" data-bnav="ai" class="mfs-bnav-btn"><span class="ico">🤖</span><span>AI Sir</span></button>
+        <button type="button" data-bnav="studytube" class="mfs-bnav-btn"><span class="ico">📺</span><span>Videos</span></button>
+        <button type="button" data-bnav="blocker" class="mfs-bnav-btn"><span class="ico">⏱</span><span>Focus</span></button>
+        <button type="button" data-bnav="prosuite" class="mfs-bnav-btn"><span class="ico">🧰</span><span>Tools</span></button>
+      `;
+      document.body.appendChild(bnav);
+      bnav.querySelectorAll(".mfs-bnav-btn").forEach(btn => {
+        btn.addEventListener("click", () => navigateToTab(btn.getAttribute("data-bnav")));
+      });
+    }
+
+    // Sync sub-bar whenever any external drawer/button changes tabs
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-goto], [data-tab]");
+      if (t) {
+        const id = t.getAttribute("data-goto") || t.getAttribute("data-tab");
+        if (id) setTimeout(() => updateSubBarAndBottomNav(id), 80);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(buildCleanWorkspace, 160));
+  } else {
+    setTimeout(buildCleanWorkspace, 160);
   }
 })();
 </script>
