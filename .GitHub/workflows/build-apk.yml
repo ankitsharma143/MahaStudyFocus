@@ -1,4 +1,4 @@
-name: Build MahaFocusStudy APK
+name: Build MahaFocusStudy Signed Release APK
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
       - '.github/workflows/build-apk.yml'
 
 jobs:
-  build-apk:
+  build-signed-apk:
     runs-on: ubuntu-latest
 
     steps:
@@ -32,16 +32,60 @@ jobs:
         with:
           gradle-version: 9.6.0
 
-      - name: Build APK
+      - name: Build & Sign Release APK
         working-directory: build_src
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          K_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-          gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../MahaFocusStudy.apk
+          gradle assembleRelease --no-daemon
 
-      - name: Upload MahaFocusStudy.apk
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > ../mahafocus_release.jks
+            STOREPASS="$KS_PASS"
+            ALIAS="$KS_ALIAS"
+            KEYPASS="$K_PASS"
+          else
+            STOREPASS="MahaFocus@2026"
+            ALIAS="mahafocus"
+            KEYPASS="MahaFocus@2026"
+            keytool -genkeypair -v \
+              -keystore ../mahafocus_release.jks \
+              -storetype PKCS12 \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias "$ALIAS" \
+              -storepass "$STOREPASS" -keypass "$KEYPASS" \
+              -dname "CN=Ankit Sharma, OU=MahaFocusStudy, O=MahaFocusStudy, L=Uttar Pradesh, ST=UP, C=IN"
+          fi
+
+          BUILD_TOOLS=$(ls -d "${ANDROID_HOME}"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -f -p 4 \
+            app/build/outputs/apk/release/app-release-unsigned.apk \
+            app-release-aligned.apk
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks ../mahafocus_release.jks \
+            --ks-key-alias "$ALIAS" \
+            --ks-pass "pass:$STOREPASS" \
+            --key-pass "pass:$KEYPASS" \
+            --out ../MahaFocusStudy-Release-Signed.apk \
+            app-release-aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify ../MahaFocusStudy-Release-Signed.apk
+
+      - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: MahaFocusStudy-APK
-          path: MahaFocusStudy.apk
+          name: MahaFocusStudy-Release-Signed-APK
+          path: MahaFocusStudy-Release-Signed.apk
+          retention-days: 90
+
+      - name: Save Keystore Backup (Owner Only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MahaFocusStudy-Keystore-Backup
+          path: mahafocus_release.jks
           retention-days: 90
