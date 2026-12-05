@@ -1,0 +1,47 @@
+name: Build MahaFocusStudy APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'MahaFocusStudy_GitHub_AutoBuild_APK.zip'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip Android Project
+        run: |
+          mkdir -p build_src
+          unzip -o MahaFocusStudy_GitHub_AutoBuild_APK.zip -d build_src
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle 9.6.0
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.6.0
+
+      - name: Build APK
+        working-directory: build_src
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../MahaFocusStudy.apk
+
+      - name: Upload MahaFocusStudy.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: MahaFocusStudy-APK
+          path: MahaFocusStudy.apk
+          retention-days: 90
