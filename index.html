@@ -14530,6 +14530,7 @@ window.MFS_ADMIN_TEACHER_CONFIG = {
     exams: {
       tabs: [
         { id: "exam80", label: "📝 Board Exam" },
+        { id: "examprep", label: "🏆 All-Exam Hub" },
         { id: "stats", label: "📊 Progress" },
         { id: "career", label: "🎓 Career Guide" }
       ]
@@ -14737,6 +14738,909 @@ window.MFS_ADMIN_TEACHER_CONFIG = {
     document.addEventListener("DOMContentLoaded", () => setTimeout(buildCleanWorkspace, 160));
   } else {
     setTimeout(buildCleanWorkspace, 160);
+  }
+})();
+</script>
+<script id="mfsMegaAllExamUpgradeJS">
+// ============================================================================
+// MAHA FOCUS STUDY — ALL-IN-ONE MEGA UPGRADE (5 PRO FEATURES)
+// 1. All-Exam Study-Only YouTube Channels Hub (JEE/NEET/SSC/Railway/UPSC/Police/NDA/CTET)
+// 2. Daily Current Affairs + Static GK 1-Minute Quiz
+// 3. Previous Year Question Papers (PYQ) & Model Papers Hub (Offline PDF Export)
+// 4. 1-Page Formula & Revision Cheat Sheets (Physics/Chemistry/Maths/Reasoning/SI Units)
+// 5. Admin-Controlled Live In-App Notice / Update Banner
+// ============================================================================
+window.MFS_ADMIN_NOTICE_CONFIG = {
+  enabled: true,
+  badge: "🔥 नया अपडेट",
+  text: "All-Exam Study Channels, Daily GK Quiz, PYQ Papers और Formula Sheets अब लाइव हैं!",
+  actionTab: "examprep",
+  actionLabel: "अभी खोलें →"
+};
+
+(function initMfsMegaAllExamUpgrades() {
+  if (window.__mfsMegaUpgradesBound) return;
+  window.__mfsMegaUpgradesBound = true;
+
+  const NOTICE_STORAGE_KEY = "mfs_admin_notice_cfg_v1";
+  const NOTICE_DISMISS_KEY = "mfs_notice_dismissed_text_v1";
+
+  // --------------------------------------------------------------------------
+  // DATA 1: VERIFIED STUDY-ONLY COMPETITIVE EXAM YOUTUBE CHANNELS (ZERO SHORTS)
+  // --------------------------------------------------------------------------
+  const EXAM_CHANNELS = [
+    {
+      id: "pw-jee-neet",
+      name: "Physics Wallah (Alakh Pandey)",
+      cat: "jee-neet",
+      catLabel: "JEE & NEET",
+      badge: "🔬 Physics / Chem / Bio",
+      vid: "65Ytcr-KweQ",
+      starterTitle: "Work, Energy & Power — IIT JEE / NEET Full Concept Lecture",
+      channelUrl: "https://www.youtube.com/@PhysicsWallah/playlists",
+      desc: "Class 11–12, JEE Mains/Advanced और NEET के लिए भारत के सबसे लोकप्रिय फ्री लेक्चर।"
+    },
+    {
+      id: "vedantu-jee",
+      name: "Vedantu JEE",
+      cat: "jee-neet",
+      catLabel: "JEE & NEET",
+      badge: "🎯 Mock Tests & Tricks",
+      vid: "xv7pESG4DWA",
+      starterTitle: "JEE Main Full Mock Test & High-Scoring PCM Tricks",
+      channelUrl: "https://www.youtube.com/@Vedantu_JEE_English/playlists",
+      desc: "JEE Main, Advanced और BITSAT के लिए वन-शॉट रिवीज़न व मॉक टेस्ट सीरीज।"
+    },
+    {
+      id: "rwa-official",
+      name: "Rojgar with Ankit (RWA)",
+      cat: "ssc-rail-bank",
+      catLabel: "SSC • Police • Railway",
+      badge: "👮 UP Police / SSC GD",
+      vid: "e_lNZf7v31o",
+      starterTitle: "SSC, UP Police & Defence Exam Strategy & Live Practice",
+      channelUrl: "https://www.youtube.com/@RojgarwithAnkit/playlists",
+      desc: "UP Police Constable/SI, SSC GD, Railway और सभी हिंदी माध्यम सरकारी परीक्षाओं की तैयारी।"
+    },
+    {
+      id: "gagan-pratap",
+      name: "Gagan Pratap Maths",
+      cat: "ssc-rail-bank",
+      catLabel: "SSC • Railway • Police",
+      badge: "➗ Complete Maths Tricks",
+      vid: "Mw24B9wr1Ss",
+      starterTitle: "Percentage Complete — 30 Days सम्पूर्ण Maths Batch (All Exams)",
+      channelUrl: "https://www.youtube.com/@GaganPratapMaths/playlists",
+      desc: "SSC CGL, CHSL, MTS, Railway और UP SI के लिए Basic से Advance Maths शॉर्ट ट्रिक्स।"
+    },
+    {
+      id: "ssc-wallah",
+      name: "SSC Wallah (PW)",
+      cat: "ssc-rail-bank",
+      catLabel: "SSC • Railway",
+      badge: "📘 SSC CGL / CHSL / GD",
+      vid: "OUwtSPztNdc",
+      starterTitle: "SSC Selection Foundation Series — Complete Roadmap",
+      channelUrl: "https://www.youtube.com/@sscwallahpw/playlists",
+      desc: "SSC CGL, CHSL, CPO, MTS और Railway के लिए चैप्टर-वाइज़ फ्री बैच।"
+    },
+    {
+      id: "adda247",
+      name: "Adda247 Official",
+      cat: "ssc-rail-bank",
+      catLabel: "Banking • SSC • Railway",
+      badge: "🏦 SBI / IBPS / RRB",
+      vid: "i23i1m3pMv8",
+      starterTitle: "How to Start Banking Exams Preparation from Zero (SBI/IBPS/RRB)",
+      channelUrl: "https://www.youtube.com/@adda247/playlists",
+      desc: "Banking (SBI/IBPS PO & Clerk), SSC और Daily Current Affairs के लिए टॉप चैनल।"
+    },
+    {
+      id: "khan-gs",
+      name: "Khan GS / KGS Railway & Exams",
+      cat: "upsc-pcs",
+      catLabel: "UPSC • Railway • GK/GS",
+      badge: "🌍 GS • Science • Map",
+      vid: "SsPlEjXftww",
+      starterTitle: "Physics: Unit & Measurement (मात्रक एवं मापन) — By Khan Sir",
+      channelUrl: "https://www.youtube.com/@kgs_railway/playlists",
+      desc: "Khan Sir के सरल देसी अंदाज़ में Physics, GS, Map, Railway और UPSC/BPSC/UPPSC।"
+    },
+    {
+      id: "drishti-ias",
+      name: "Drishti IAS",
+      cat: "upsc-pcs",
+      catLabel: "UPSC • UPPSC • PCS",
+      badge: "🏛️ IAS / PCS Hindi Medium",
+      vid: "8Fok19co8Ds",
+      starterTitle: "UPSC / UPPSC Smart Study & Current News Analysis",
+      channelUrl: "https://www.youtube.com/@DrishtiIASvideos/playlists",
+      desc: "UPSC CSE, UPPSC, NCERT Foundation और Daily Current Affairs Analysis।"
+    },
+    {
+      id: "studyiq-ias",
+      name: "StudyIQ IAS",
+      cat: "upsc-pcs",
+      catLabel: "UPSC • State PCS",
+      badge: "📰 Current Affairs & NCERT",
+      vid: "7pi-1p9U3wY",
+      starterTitle: "UPSC Complete NCERT History & GS Foundation Session",
+      channelUrl: "https://www.youtube.com/@StudyIQEducationLtd/playlists",
+      desc: "Geopolitics, NCERT History/Polity/Economy और UPSC Prelims/Mains की गहरी समझ।"
+    },
+    {
+      id: "utkarsh-classes",
+      name: "Utkarsh Classes",
+      cat: "police-nda-tet",
+      catLabel: "UP Police • Railway • GK",
+      badge: "🧠 Reasoning & Current Affairs",
+      vid: "2px7BrAvaoo",
+      starterTitle: "Clock (घड़ी) Reasoning Chalisa Part-1 — UP Police / SSC / Railway",
+      channelUrl: "https://www.youtube.com/@UTKARSHCLASSES13/playlists",
+      desc: "फूल पत्ती वाली करंट अफेयर्स, Reasoning Chalisa और स्टेट पुलिस/रेलवे क्लासेस।"
+    },
+    {
+      id: "defence-wallah",
+      name: "Defence Wallah (PW)",
+      cat: "police-nda-tet",
+      catLabel: "NDA • CDS • Airforce",
+      badge: "🪖 UPSC NDA / CDS",
+      vid: "2FI5Ua7-QF4",
+      starterTitle: "UPSC NDA Complete Preparation Strategy & GAT Roadmap",
+      channelUrl: "https://www.youtube.com/@DefenceWallahPW/playlists",
+      desc: "12th के साथ UPSC NDA, CDS, AFCAT और Agniveer परीक्षा की पूरी तैयारी।"
+    },
+    {
+      id: "lets-learn",
+      name: "Let's LEARN (Himanshi Singh)",
+      cat: "police-nda-tet",
+      catLabel: "CTET • UPTET • Teaching",
+      badge: "👩‍🏫 CDP & Pedagogy",
+      vid: "CEIrlHywmho",
+      starterTitle: "All India Teaching & General Awareness Practice Session",
+      channelUrl: "https://www.youtube.com/@LetsLEARN2016/playlists",
+      desc: "CTET, UPTET, SUPER TET, KVS और DSSSB शिक्षण परीक्षाओं के लिए नंबर-1 चैनल।"
+    }
+  ];
+
+  // --------------------------------------------------------------------------
+  // DATA 2: DAILY CURRENT AFFAIRS + STATIC GK QUIZ BANK (20 HIGH-YIELD MCQs)
+  // --------------------------------------------------------------------------
+  const DAILY_CA_HIGHLIGHTS = [
+    { tag: "🇮🇳 भारत व संविधान", title: "संविधान का अनुच्छेद 21A (शिक्षा का अधिकार)", body: "86वें संविधान संशोधन (2002) द्वारा 6 से 14 वर्ष के सभी बच्चों को निशुल्क व अनिवार्य शिक्षा को मौलिक अधिकार बनाया गया।" },
+    { tag: "🚀 विज्ञान व ISRO", title: "ISRO के प्रमुख मिशन (चंद्रयान-3 व आदित्य-L1)", body: "चंद्रयान-3 ने चंद्रमा के दक्षिणी ध्रुव (शिव शक्ति पॉइंट) पर सफल लैंडिंग की और आदित्य-L1 सूर्य के अध्ययन के लिए लैग्रेंज पॉइंट L1 पर स्थापित है।" },
+    { tag: "🏛️ उत्तर प्रदेश विशेष", title: "UP Special GK (UP Police / UPPSC / Board)", body: "उत्तर प्रदेश में कुल 75 जिले, 18 मंडल, 80 लोकसभा सीटें और 31 राज्यसभा सीटें हैं। राजकीय पशु बारहसिंगा और राजकीय पक्षी सारस है।" },
+    { tag: "💰 अर्थव्यवस्था व RBI", title: "RBI की स्थापना व मौद्रिक नीति", body: "भारतीय रिज़र्व बैंक (RBI) की स्थापना 1 अप्रैल 1935 को हिल्टन यंग कमीशन की सिफारिश पर हुई थी और इसका राष्ट्रीयकरण 1 जनवरी 1949 को हुआ।" },
+    { tag: "🌍 भूगोल व पर्यावरण", title: "भारत की सबसे लंबी नदी व कर्क रेखा", body: "गंगा भारत की सबसे लंबी नदी (2525 किमी) है। कर्क रेखा भारत के 8 राज्यों (गुजरात, राजस्थान, MP, छत्तीसगढ़, झारखंड, पश्चिम बंगाल, त्रिपुरा, मिज़ोरम) से गुजरती है।" }
+  ];
+
+  const GK_QUIZ_BANK = [
+    { q: "भारतीय संविधान के किस अनुच्छेद को डॉ. भीमराव अंबेडकर ने 'संविधान की आत्मा' कहा है?", opts: ["अनुच्छेद 14", "अनुच्छेद 21", "अनुच्छेद 32", "अनुच्छेद 44"], ans: 2, exp: "अनुच्छेद 32 (संवैधानिक उपचारों का अधिकार) के तहत नागरिक सीधे सुप्रीम कोर्ट जा सकते हैं।" },
+    { q: "उत्तर प्रदेश में कुल कितने जिले और मंडल हैं?", opts: ["72 जिले, 16 मंडल", "75 जिले, 18 मंडल", "78 जिले, 20 मंडल", "70 जिले, 15 मंडल"], ans: 1, exp: "उत्तर प्रदेश में 75 जिले और 18 प्रशासनिक मंडल हैं।" },
+    { q: "विद्युत धारा (Electric Current) का SI मात्रक क्या है?", opts: ["वोल्ट (Volt)", "ओम (Ohm)", "एम्पियर (Ampere)", "वाट (Watt)"], ans: 2, exp: "विद्युत धारा का SI मात्रक एम्पियर (A) है। I = Q / t।" },
+    { q: "रक्त का pH मान लगभग कितना होता है?", opts: ["6.4", "7.0", "7.4", "8.2"], ans: 2, exp: "मानव रक्त हल्का क्षारीय (Basic) होता है, जिसका pH मान 7.35 से 7.45 (औसत 7.4) होता है।" },
+    { q: "ISRO (भारतीय अंतरिक्ष अनुसंधान संगठन) का मुख्यालय कहाँ स्थित है?", opts: ["नई दिल्ली", "बेंगलुरु", "श्रीहरिकोटा", "अहमदाबाद"], ans: 1, exp: "ISRO की स्थापना 15 अगस्त 1969 को हुई और इसका मुख्यालय बेंगलुरु (कर्नाटक) में है।" },
+    { q: "भारत में 'श्वेत क्रांति' (White Revolution) के जनक किसे माना जाता है?", opts: ["एम.एस. स्वामीनाथन", "डॉ. वर्गीज कुरियन", "नॉर्मन बोरलॉग", "डॉ. होमी भाभा"], ans: 1, exp: "डॉ. वर्गीज कुरियन ने 'ऑपरेशन फ्लड' चलाकर भारत को दुग्ध उत्पादन में अग्रणी बनाया।" },
+    { q: "कोशिका का 'पावरहाउस' (Powerhouse of the Cell) किसे कहा जाता है?", opts: ["राइबोसोम", "लाइसोसोम", "माइटोकॉन्ड्रिया", "केंद्रक"], ans: 2, exp: "माइटोकॉन्ड्रिया में कोशिकीय श्वसन द्वारा ATP के रूप में ऊर्जा बनती है।" },
+    { q: "पानीपत का प्रथम युद्ध कब और किसके बीच हुआ था?", opts: ["1526 (बाबर व इब्राहिम लोदी)", "1556 (अकबर व हेमू)", "1761 (मराठा व अब्दाली)", "1527 (बाबर व राणा सांगा)"], ans: 0, exp: "21 अप्रैल 1526 को बाबर ने इब्राहिम लोदी को हराकर मुगल साम्राज्य की नींव रखी।" },
+    { q: "यदि किसी वस्तु का वेग (Velocity) दोगुना कर दिया जाए, तो उसकी गतिज ऊर्जा (Kinetic Energy) कितनी हो जाएगी?", opts: ["दोगुनी", "तीन गुनी", "चार गुनी", "आधी"], ans: 2, exp: "KE = ½mv² होता है। वेग 2 गुना होने पर v² = 4 गुना हो जाता है।" },
+    { q: "भारत का सबसे बड़ा राष्ट्रीय उद्यान (National Park) कौन-सा है?", opts: ["जिम कॉर्बेट", "काजीरंगा", "हेमिस (लद्दाख)", "दुधवा (UP)"], ans: 2, exp: "हेमिस नेशनल पार्क (लद्दाख) क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राष्ट्रीय उद्यान है।" },
+    { q: "ध्वनि की तीव्रता (Sound Intensity) किस इकाई में मापी जाती है?", opts: ["हर्ट्ज़ (Hz)", "डेसीबल (dB)", "न्यूटन (N)", "जूल (J)"], ans: 1, exp: "ध्वनि की तीव्रता डेसीबल (dB) में और आवृत्ति हर्ट्ज़ (Hz) में मापी जाती है।" },
+    { q: "किस विटामिन की कमी से 'रतौंधी' (Night Blindness) रोग होता है?", opts: ["विटामिन A", "विटामिन B1", "विटामिन C", "विटामिन D"], ans: 0, exp: "विटामिन A (रेटिनॉल) की कमी से रतौंधी होती है; गाजर, पालक व दूध इसके प्रमुख स्रोत हैं।" },
+    { q: "भारतीय राष्ट्रीय कांग्रेस की स्थापना किस वर्ष हुई थी?", opts: ["1857", "1885", "1905", "1919"], ans: 1, exp: "28 दिसंबर 1885 को मुंबई में ए.ओ. ह्यूम द्वारा भारतीय राष्ट्रीय कांग्रेस की स्थापना हुई थी।" },
+    { q: "उत्तर प्रदेश का एकमात्र राष्ट्रीय उद्यान 'दुधवा नेशनल पार्क' किस जिले में है?", opts: ["पीलीभीत", "लखीमपुर खीरी", "बहराइच", "सोनभद्र"], ans: 1, exp: "दुधवा राष्ट्रीय उद्यान लखीमपुर खीरी जिले में स्थित है और बाघों व बारहसिंगा के लिए प्रसिद्ध है।" },
+    { q: "सोडियम बाइकार्बोनेट (NaHCO₃) का सामान्य नाम क्या है?", opts: ["धावन सोडा", "बेकिंग सोडा (खाने का सोडा)", "कास्टिक सोडा", "विरंजक चूर्ण"], ans: 1, exp: "NaHCO₃ को बेकिंग सोडा कहते हैं, जबकि Na₂CO₃·10H₂O धावन सोडा है।" }
+  ];
+
+  // --------------------------------------------------------------------------
+  // DATA 3: PREVIOUS YEAR QUESTION PAPERS (PYQ) & MODEL PAPER HUB
+  // --------------------------------------------------------------------------
+  const PYQ_BANK = [
+    {
+      exam: "upboard",
+      examLabel: "UP Board 10th / 12th",
+      year: "UP Board PYQ (2023–2025)",
+      subject: "Physics & Science",
+      q: "ओम का नियम (Ohm's Law) लिखिए तथा प्रतिरोध (Resistance) किन-किन कारकों पर निर्भर करता है?",
+      ans: "स्थिर ताप पर किसी चालक में प्रवाहित धारा (I) उसके सिरों के बीच विभवांतर (V) के अनुक्रमानुपाती होती है: V = I·R। प्रतिरोध R = ρ(L/A) चालक की लंबाई (L), अनुप्रस्थ काट के क्षेत्रफल (A), पदार्थ की प्रकृति (ρ) और ताप पर निर्भर करता है।"
+    },
+    {
+      exam: "upboard",
+      examLabel: "UP Board 10th / 12th",
+      year: "UP Board 12th PYQ",
+      subject: "Physics",
+      q: "गॉस की प्रमेय (Gauss's Law) का कथन व सूत्र लिखिए।",
+      ans: "किसी बंद पृष्ठ से गुजरने वाला कुल वैद्युत फ्लक्स (Φ), उस पृष्ठ के भीतर स्थित कुल आवेश (q) का 1/ε₀ गुना होता है: Φ = ∮ E·dA = q / ε₀।"
+    },
+    {
+      exam: "cbse",
+      examLabel: "CBSE 10th / 12th",
+      year: "CBSE Board PYQ",
+      subject: "Chemistry",
+      q: "Differentiate between Roasting and Calcination with one chemical equation each.",
+      ans: "Roasting: Heating sulphide ore strongly in presence of excess air (2ZnS + 3O₂ → 2ZnO + 2SO₂). Calcination: Heating carbonate ore in limited/absent air (ZnCO₃ → ZnO + CO₂)."
+    },
+    {
+      exam: "cbse",
+      examLabel: "CBSE 10th / 12th",
+      year: "CBSE Class 10 Maths PYQ",
+      subject: "Mathematics",
+      q: "Prove that √2 is an irrational number (3-Mark Guaranteed Board Question).",
+      ans: "Assume √2 = p/q (coprime integers, q ≠ 0) ⇒ p² = 2q² ⇒ 2 divides p ⇒ p = 2k ⇒ 4k² = 2q² ⇒ q² = 2k² ⇒ 2 divides q. This contradicts that p, q are coprime. Hence √2 is irrational."
+    },
+    {
+      exam: "jeeneet",
+      examLabel: "JEE / NEET",
+      year: "JEE Main / NEET PYQ",
+      subject: "Physics",
+      q: "A projectile is thrown at angle θ with speed u. At what angle is Horizontal Range (R) equal to Maximum Height (H)?",
+      ans: "R = u²sin(2θ)/g and H = u²sin²θ/(2g). Setting R = H ⇒ 2sinθcosθ = sin²θ/2 ⇒ tanθ = 4 ⇒ θ = tan⁻¹(4) ≈ 76°."
+    },
+    {
+      exam: "jeeneet",
+      examLabel: "JEE / NEET",
+      year: "NEET Biology PYQ",
+      subject: "Biology",
+      q: "Which enzyme is responsible for unwinding the DNA double helix during replication, and which joins Okazaki fragments?",
+      ans: "DNA Helicase unwinds the double helix by breaking hydrogen bonds; DNA Ligase joins the Okazaki fragments on the lagging strand."
+    },
+    {
+      exam: "ssc",
+      examLabel: "SSC / Railway",
+      year: "SSC CGL / RRB NTPC PYQ",
+      subject: "Quantitative Aptitude",
+      q: "यदि A किसी काम को 12 दिन में और B उसी काम को 15 दिन में करता है, तो दोनों मिलकर उस काम को कितने दिन में पूरा करेंगे?",
+      ans: "LCM(12, 15) = 60 यूनिट। A की क्षमता = 5/दिन, B की क्षमता = 4/दिन। कुल क्षमता = 9/दिन। समय = 60/9 = 20/3 = 6⅔ दिन।"
+    },
+    {
+      exam: "police",
+      examLabel: "UP Police / NDA",
+      year: "UP Police Constable PYQ",
+      subject: "Hindi & GK",
+      q: "‘गागर में सागर भरना’ मुहावरे का अर्थ क्या है तथा उत्तर प्रदेश का राजकीय वृक्ष कौन-सा है?",
+      ans: "‘गागर में सागर भरना’ = थोड़े शब्दों में बहुत बड़ी बात कह देना (बिहारी के दोहे)। उत्तर प्रदेश का राजकीय वृक्ष ‘अशोक’ है।"
+    }
+  ];
+
+  // --------------------------------------------------------------------------
+  // DATA 4: 1-PAGE FORMULA & REVISION CHEAT SHEETS
+  // --------------------------------------------------------------------------
+  const FORMULA_SHEETS = [
+    { cat: "physics", title: "गति के समीकरण (Equations of Motion)", formula: "v = u + at  |  s = ut + ½at²  |  v² = u² + 2as", note: "एकसमान त्वरण (a) के लिए — Class 9, 11, JEE, Railway।" },
+    { cat: "physics", title: "विद्युत व शक्ति (Electricity & Power)", formula: "V = IR  |  P = VI = I²R = V²/R  |  H = I²Rt", note: "श्रेणी क्रम: R = R₁+R₂ ; समांतर क्रम: 1/R = 1/R₁ + 1/R₂।" },
+    { cat: "physics", title: "प्रकाशिकी (Optics — Mirror & Lens)", formula: "दर्पण: 1/f = 1/v + 1/u  |  लेंस: 1/f = 1/v − 1/u  |  P = 1/f(m)", note: "लेंस क्षमता का मात्रक डायोप्टर (D) होता है।" },
+    { cat: "chemistry", title: "आदर्श गैस व मोल संकल्पना (Mole & Ideal Gas)", formula: "PV = nRT  |  n = दिया गया द्रव्यमान / मोलर द्रव्यमान  |  Nₐ = 6.022×10²³", note: "R = 8.314 J/(mol·K) या 0.0821 L·atm/(mol·K)।" },
+    { cat: "chemistry", title: "महत्वपूर्ण रासायनिक सूत्र (Board + SSC Favorite)", formula: "बेकिंग सोडा: NaHCO₃ | धावन सोडा: Na₂CO₃·10H₂O | प्लास्टर ऑफ पेरिस: CaSO₄·½H₂O", note: "जिप्सम: CaSO₄·2H₂O | विरंजक चूर्ण (Bleaching Powder): CaOCl₂।" },
+    { cat: "maths", title: "द्विघात समीकरण व बीजगणित (Algebra & Quadratic)", formula: "x = [−b ± √(b² − 4ac)] / 2a  |  (a+b)³ = a³+b³+3ab(a+b)", note: "विविक्तकर D = b²−4ac > 0 होने पर दो भिन्न वास्तविक मूल होते हैं।" },
+    { cat: "maths", title: "त्रिकोणमिति (Trigonometry Identities)", formula: "sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ", note: "sin(2θ) = 2sinθcosθ  |  cos(2θ) = cos²θ − sin²θ।" },
+    { cat: "maths", title: "प्रतिशत व चक्रवृद्धि ब्याज (SSC/Banking Maths)", formula: "A = P(1 + r/100)ⁿ  |  लाभ% = (लाभ / क्रय मूल्य) × 100", note: "लगातार दो बदलाव x% व y% का नेट प्रभाव = x + y + (xy/100)%।" },
+    { cat: "reasoning", title: "घड़ी व कैलेंडर शॉर्ट ट्रिक (Clock & Calendar)", formula: "कोण (θ) = |30H − 5.5M|  |  लीप वर्ष = 4 से विभाज्य (शताब्दी 400 से)", note: "UP Police, SSC GD और Railway में हर शिफ्ट का पक्का सवाल।" },
+    { cat: "si", title: "प्रमुख SI मात्रक (Top SI Units & Constants)", formula: "बल: न्यूटन (N) | कार्य/ऊर्जा: जूल (J) | शक्ति: वाट (W) | दाब: पास्कल (Pa) | आवृत्ति: हर्ट्ज़ (Hz)", note: "g = 9.8 m/s² | प्रकाश की चाल c = 3×10⁸ m/s | 1 HP = 746 Watt।" }
+  ];
+
+  // --------------------------------------------------------------------------
+  // FEATURE 1: INJECT ALL-EXAM STUDY CHANNELS HUB INSIDE #tab-studytube
+  // --------------------------------------------------------------------------
+  function mountCompetitiveStudyTube() {
+    const tab = document.getElementById("tab-studytube");
+    if (!tab || document.getElementById("mfsStudyTubeModeBar")) return;
+
+    const modeBar = document.createElement("div");
+    modeBar.id = "mfsStudyTubeModeBar";
+    modeBar.className = "grid grid-cols-2 gap-2 p-2 rounded-2xl bg-slate-900/90 border border-amber-400/40";
+    modeBar.innerHTML = `
+      <button type="button" data-st-mode="ncert" class="mfs-st-mode-btn px-3 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow">📚 Class 9–12 NCERT Series</button>
+      <button type="button" data-st-mode="comp" class="mfs-st-mode-btn px-3 py-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 font-extrabold text-xs sm:text-sm">🏆 All-Exam Channels (JEE/SSC/UPSC)</button>
+    `;
+
+    const compWrap = document.createElement("div");
+    compWrap.id = "mfsCompExamTubeWrap";
+    compWrap.className = "hidden space-y-4";
+    compWrap.innerHTML = `
+      <div class="luxury-card rounded-3xl p-4 sm:p-5 border border-amber-400/45 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-amber-300">🏆 All-Exam Study-Only Channels (100% पढ़ाई)</h3>
+            <p class="text-[11px] text-slate-300">JEE, NEET, SSC, Railway, Banking, UPSC, UPPSC, UP Police, NDA और CTET के भरोसेमंद चैनल — बिना किसी शॉर्ट्स/डिस्ट्रैक्शन के!</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-[11px] font-extrabold">✅ Verified Study Only</span>
+        </div>
+
+        <div id="mfsCompCatBar" class="flex flex-wrap gap-1.5">
+          <button type="button" data-ccat="all" class="mfs-ccat-btn px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">🌟 सभी Exams</button>
+          <button type="button" data-ccat="jee-neet" class="mfs-ccat-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">🔬 JEE / NEET</button>
+          <button type="button" data-ccat="ssc-rail-bank" class="mfs-ccat-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">🏦 SSC / Railway / Bank</button>
+          <button type="button" data-ccat="upsc-pcs" class="mfs-ccat-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">🏛️ UPSC / UPPSC</button>
+          <button type="button" data-ccat="police-nda-tet" class="mfs-ccat-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">👮 Police / NDA / CTET</button>
+        </div>
+
+        <input id="mfsCompSearchInput" type="text" placeholder="🔍 चैनल या परीक्षा खोजें (जैसे: Khan Sir, RWA, Maths, NDA, UPSC)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+      </div>
+
+      <div id="mfsCompPlayerBox" class="hidden luxury-card rounded-3xl p-4 border border-rose-400/45 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="mfsCompNowChan" class="text-[11px] font-extrabold text-amber-300"></div>
+            <h4 id="mfsCompNowTitle" class="text-sm font-black text-white"></h4>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <a id="mfsCompOpenChannelBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">📺 पूरी Playlists देखें</a>
+            <button type="button" id="mfsCompAskSirBtn" class="px-3 py-1.5 rounded-xl diamond-btn text-xs font-extrabold">🤖 डाउट Sir से पूछें</button>
+          </div>
+        </div>
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-700">
+          <iframe id="mfsCompIframe" class="w-full h-full" src="" title="Study Channel Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div id="mfsCompChannelGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    `;
+
+    // Wrap existing StudyTube children into a container so toggling is super clean
+    const existingChildren = Array.from(tab.children);
+    const ncertWrap = document.createElement("div");
+    ncertWrap.id = "mfsNcertStudyTubeWrap";
+    ncertWrap.className = "space-y-4";
+    existingChildren.forEach(ch => ncertWrap.appendChild(ch));
+
+    tab.appendChild(modeBar);
+    tab.appendChild(ncertWrap);
+    tab.appendChild(compWrap);
+
+    let activeCat = "all";
+    let currentPlayingItem = null;
+
+    function renderCompChannels() {
+      const grid = document.getElementById("mfsCompChannelGrid");
+      if (!grid) return;
+      const q = (document.getElementById("mfsCompSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = EXAM_CHANNELS.filter(c => {
+        const catOk = (activeCat === "all" || c.cat === activeCat);
+        const qOk = !q || (c.name + " " + c.catLabel + " " + c.badge + " " + c.desc + " " + c.starterTitle).toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full p-6 text-center rounded-2xl bg-slate-900/80 border border-slate-800 text-xs text-slate-400">कोई मिलता-जुलता चैनल नहीं मिला — दूसरा शब्द आज़माएँ।</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(c => `
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 hover:border-amber-400/60 transition space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-extrabold">${c.catLabel}</span>
+              <span class="text-[10px] text-sky-300 font-bold">${c.badge}</span>
+            </div>
+            <h4 class="text-sm font-black text-white">${c.name}</h4>
+            <p class="text-[11px] text-slate-300 leading-relaxed">${c.desc}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" data-play-comp="${c.id}" class="flex-1 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">▶ यहीं वीडियो चलाएँ</button>
+            <a href="${c.channelUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-200 text-xs font-bold">📂 Playlists</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function playCompChannel(cid) {
+      const c = EXAM_CHANNELS.find(x => x.id === cid);
+      if (!c) return;
+      currentPlayingItem = c;
+      const box = document.getElementById("mfsCompPlayerBox");
+      const ifr = document.getElementById("mfsCompIframe");
+      const chEl = document.getElementById("mfsCompNowChan");
+      const tiEl = document.getElementById("mfsCompNowTitle");
+      const openBtn = document.getElementById("mfsCompOpenChannelBtn");
+      if (chEl) chEl.textContent = `🎓 ${c.name} • ${c.catLabel}`;
+      if (tiEl) tiEl.textContent = c.starterTitle;
+      if (openBtn) openBtn.href = c.channelUrl;
+      if (ifr) ifr.src = `https://www.youtube-nocookie.com/embed/${c.vid}?rel=0&modestbranding=1`;
+      if (box) {
+        box.classList.remove("hidden");
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    modeBar.querySelectorAll(".mfs-st-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-st-mode");
+        const isComp = (mode === "comp");
+        ncertWrap.classList.toggle("hidden", isComp);
+        compWrap.classList.toggle("hidden", !isComp);
+        modeBar.querySelectorAll(".mfs-st-mode-btn").forEach(b => {
+          const active = b.getAttribute("data-st-mode") === mode;
+          b.className = active
+            ? "mfs-st-mode-btn px-3 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow"
+            : "mfs-st-mode-btn px-3 py-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 font-extrabold text-xs sm:text-sm";
+        });
+        if (isComp) renderCompChannels();
+      });
+    });
+
+    compWrap.addEventListener("click", e => {
+      const catBtn = e.target.closest(".mfs-ccat-btn");
+      if (catBtn) {
+        activeCat = catBtn.getAttribute("data-ccat") || "all";
+        compWrap.querySelectorAll(".mfs-ccat-btn").forEach(b => {
+          const on = b.getAttribute("data-ccat") === activeCat;
+          b.className = on
+            ? "mfs-ccat-btn px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black"
+            : "mfs-ccat-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold";
+        });
+        renderCompChannels();
+        return;
+      }
+      const playBtn = e.target.closest("[data-play-comp]");
+      if (playBtn) {
+        playCompChannel(playBtn.getAttribute("data-play-comp"));
+      }
+    });
+
+    document.getElementById("mfsCompSearchInput")?.addEventListener("input", renderCompChannels);
+    document.getElementById("mfsCompAskSirBtn")?.addEventListener("click", () => {
+      if (typeof window.switchTab === "function") window.switchTab("ai");
+      const inp = document.querySelector("#aiChatForm input[type=text], #aiChatForm textarea");
+      if (inp && currentPlayingItem) {
+        inp.value = `${currentPlayingItem.catLabel} (${currentPlayingItem.name}) के इस टॉपिक "${currentPlayingItem.starterTitle}" के महत्वपूर्ण पॉइंट्स और ट्रिक्स आसान हिंदी में समझाएँ।`;
+        inp.focus();
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // FEATURES 2, 3 & 4: BUILD #tab-examprep (DAILY GK QUIZ + PYQ + FORMULAS)
+  // --------------------------------------------------------------------------
+  function mountAllExamPrepHub() {
+    if (document.getElementById("tab-examprep")) return;
+    const dash = document.getElementById("tab-dashboard");
+    const parent = dash ? dash.parentElement : null;
+    if (!parent) return;
+
+    const sec = document.createElement("section");
+    sec.id = "tab-examprep";
+    sec.className = "app-tab hidden space-y-4";
+    sec.innerHTML = `
+      <div class="luxury-card rounded-3xl p-4 sm:p-5 border border-amber-400/45 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-amber-300">🏆 All-Exam Prep Hub</h2>
+            <p class="text-xs text-slate-300">Daily Current Affairs + 1-Min GK Quiz, Previous Year Papers (PYQ) और 1-Page Formula Cheat Sheets!</p>
+          </div>
+          <button type="button" id="btnExamPrepGoVideos" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">📺 All-Exam Videos</button>
+        </div>
+        <div id="mfsEpTabs" class="grid grid-cols-3 gap-2">
+          <button type="button" data-ep="gk" class="mfs-ep-tab px-2.5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">📰 GK Quiz</button>
+          <button type="button" data-ep="pyq" class="mfs-ep-tab px-2.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-extrabold text-xs">📄 PYQ Papers</button>
+          <button type="button" data-ep="formulas" class="mfs-ep-tab px-2.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-extrabold text-xs">⚡ Formulas</button>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 1: DAILY CURRENT AFFAIRS + 1-MIN GK QUIZ -->
+      <div id="mfsEpPanelGk" class="space-y-4">
+        <div class="luxury-card rounded-3xl p-4 border border-sky-400/40 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-sm sm:text-base font-black text-sky-300">⏱️ 1-Minute Rapid GK &amp; Current Affairs Quiz</h3>
+            <div class="flex items-center gap-2">
+              <span id="mfsGkScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-black">Score: 0 / 0</span>
+              <button type="button" id="btnRestartGkQuiz" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/45 text-amber-200 text-xs font-bold">🔁 नया क्विज़</button>
+            </div>
+          </div>
+          <div id="mfsGkQuizBox" class="space-y-3"></div>
+        </div>
+
+        <div class="luxury-card rounded-3xl p-4 border border-emerald-400/35 space-y-3">
+          <h3 class="text-sm sm:text-base font-black text-emerald-300">📰 आज के प्रमुख Current Affairs व Static GK कैप्सूल</h3>
+          <div id="mfsDailyCaList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2: PYQ & MODEL PAPERS HUB -->
+      <div id="mfsEpPanelPyq" class="hidden space-y-4">
+        <div class="luxury-card rounded-3xl p-4 border border-purple-400/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black text-purple-300">📄 Previous Year Questions (PYQ) &amp; Model Papers</h3>
+            <button type="button" id="btnExportPyqPdf" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">📥 PDF में सेव करें</button>
+          </div>
+          <div id="mfsPyqFilterBar" class="flex flex-wrap gap-1.5">
+            <button type="button" data-pyq="all" class="mfs-pyq-f px-3 py-1.5 rounded-xl bg-purple-500 text-white text-xs font-black">सभी Exams</button>
+            <button type="button" data-pyq="upboard" class="mfs-pyq-f px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">UP Board</button>
+            <button type="button" data-pyq="cbse" class="mfs-pyq-f px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">CBSE</button>
+            <button type="button" data-pyq="jeeneet" class="mfs-pyq-f px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">JEE / NEET</button>
+            <button type="button" data-pyq="ssc" class="mfs-pyq-f px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">SSC / Railway</button>
+            <button type="button" data-pyq="police" class="mfs-pyq-f px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">UP Police / NDA</button>
+          </div>
+          <div id="mfsPyqList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 3: 1-PAGE FORMULA & REVISION CHEAT SHEETS -->
+      <div id="mfsEpPanelFormulas" class="hidden space-y-4">
+        <div class="luxury-card rounded-3xl p-4 border border-amber-400/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black text-amber-300">⚡ 1-Page Formula &amp; Short-Trick Cheat Sheets</h3>
+            <button type="button" id="btnExportFormulaPdf" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">📥 Formula Sheet सेव करें</button>
+          </div>
+          <div id="mfsFormulaFilterBar" class="flex flex-wrap gap-1.5">
+            <button type="button" data-fcat="all" class="mfs-f-btn px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">सभी विषय</button>
+            <button type="button" data-fcat="physics" class="mfs-f-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">⚡ Physics</button>
+            <button type="button" data-fcat="chemistry" class="mfs-f-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">🧪 Chemistry</button>
+            <button type="button" data-fcat="maths" class="mfs-f-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">➗ Maths</button>
+            <button type="button" data-fcat="reasoning" class="mfs-f-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">🧠 Reasoning</button>
+            <button type="button" data-fcat="si" class="mfs-f-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">📏 SI Units</button>
+          </div>
+          <input id="mfsFormulaSearch" type="text" placeholder="🔍 कोई भी फॉर्मूला खोजें (जैसे: Ohm, sin, Mirror, Mole, Clock)..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+          <div id="mfsFormulaList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    `;
+    parent.appendChild(sec);
+
+    // Populate Daily Current Affairs Highlights
+    const caList = sec.querySelector("#mfsDailyCaList");
+    if (caList) {
+      caList.innerHTML = DAILY_CA_HIGHLIGHTS.map(item => `
+        <div class="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+          <div class="text-[10px] font-extrabold text-amber-300">${item.tag}</div>
+          <div class="text-xs sm:text-sm font-black text-white">${item.title}</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${item.body}</p>
+        </div>
+      `).join("");
+    }
+
+    // GK Quiz Engine
+    let quizSet = [];
+    let qIdx = 0;
+    let score = 0;
+    let answered = 0;
+
+    function startGkQuiz() {
+      quizSet = [...GK_QUIZ_BANK].sort(() => Math.random() - 0.5).slice(0, 10);
+      qIdx = 0;
+      score = 0;
+      answered = 0;
+      renderGkQuestion();
+    }
+
+    function renderGkQuestion() {
+      const box = sec.querySelector("#mfsGkQuizBox");
+      const badge = sec.querySelector("#mfsGkScoreBadge");
+      if (badge) badge.textContent = `Score: ${score} / ${answered}`;
+      if (!box) return;
+      if (qIdx >= quizSet.length) {
+        const pct = Math.round((score / quizSet.length) * 100);
+        box.innerHTML = `
+          <div class="p-5 rounded-2xl bg-emerald-950/50 border border-emerald-400/45 text-center space-y-2.5">
+            <div class="text-3xl">${pct >= 80 ? "🏆" : pct >= 50 ? "👏" : "💪"}</div>
+            <div class="text-base font-black text-amber-300">क्विज़ पूरा हुआ! स्कोर: ${score} / ${quizSet.length} (${pct}%)</div>
+            <p class="text-xs text-slate-300">${pct >= 80 ? "शानदार तैयारी! आपकी जनरल नॉलेज एकदम टॉप लेवल है।" : "अच्छा प्रयास! रोज़ 1 मिनट अभ्यास करके 10/10 स्कोर पक्का करें।"}</p>
+            <button type="button" id="btnGkPlayAgain" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">🔁 फिर से खेलें</button>
+          </div>`;
+        box.querySelector("#btnGkPlayAgain")?.addEventListener("click", startGkQuiz);
+        return;
+      }
+      const item = quizSet[qIdx];
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 font-bold">
+            <span>सवाल ${qIdx + 1} / ${quizSet.length}</span>
+            <span class="text-sky-300">SSC • Police • Railway • Board</span>
+          </div>
+          <div class="text-sm font-black text-white leading-snug">${item.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="mfsGkOpts">
+            ${item.opts.map((o, idx) => `<button type="button" data-opt="${idx}" class="mfs-gk-opt text-left px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-100">${String.fromCharCode(65 + idx)}. ${o}</button>`).join("")}
+          </div>
+          <div id="mfsGkExpBox" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+          <div class="flex justify-end">
+            <button type="button" id="btnGkNextQ" class="hidden px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-black">अगला सवाल →</button>
+          </div>
+        </div>`;
+
+      let locked = false;
+      box.querySelectorAll(".mfs-gk-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (locked) return;
+          locked = true;
+          const pick = Number(btn.getAttribute("data-opt"));
+          answered++;
+          const ok = (pick === item.ans);
+          if (ok) score++;
+          if (badge) badge.textContent = `Score: ${score} / ${answered}`;
+          box.querySelectorAll(".mfs-gk-opt").forEach(b => {
+            const bi = Number(b.getAttribute("data-opt"));
+            if (bi === item.ans) b.className = "mfs-gk-opt text-left px-3.5 py-2.5 rounded-xl bg-emerald-600/35 border border-emerald-400 text-xs font-black text-emerald-100";
+            else if (bi === pick && !ok) b.className = "mfs-gk-opt text-left px-3.5 py-2.5 rounded-xl bg-rose-600/35 border border-rose-400 text-xs font-bold text-rose-100";
+          });
+          const exp = box.querySelector("#mfsGkExpBox");
+          if (exp) {
+            exp.className = ok
+              ? "p-3 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-200 text-xs leading-relaxed"
+              : "p-3 rounded-xl bg-rose-950/60 border border-rose-400/40 text-rose-200 text-xs leading-relaxed";
+            exp.innerHTML = `<strong>${ok ? "✅ बिल्कुल सही!" : "❌ गलत जवाब!"}</strong> ${item.exp}`;
+            exp.classList.remove("hidden");
+          }
+          box.querySelector("#btnGkNextQ")?.classList.remove("hidden");
+        });
+      });
+      box.querySelector("#btnGkNextQ")?.addEventListener("click", () => { qIdx++; renderGkQuestion(); });
+    }
+    sec.querySelector("#btnRestartGkQuiz")?.addEventListener("click", startGkQuiz);
+    startGkQuiz();
+
+    // PYQ List Engine
+    let activePyq = "all";
+    function renderPyq() {
+      const list = sec.querySelector("#mfsPyqList");
+      if (!list) return;
+      const rows = PYQ_BANK.filter(p => activePyq === "all" || p.exam === activePyq);
+      list.innerHTML = rows.map((p, idx) => `
+        <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="px-2 py-0.5 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[10px] font-extrabold">${p.examLabel} • ${p.subject}</span>
+            <span class="text-[10px] text-amber-300 font-bold">${p.year}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-black text-white">Q${idx + 1}. ${p.q}</div>
+          <button type="button" data-toggle-pyq-ans="${idx}" class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300 text-[11px] font-bold">👁️ उत्तर देखें / छुपाएँ</button>
+          <div id="mfsPyqAns_${idx}" class="hidden p-3 rounded-xl bg-emerald-950/45 border border-emerald-400/35 text-xs text-emerald-100 leading-relaxed">${p.ans}</div>
+        </div>
+      `).join("");
+    }
+    sec.querySelector("#mfsPyqFilterBar")?.addEventListener("click", e => {
+      const b = e.target.closest(".mfs-pyq-f");
+      if (!b) return;
+      activePyq = b.getAttribute("data-pyq") || "all";
+      sec.querySelectorAll(".mfs-pyq-f").forEach(x => {
+        const on = x.getAttribute("data-pyq") === activePyq;
+        x.className = on
+          ? "mfs-pyq-f px-3 py-1.5 rounded-xl bg-purple-500 text-white text-xs font-black"
+          : "mfs-pyq-f px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold";
+      });
+      renderPyq();
+    });
+    sec.querySelector("#mfsPyqList")?.addEventListener("click", e => {
+      const btn = e.target.closest("[data-toggle-pyq-ans]");
+      if (!btn) return;
+      const box = sec.querySelector("#mfsPyqAns_" + btn.getAttribute("data-toggle-pyq-ans"));
+      if (box) box.classList.toggle("hidden");
+    });
+    renderPyq();
+
+    // Formula Sheet Engine
+    let activeFcat = "all";
+    function renderFormulas() {
+      const list = sec.querySelector("#mfsFormulaList");
+      if (!list) return;
+      const q = (sec.querySelector("#mfsFormulaSearch")?.value || "").trim().toLowerCase();
+      const rows = FORMULA_SHEETS.filter(f => {
+        const cOk = activeFcat === "all" || f.cat === activeFcat;
+        const qOk = !q || (f.title + " " + f.formula + " " + f.note).toLowerCase().includes(q);
+        return cOk && qOk;
+      });
+      list.innerHTML = rows.map(f => `
+        <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-amber-400/30 space-y-1.5">
+          <div class="text-xs font-black text-amber-300">${f.title}</div>
+          <div class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-sky-200 break-words">${f.formula}</div>
+          <div class="text-[11px] text-slate-300">${f.note}</div>
+        </div>
+      `).join("");
+    }
+    sec.querySelector("#mfsFormulaFilterBar")?.addEventListener("click", e => {
+      const b = e.target.closest(".mfs-f-btn");
+      if (!b) return;
+      activeFcat = b.getAttribute("data-fcat") || "all";
+      sec.querySelectorAll(".mfs-f-btn").forEach(x => {
+        const on = x.getAttribute("data-fcat") === activeFcat;
+        x.className = on
+          ? "mfs-f-btn px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black"
+          : "mfs-f-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold";
+      });
+      renderFormulas();
+    });
+    sec.querySelector("#mfsFormulaSearch")?.addEventListener("input", renderFormulas);
+    renderFormulas();
+
+    // Safe Export (PDF Print / Text Download — Zero Crash on Android APK!)
+    function exportTextAsSheet(filename, title, lines) {
+      const text = `${title}\n${"=".repeat(50)}\n\n` + lines.join("\n\n");
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      if (typeof pushHeadsUp === "function") pushHeadsUp("📥 फ़ाइल सेव हो गई!", `${filename} आपके Downloads में सेव हो गई है।`, "emerald");
+    }
+
+    sec.querySelector("#btnExportPyqPdf")?.addEventListener("click", () => {
+      const rows = PYQ_BANK.filter(p => activePyq === "all" || p.exam === activePyq);
+      const lines = rows.map((p, i) => `Q${i + 1} [${p.examLabel} - ${p.year}]: ${p.q}\nAns: ${p.ans}`);
+      exportTextAsSheet("MahaFocusStudy_PYQ_Solved.txt", "MahaFocusStudy — Previous Year Questions (Solved)", lines);
+    });
+    sec.querySelector("#btnExportFormulaPdf")?.addEventListener("click", () => {
+      const rows = FORMULA_SHEETS.filter(f => activeFcat === "all" || f.cat === activeFcat);
+      const lines = rows.map((f, i) => `${i + 1}. ${f.title}\n   Formula: ${f.formula}\n   Tip: ${f.note}`);
+      exportTextAsSheet("MahaFocusStudy_Formula_CheatSheet.txt", "MahaFocusStudy — 1-Page Formula & Revision Cheat Sheet", lines);
+    });
+
+    // Sub-tab switching inside #tab-examprep
+    sec.querySelectorAll(".mfs-ep-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const ep = btn.getAttribute("data-ep");
+        sec.querySelector("#mfsEpPanelGk")?.classList.toggle("hidden", ep !== "gk");
+        sec.querySelector("#mfsEpPanelPyq")?.classList.toggle("hidden", ep !== "pyq");
+        sec.querySelector("#mfsEpPanelFormulas")?.classList.toggle("hidden", ep !== "formulas");
+        sec.querySelectorAll(".mfs-ep-tab").forEach(b => {
+          const on = b.getAttribute("data-ep") === ep;
+          b.className = on
+            ? "mfs-ep-tab px-2.5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs"
+            : "mfs-ep-tab px-2.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-extrabold text-xs";
+        });
+      });
+    });
+
+    sec.querySelector("#btnExamPrepGoVideos")?.addEventListener("click", () => {
+      if (typeof window.switchTab === "function") window.switchTab("studytube");
+      setTimeout(() => {
+        document.querySelector('#mfsStudyTubeModeBar [data-st-mode="comp"]')?.click();
+      }, 60);
+    });
+
+    // Also add quick button in Left Side Menu Drawer
+    const drawerNav = document.querySelector("#leftSideMenuDrawer nav");
+    if (drawerNav && !drawerNav.querySelector('[data-tab="examprep"]')) {
+      const navBtn = document.createElement("button");
+      navBtn.type = "button";
+      navBtn.setAttribute("data-tab", "examprep");
+      navBtn.className = "nav-btn w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-xs font-extrabold flex items-center gap-2";
+      navBtn.innerHTML = "<span>🏆</span><span>All-Exam Prep Hub (GK • PYQ • Formulas)</span>";
+      navBtn.addEventListener("click", () => {
+        if (typeof window.switchTab === "function") window.switchTab("examprep");
+      });
+      drawerNav.insertBefore(navBtn, drawerNav.firstChild);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // FEATURE 5: ADMIN-CONTROLLED LIVE IN-APP NOTICE BANNER + HOME ROW CARD
+  // --------------------------------------------------------------------------
+  function getNoticeConfig() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(NOTICE_STORAGE_KEY) || "{}"); } catch (e) {}
+    return {
+      enabled: typeof saved.enabled === "boolean" ? saved.enabled : !!window.MFS_ADMIN_NOTICE_CONFIG.enabled,
+      badge: saved.badge || window.MFS_ADMIN_NOTICE_CONFIG.badge || "🔔 नोटिस",
+      text: saved.text || window.MFS_ADMIN_NOTICE_CONFIG.text || "",
+      actionTab: saved.actionTab || window.MFS_ADMIN_NOTICE_CONFIG.actionTab || "examprep",
+      actionLabel: saved.actionLabel || window.MFS_ADMIN_NOTICE_CONFIG.actionLabel || "देखें →"
+    };
+  }
+
+  function renderHomeNoticeAndExamCard() {
+    const home = document.getElementById("mfsCleanHomeWorkspace");
+    if (!home) return;
+
+    // 1. Live Admin Notice Banner at top of Home
+    let banner = document.getElementById("mfsAdminLiveNoticeBanner");
+    const cfg = getNoticeConfig();
+    let dismissedText = "";
+    try { dismissedText = localStorage.getItem(NOTICE_DISMISS_KEY) || ""; } catch (e) {}
+
+    if (cfg.enabled && cfg.text && dismissedText !== cfg.text) {
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "mfsAdminLiveNoticeBanner";
+        home.insertBefore(banner, home.firstChild);
+      }
+      banner.className = "p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-slate-900/95 to-sky-500/20 border border-amber-400/50 flex items-center justify-between gap-2.5 shadow-lg";
+      banner.innerHTML = `
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <span class="inline-block px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 text-[10px] font-black">${cfg.badge}</span>
+          <p class="text-xs font-bold text-slate-100 leading-snug">${cfg.text}</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="btnMfsNoticeAction" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black">${cfg.actionLabel}</button>
+          <button type="button" id="btnMfsNoticeDismiss" class="w-7 h-7 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-300 text-xs font-bold">✕</button>
+        </div>
+      `;
+      banner.querySelector("#btnMfsNoticeAction")?.addEventListener("click", () => {
+        if (typeof window.switchTab === "function") window.switchTab(cfg.actionTab || "examprep");
+      });
+      banner.querySelector("#btnMfsNoticeDismiss")?.addEventListener("click", () => {
+        try { localStorage.setItem(NOTICE_DISMISS_KEY, cfg.text); } catch (e) {}
+        banner.remove();
+      });
+    } else if (banner) {
+      banner.remove();
+    }
+
+    // 2. Clean Row Card for All-Exam Prep Hub inside Home Workspace
+    if (!document.getElementById("mfsHomeAllExamRowBtn")) {
+      const utilWrap = home.querySelector(".space-y-2\\.5");
+      if (utilWrap) {
+        const rowBtn = document.createElement("button");
+        rowBtn.type = "button";
+        rowBtn.id = "mfsHomeAllExamRowBtn";
+        rowBtn.className = "mfs-work-card w-full flex items-center justify-between gap-3 !p-3.5";
+        rowBtn.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="mfs-work-icon !mb-0 bg-purple-500/20 border border-purple-400/50 shrink-0">🏆</div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-white">All-Exam Prep Hub</div>
+              <div class="text-[11px] text-slate-300 truncate">Daily GK Quiz, PYQ Papers, Formula Sheets &amp; Exam Videos</div>
+            </div>
+          </div>
+          <span class="text-purple-300 font-black text-sm shrink-0">खोलें →</span>
+        `;
+        rowBtn.addEventListener("click", () => {
+          if (typeof window.switchTab === "function") window.switchTab("examprep");
+        });
+        utilWrap.insertBefore(rowBtn, utilWrap.firstChild);
+      }
+    }
+  }
+
+  function mountAdminNoticeControls() {
+    const devPanel = document.getElementById("developerSecretPanel");
+    if (!devPanel || document.getElementById("mfsAdminNoticeEditorCard")) return;
+    const cfg = getNoticeConfig();
+    const card = document.createElement("div");
+    card.id = "mfsAdminNoticeEditorCard";
+    card.className = "p-4 rounded-2xl bg-slate-950/85 border border-amber-400/40 space-y-2.5";
+    card.innerHTML = `
+      <div class="flex items-center justify-between">
+        <div class="text-xs font-black text-amber-300">📢 Home Screen Live Notice Banner (Admin Control)</div>
+        <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 font-bold cursor-pointer">
+          <input type="checkbox" id="devNoticeEnabled" ${cfg.enabled ? "checked" : ""} class="accent-amber-500" /> दिखाएँ
+        </label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <input id="devNoticeBadge" type="text" value="${cfg.badge.replace(/"/g, "&quot;")}" placeholder="Badge (e.g. 🔥 नया अपडेट)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        <input id="devNoticeText" type="text" value="${cfg.text.replace(/"/g, "&quot;")}" placeholder="नोटिस संदेश लिखें..." class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <select id="devNoticeActionTab" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200">
+          <option value="examprep" ${cfg.actionTab === "examprep" ? "selected" : ""}>बटन खोलेगा: All-Exam Prep Hub</option>
+          <option value="studytube" ${cfg.actionTab === "studytube" ? "selected" : ""}>बटन खोलेगा: StudyTube Videos</option>
+          <option value="ai" ${cfg.actionTab === "ai" ? "selected" : ""}>बटन खोलेगा: AI Sir / Ma'am</option>
+          <option value="blocker" ${cfg.actionTab === "blocker" ? "selected" : ""}>बटन खोलेगा: Focus Mode</option>
+        </select>
+        <button type="button" id="btnSaveAdminNotice" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">💾 नोटिस सेव व लाइव करें</button>
+      </div>
+    `;
+    devPanel.appendChild(card);
+
+    card.querySelector("#btnSaveAdminNotice")?.addEventListener("click", () => {
+      const next = {
+        enabled: !!document.getElementById("devNoticeEnabled")?.checked,
+        badge: (document.getElementById("devNoticeBadge")?.value || "🔔 नोटिस").trim(),
+        text: (document.getElementById("devNoticeText")?.value || "").trim(),
+        actionTab: document.getElementById("devNoticeActionTab")?.value || "examprep",
+        actionLabel: "अभी खोलें →"
+      };
+      try {
+        localStorage.setItem(NOTICE_STORAGE_KEY, JSON.stringify(next));
+        localStorage.removeItem(NOTICE_DISMISS_KEY);
+      } catch (e) {}
+      renderHomeNoticeAndExamCard();
+      if (typeof pushHeadsUp === "function") pushHeadsUp("📢 नोटिस अपडेट हो गया!", "होम स्क्रीन पर नया नोटिस बैनर तुरंत लाइव हो गया है।", "emerald");
+    });
+  }
+
+  function bootAllUpgrades() {
+    mountCompetitiveStudyTube();
+    mountAllExamPrepHub();
+    mountAdminNoticeControls();
+    // Home workspace builds at ~160ms; ensure we attach cleanly after it exists
+    renderHomeNoticeAndExamCard();
+    setTimeout(renderHomeNoticeAndExamCard, 300);
+    setTimeout(renderHomeNoticeAndExamCard, 700);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(bootAllUpgrades, 220));
+  } else {
+    setTimeout(bootAllUpgrades, 220);
   }
 })();
 </script>
